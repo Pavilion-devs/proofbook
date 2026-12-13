@@ -1,0 +1,28 @@
+<!DOCTYPE html><html><head><meta charset="utf-8">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,500;6..72,600&family=IBM+Plex+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=block">
+<style>
+*{box-sizing:border-box}html,body{margin:0}
+body{width:1280px;height:640px;background:#F9F8F4;color:#141413;font-family:"IBM Plex Sans",sans-serif;display:grid;grid-template-columns:1fr 520px;gap:56px;align-items:center;padding:64px 72px}
+.mark{display:flex;align-items:center;gap:12px;font:600 28px "Newsreader",serif;letter-spacing:-.01em}
+.mark i{width:34px;height:34px;border-radius:8px;background:#141413;display:grid;place-items:center}
+h1{font:500 56px/1.06 "Newsreader",serif;letter-spacing:-.02em;margin:36px 0 0}
+h1 span{color:#5C5A55}
+p{font-size:20px;line-height:1.45;color:#5C5A55;margin:24px 0 0;max-width:30ch}
+.card{background:#fff;border:1px solid #E4E0D8;border-radius:14px;padding:28px 26px 22px}
+.card h2{font:600 16px "IBM Plex Sans";margin:0 0 6px;color:#141413}
+.card .sub{font-size:14px;color:#5C5A55;margin:0 0 6px;max-width:none}
+.foot{margin-top:14px;font:500 15px/1.45 "JetBrains Mono",monospace;color:#141413}
+.foot b{color:#B3261E;font-weight:500}.foot em{color:#157A4C;font-style:normal}
+</style></head><body>
+<div>
+  <div class="mark"><i><svg width="20" height="20" viewBox="0 0 32 32"><path d="M6 17l6 6 14-15" fill="none" stroke="#F9F8F4" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg></i>Proofbook</div>
+  <h1>Does your AI agent's playbook actually help? <span>Proofbook checks.</span></h1>
+  <p>Same task, with and without the playbook. Hidden tests grade both.</p>
+</div>
+<div class="card">
+  <h2>One task, 15 real runs</h2>
+  <p class="sub">Each dot is one run's cost. All 15 passed the hidden tests.</p>
+  <svg width="470" height="232" viewBox="0 0 470 232"><line x1="174" x2="174" y1="8" y2="202" stroke="#E4E0D8"/><text x="174" y="224" text-anchor="middle" font-family="JetBrains Mono" font-size="14" fill="#5C5A55">$0.01</text><line x1="250.3856812966317" x2="250.3856812966317" y1="8" y2="202" stroke="#E4E0D8"/><text x="250.3856812966317" y="224" text-anchor="middle" font-family="JetBrains Mono" font-size="14" fill="#5C5A55">$0.03</text><line x1="334.09699953843585" x2="334.09699953843585" y1="8" y2="202" stroke="#E4E0D8"/><text x="334.09699953843585" y="224" text-anchor="middle" font-family="JetBrains Mono" font-size="14" fill="#5C5A55">$0.1</text><line x1="410.48268083506764" x2="410.48268083506764" y1="8" y2="202" stroke="#E4E0D8"/><text x="410.48268083506764" y="224" text-anchor="middle" font-family="JetBrains Mono" font-size="14" fill="#5C5A55">$0.3</text><text x="0" y="52" font-family="IBM Plex Sans" font-size="17" fill="#141413">No playbook</text><circle cx="270.2" cy="42" r="8" fill="#8C877C" stroke="#fff" stroke-width="2"/><circle cx="270.5" cy="52" r="8" fill="#8C877C" stroke="#fff" stroke-width="2"/><circle cx="270.9" cy="42" r="8" fill="#8C877C" stroke="#fff" stroke-width="2"/><circle cx="273.4" cy="52" r="8" fill="#8C877C" stroke="#fff" stroke-width="2"/><circle cx="281.3" cy="42" r="8" fill="#8C877C" stroke="#fff" stroke-width="2"/><text x="0" y="110" font-family="IBM Plex Sans" font-size="17" fill="#141413">Original playbook</text><circle cx="395.1" cy="100" r="8" fill="#C93B2B" stroke="#fff" stroke-width="2"/><circle cx="403.6" cy="110" r="8" fill="#C93B2B" stroke="#fff" stroke-width="2"/><circle cx="404.9" cy="100" r="8" fill="#C93B2B" stroke="#fff" stroke-width="2"/><circle cx="409.5" cy="110" r="8" fill="#C93B2B" stroke="#fff" stroke-width="2"/><circle cx="417.8" cy="100" r="8" fill="#C93B2B" stroke="#fff" stroke-width="2"/><text x="0" y="168" font-family="IBM Plex Sans" font-size="17" fill="#141413">Our rewrite</text><circle cx="314.0" cy="158" r="8" fill="#157A4C" stroke="#fff" stroke-width="2"/><circle cx="317.9" cy="168" r="8" fill="#157A4C" stroke="#fff" stroke-width="2"/><circle cx="338.7" cy="158" r="8" fill="#157A4C" stroke="#fff" stroke-width="2"/><circle cx="350.4" cy="168" r="8" fill="#157A4C" stroke="#fff" stroke-width="2"/><circle cx="382.9" cy="158" r="8" fill="#157A4C" stroke="#fff" stroke-width="2"/></svg>
+  <div class="foot">Playbook: <b>6.8× the cost</b>. Our rewrite: <em>58% cheaper</em>.</div>
+</div>
+</body></html>

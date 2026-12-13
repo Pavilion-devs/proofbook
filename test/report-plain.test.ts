@@ -64,3 +64,9 @@ test("real data: writeReport also writes setup/index.html, both privacy-safe", {
   assertPrivacySafe(setup);
   assert.match(setup, /Task: resp2/);
 });
+
+test("sidebar spend line shows money with a dollar sign", () => {
+  const d = tinyData();
+  const html = renderReport(d);
+  assert.ok(html.includes(`rewrites cost <span class="num">$${d.totals.spendUsd.toFixed(2)}</span>`), "spend shows $");
+});

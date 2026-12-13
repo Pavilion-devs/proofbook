@@ -115,7 +115,7 @@ const sidebar = (d: ReportData) => `<aside class="side" id="side">
   </nav>
   <div class="side-foot">
     <button class="chip-btn" type="button" id="themeBtn" aria-pressed="false">Dark theme</button>
-    <span>${d.totals.allRuns} graded runs and ${d.totals.rewrites} rewrites cost <span class="num">${d.totals.spendUsd.toFixed(2)}</span>, pilots not counted.</span>
+    <span>${d.totals.allRuns} graded runs and ${d.totals.rewrites} rewrites cost <span class="num">$${d.totals.spendUsd.toFixed(2)}</span>, pilots not counted.</span>
   </div>
 </aside>`;
 
