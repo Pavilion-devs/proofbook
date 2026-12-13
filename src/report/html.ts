@@ -10,6 +10,13 @@ const h = (s: unknown) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;")
 const usd = (x: number) => `$${x.toFixed(3)}`;
 const pct = (c: number | null) => (c === null ? "n/a" : `${c > 0 ? "+" : c < 0 ? "−" : ""}${Math.abs(Math.round(c * 100))}%`);
 const p3 = (p: number) => p.toFixed(3);
+/** A p-value in plain words. It says how often luck alone makes a gap this big, not the chance the result is wrong. */
+export function luck(p: number): string {
+  if (p < 0.01) return "a gap this big would happen by luck less than 1% of the time";
+  if (p <= 0.05) return `a gap this big would happen by luck about ${Math.round(p * 100)}% of the time`;
+  return `gaps this big happen by luck ${Math.round(p * 100)}% of the time, so this is not a real difference`;
+}
+const cap = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
 const k = (n: number) => (n >= 1000 ? `${Math.round(n / 1000)}k` : String(n));
 
 const NAMES: Record<string, string> = { resp2: "RESP2 server", "sql-csv": "SQL over CSV", "job-queue": "Job queue", "url-shortener": "URL shortener", "mcp-server": "MCP server" };
@@ -57,27 +64,38 @@ function cover(d: ReportData, hiCost: number): string {
   const teaserRows = fresh ? [
     { label: "No playbook", costs: fresh.arms.none.costs, cls: "d-none" as const },
     { label: "Original playbook", costs: fresh.arms.newtv.costs, cls: "d-hurt" as const },
-    { label: "Forged v2", costs: fresh.arms["forged.md"].costs, cls: "d-win" as const },
+    { label: "Our rewrite", costs: fresh.arms["forged.md"].costs, cls: "d-win" as const },
   ] : [];
+  const allSame = allPassed ? "The agent passed every time either way" : `The agent passed ${d.totals.mainPassed} of ${d.totals.mainRuns} runs`;
   return `<div class="cover view" id="cover" data-view="cover">
-  <header class="cover-top"><a class="brand" href="#/">Proofbook</a><a href="#/method">How it works</a></header>
+  <header class="cover-top"><a class="brand" href="#/">Proofbook</a><nav class="top-links" aria-label="Site"><a href="#/verdicts">Results</a><a href="setup/">Setup</a></nav></header>
   <main id="main-cover">
   <section class="hero" aria-labelledby="h-cover">
-    <h1 id="h-cover"><span>${d.tasks.length === 5 ? "Five" : d.tasks.length} NewTv.Dev playbooks, measured against hidden tests.</span> <span class="cont">${allPassed ? "Haiku passed every run with or without them" : `Haiku passed ${d.totals.mainPassed} of ${d.totals.mainRuns} runs`}, and ${words[costlier.length] ?? costlier.length} made it up to ${maxRatio.toFixed(1)}× more expensive.</span></h1>
-    ${none && rule && placebo && ruleCmp ? `<p class="lede">First, a check that the instrument can see an effect: a house rule the hidden tests depend on lifted the pass rate from <span class="num">${none.passes}/${none.n}</span> to <span class="num">${rule.passes}/${rule.n}</span> (p = <span class="num">${p3(ruleCmp.pValue)}</span>), and a placebo note of the same length did nothing (<span class="num">${placebo.passes}/${placebo.n}</span>).</p>` : ""}
-    <dl class="stats">
-      <div><dt>Runs that passed the hidden tests, with or without a playbook</dt><dd><span class="big num" data-count="${d.totals.mainPassed}" data-format="ratio" data-den="${d.totals.mainRuns}">${d.totals.mainPassed}/${d.totals.mainRuns}</span></dd><dd class="note">${d.totals.tasks} tasks, 5 runs per arm, Claude Haiku</dd></div>
-      ${resp2 ? `<div><dt>Cost of the RESP2 playbook, per run</dt><dd><span class="big num hurt" data-count="${Math.round((resp2.comparison.costChange ?? 0) * 100)}" data-format="pct">${pct(resp2.comparison.costChange)}</span></dd><dd class="note"><span class="num">${usd(resp2.arms.newtv.meanCost)}</span> vs <span class="num">${usd(resp2.arms.none.meanCost)}</span>, p = <span class="num">${p3(resp2.comparison.costP)}</span></dd></div>` : ""}
-      ${fresh ? `<div><dt>After the Forge rewrite, vs the original</dt><dd><span class="big num win" data-count="${Math.round((fresh.vsOriginal.costChange ?? 0) * 100)}" data-format="pct">${pct(fresh.vsOriginal.costChange)}</span></dd><dd class="note"><span class="num">${usd(fresh.arms["forged.md"].meanCost)}</span> vs <span class="num">${usd(fresh.arms.newtv.meanCost)}</span> on fresh runs, p = <span class="num">${p3(fresh.vsOriginal.costP)}</span></dd></div>` : ""}
-    </dl>
-    ${fresh ? `<div class="teaser">
-      <p><strong>Each dot is one fresh RESP2 run.</strong> All ${fresh.arms.none.n + fresh.arms.newtv.n + fresh.arms["forged.md"].n} passed. The rewrite pulled the cost back toward no playbook, but not all the way.</p>
-      ${dotPlot(teaserRows, hiCost, { width: 460, labelW: 128, caption: caption(teaserRows.map((r) => ({ name: r.label, costs: r.costs }))) })}
-    </div>` : ""}
+    <h1 id="h-cover"><span>Does your AI agent's playbook actually help?</span> <span class="cont">Proofbook checks.</span></h1>
+    <p class="lede">It gives a coding agent the same task twice: once with your playbook (a CLAUDE.md, an AGENTS.md or a NewTv.Dev playbook) and once without. Then it grades both with tests the agent never sees. You find out if the playbook helped, and what it cost.</p>
+    <ol class="how">
+      <li><strong>Same task, twice.</strong> Five runs with your playbook, five without.</li>
+      <li><strong>Hidden tests grade every run.</strong> The agent never sees them, so it can't game them.</li>
+      <li><strong>You get a plain answer.</strong> Helps, hurts or makes no difference, and what it cost.</li>
+    </ol>
     <div class="ctas">
-      <a class="btn primary" href="#/verdicts">Open Lab Workbench ${ICON.arrow}</a>
+      <a class="btn primary" href="setup/">Test your own playbook ${ICON.arrow}</a>
       <a class="btn" href="#/replay?play">${ICON.play} Watch RESP2 Replay</a>
     </div>
+  </section>
+  <section class="result" aria-labelledby="h-result">
+    <h2 id="h-result"><span>We tested ${d.tasks.length === 5 ? "five" : d.tasks.length} NewTv.Dev playbooks.</span> <span class="cont">${allSame}, but ${words[costlier.length] ?? costlier.length} of them made it spend up to ${maxRatio.toFixed(1)} times more.</span></h2>
+    <dl class="stats">
+      <div><dt>Runs that passed, with or without a playbook</dt><dd><span class="big num" data-count="${d.totals.mainPassed}" data-format="ratio" data-den="${d.totals.mainRuns}">${d.totals.mainPassed}/${d.totals.mainRuns}</span></dd><dd class="note">Same result either way. Claude Haiku, ${d.totals.tasks} tasks.</dd></div>
+      ${resp2 ? `<div><dt>Extra cost with the RESP2 playbook</dt><dd><span class="big num hurt" data-count="${Math.round((resp2.comparison.costChange ?? 0) * 100)}" data-format="pct">${pct(resp2.comparison.costChange)}</span></dd><dd class="note"><span class="num">${usd(resp2.arms.newtv.meanCost)}</span> a run instead of <span class="num">${usd(resp2.arms.none.meanCost)}</span>. ${cap(luck(resp2.comparison.costP))} (p = <span class="num">${p3(resp2.comparison.costP)}</span>).</dd></div>` : ""}
+      ${fresh ? `<div><dt>Cost cut by our rewrite of that playbook</dt><dd><span class="big num win" data-count="${Math.round((fresh.vsOriginal.costChange ?? 0) * 100)}" data-format="pct">${pct(fresh.vsOriginal.costChange)}</span></dd><dd class="note"><span class="num">${usd(fresh.arms["forged.md"].meanCost)}</span> a run instead of <span class="num">${usd(fresh.arms.newtv.meanCost)}</span>, on new runs (p = <span class="num">${p3(fresh.vsOriginal.costP)}</span>).</dd></div>` : ""}
+    </dl>
+    ${fresh ? `<div class="teaser">
+      <p><strong>Each dot is one run of the same task.</strong> All ${fresh.arms.none.n + fresh.arms.newtv.n + fresh.arms["forged.md"].n} passed. Our rewrite brought the cost down, but not all the way to no playbook.</p>
+      ${dotPlot(teaserRows, hiCost, { width: 460, labelW: 128, caption: caption(teaserRows.map((r) => ({ name: r.label, costs: r.costs }))) })}
+    </div>` : ""}
+    ${none && rule && placebo && ruleCmp ? `<p class="lede small">Can Proofbook tell when a playbook does help? We checked on a task with a known answer first. A note telling the agent the rule the hidden tests check took it from <span class="num">${none.passes}/${none.n}</span> passes to <span class="num">${rule.passes}/${rule.n}</span>. A note of the same length with nothing useful in it stayed at <span class="num">${placebo.passes}/${placebo.n}</span>.</p>` : ""}
+    <div class="ctas"><a class="btn" href="#/verdicts">Open Lab Workbench ${ICON.arrow}</a></div>
   </section>
   </main>
   <footer class="cover-foot">Team Pavilion, NewTv.Dev Agent Online Hackathon. Built ${h(d.generatedAt.slice(0, 10))} from the committed result files. The workbench shows every run behind these numbers.</footer>
@@ -93,6 +111,7 @@ const sidebar = (d: ReportData) => `<aside class="side" id="side">
     <a href="#/forge" data-nav="forge">Forge lab</a>
     <a href="#/calibration" data-nav="calibration">Calibration</a>
     <a href="#/method" data-nav="method">CLI, badge and method</a>
+    <a href="setup/">Setup guide</a>
   </nav>
   <div class="side-foot">
     <button class="chip-btn" type="button" id="themeBtn" aria-pressed="false">Dark theme</button>
@@ -140,14 +159,14 @@ function verdicts(d: ReportData, hiCost: number): string {
     </div></td></tr>`;
   }).join("");
   return `<section class="view" data-view="verdicts" aria-labelledby="h-verdicts">
-  <div class="view-head"><h2 id="h-verdicts">Overview and verdicts</h2><p>${d.totals.mainRuns} runs, ${d.totals.tasks} tasks, 5 runs per arm. Every run passed with and without the playbook, so the pass-rate verdict is "no measurable effect" everywhere, and the pre-registered cost rule decides: a change of 30% or more with a permutation p of 0.05 or less. Select a task to see its runs.</p></div>
+  <div class="view-head"><h2 id="h-verdicts">Overview and verdicts</h2><p>Each row is one NewTv.Dev playbook. We ran the agent 5 times with it and 5 times without, on the same task. All ${d.totals.mainRuns} runs passed, so what changed was the cost. Select a row to see its runs.</p><p class="small">The rule, fixed before the runs: a cost change counts if it is 30% or more and p is 0.05 or less. p is how often luck alone would make a gap that big.</p></div>
   <div class="legend" aria-hidden="true"><span>${ICON.dot("d-none")} No playbook</span><span>${ICON.dot("d-pb")} With the NewTv playbook</span><span>${ICON.dot("d-hurt")} With the playbook, costs more</span><span class="mono">Cost axis is logarithmic</span></div>
   <div class="table-wrap"><table class="verdicts"><thead><tr><th scope="col">Task and playbook</th><th scope="col" class="r">Passed<br>none vs playbook</th><th scope="col">Cost per run</th><th scope="col" class="r">Cost change</th><th scope="col" class="r">Turns</th><th scope="col">Verdict</th></tr></thead><tbody>${rows}</tbody></table></div>
 </section>`;
 }
 
 const replayView = () => `<section class="view" data-view="replay" aria-labelledby="h-replay">
-  <div class="view-head"><h2 id="h-replay">Side-by-side replay</h2><p id="replayLede">The median-cost run from each arm, played on a shared turn axis. Step through to see where the playbook sends the agent.</p></div>
+  <div class="view-head"><h2 id="h-replay">Side-by-side replay</h2><p id="replayLede">Three real runs of the same task, side by side. Each mark is one thing the agent did. Green means its tests passed, red means they failed, amber means it worked on files the task never asked for.</p></div>
   <div class="deck">
     <div class="deck-bar">
       <div class="seg" role="group" aria-label="Experiment"><button class="chip-btn" type="button" data-set="resp2" aria-pressed="true">RESP2</button><button class="chip-btn" type="button" data-set="calibration" aria-pressed="false">Calibration</button></div>
@@ -197,7 +216,7 @@ function forgeView(d: ReportData, hiCost: number): string {
   };
   const inc = d.incident;
   return `<section class="view" data-view="forge" aria-labelledby="h-forge">
-  <div class="view-head"><h2 id="h-forge">Forge lab</h2><p>Every playbook that cost more was rewritten once, from evidence mined from its own transcripts, never from the hidden tests. Each rewrite was then judged on fresh runs against the original and against no playbook, under a keep rule written down before those runs.</p></div>
+  <div class="view-head"><h2 id="h-forge">Forge lab</h2><p>We rewrote the two playbooks that cost more, using what went wrong in their own runs (never the hidden tests), then tested each rewrite again on new runs. The rule for keeping a rewrite was written down before those runs.</p></div>
   ${d.forge.map(card).join("")}
   ${inc ? `<div class="block"><h3>The archived incident</h3><p>${h(inc.note)}</p>${runsTable(inc.runs)}</div>` : ""}
 </section>`;
@@ -207,7 +226,7 @@ function calibrationView(d: ReportData): string {
   const c = d.calibration;
   const cmpFor = (arm: string) => c.vsNone.find((x) => x.treatment === arm);
   return `<section class="view" data-view="calibration" aria-labelledby="h-cal">
-  <div class="view-head"><h2 id="h-cal">Calibration</h2><p>${h(c.title)}. The hidden tests check a house rule the task statement leaves out. If the instrument works, the rule should lift the pass rate and a placebo of the same length should not.</p></div>
+  <div class="view-head"><h2 id="h-cal">Calibration</h2><p>Before trusting the results, we checked Proofbook on a case with a known answer. The hidden tests check a rule the task never mentions. A note that states the rule should help; a note of the same length with nothing useful in it should not.</p></div>
   <div class="cal">${c.arms.map((a) => {
     const x = cmpFor(a.arm);
     return `<div><h3>${h(ARM[a.arm] ?? a.arm)}</h3><span class="big num ${a.passes === a.n ? "win" : ""}">${a.passes}/${a.n}</span><p class="note" style="margin:8px 0 0">${x ? `vs none: p = <span class="num">${p3(x.pValue)}</span>, ${h(x.verdict)}` : "the baseline"}</p>
@@ -241,7 +260,7 @@ function methodView(d: ReportData): string {
   const amendments = [...d.preregistration.matchAll(/^##\s+(Amendment[^\n]*)$/gm)].map((m) => m[1]);
   const cmd = (text: string, prose = false) => `<div class="cmd${prose ? " prose" : ""}"><code>${h(text)}</code><button class="chip-btn" type="button" data-copy="${h(text)}">Copy</button></div>`;
   return `<section class="view" data-view="method" aria-labelledby="h-method">
-  <div class="view-head"><h2 id="h-method">CLI, badge and method</h2><p>Proofbook gives an agent a task and a playbook, grades the result with hidden tests it never sees, and compares against the same task with no playbook.</p></div>
+  <div class="view-head"><h2 id="h-method">CLI, badge and method</h2><p>The commands, the badges, and the rules we fixed before running. For step-by-step setup, see the <a href="setup/">setup page</a>.</p></div>
   <div class="block" style="margin-top:0"><h3>Measure your own playbook</h3><p>From a clone of the Proofbook repo, with Node 22 or later and a signed-in Claude Code CLI. Any CLAUDE.md, AGENTS.md or NewTv.Dev playbook id works as the source.</p>
     ${cmd("npx proofbook run resp2 --playbook ./CLAUDE.md --reps 5")}
     ${cmd("npx proofbook summary resp2")}
@@ -279,9 +298,9 @@ export function renderReport(d: ReportData): string {
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Proofbook: do agent playbooks help? Measured on hidden tests</title>
+<title>Proofbook: does your AI agent's playbook actually help?</title>
 <meta name="description" content="${h(description)}">
-<meta property="og:title" content="Proofbook: do agent playbooks help?">
+<meta property="og:title" content="Proofbook: does your AI agent's playbook actually help?">
 <meta property="og:description" content="${h(description)}">
 <meta name="theme-color" content="#F9F8F4" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0B0C0E" media="(prefers-color-scheme: dark)">

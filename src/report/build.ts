@@ -6,6 +6,7 @@ import { basename, dirname, join } from "node:path";
 import { homedir, userInfo } from "node:os";
 import { buildReportData, assertPrivacySafe, type ReportInputs } from "./data.ts";
 import { renderReport } from "./html.ts";
+import { renderSetup } from "./setup.ts";
 
 /** The original playbook is quoted in the forge prompt, between its heading and "## Measured runs". */
 export function extractOriginalPlaybook(prompt: string): string {
@@ -90,5 +91,21 @@ export async function writeReport(root: string, out: string): Promise<{ bytes: n
   assertPrivacySafe(html, inputs.privateNeedles);
   await mkdir(dirname(out), { recursive: true });
   await writeFile(out, html);
+
+  // The /setup page sits next to the report, so it is served at <site>/setup/.
+  const { formatSummary } = await import("../cli.ts");
+  const { summarizeTask } = await import("../stats/stats.ts");
+  const pkg = JSON.parse(await readFile(join(root, "package.json"), "utf8"));
+  const repo = typeof pkg.repository === "string" ? pkg.repository : pkg.repository?.url;
+  const costs = [...inputs.main, ...inputs.forge].map((r) => r.agent.costUsd).filter((c) => c > 0);
+  const setup = renderSetup({
+    repoUrl: repo ? String(repo).replace(/^git\+/, "").replace(/\.git$/, "") : null,
+    sampleSummary: formatSummary(summarizeTask("resp2", inputs.main.filter((r) => r.task === "resp2"))),
+    minCost: Math.min(...costs), maxCost: Math.max(...costs),
+    tasks: inputs.tasks.filter((t) => t.id !== "calibration"), // calibration checks Proofbook itself
+  });
+  assertPrivacySafe(setup, inputs.privateNeedles);
+  await mkdir(join(dirname(out), "setup"), { recursive: true });
+  await writeFile(join(dirname(out), "setup", "index.html"), setup);
   return { bytes: Buffer.byteLength(html), replaySteps: [...data.replays.resp2, ...data.replays.calibration].reduce((s, r) => s + r.steps.length, 0) };
 }

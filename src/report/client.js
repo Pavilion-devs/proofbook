@@ -20,7 +20,7 @@
     var cover = $("#cover"), bench = $("#bench");
     if (view === "cover") {
       bench.hidden = true; cover.hidden = false; restart(cover);
-      document.title = "Proofbook: do agent playbooks help? Measured on hidden tests";
+      document.title = "Proofbook: does your AI agent's playbook actually help?";
       if (!counted) { counted = true; countUp(); }
       stopReplay();
       return;
