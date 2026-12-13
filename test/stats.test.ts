@@ -29,6 +29,8 @@ function run(arm: string, passed: boolean, extra: Partial<RunRecord> & { cost?: 
     grade: { passed, total: 5, passedTests: passed ? 5 : 3, failedTests: passed ? 0 : 2, exitCode: passed ? 0 : 1, timedOut: false, elapsedMs: 10, outputTail: "" },
     transcript: "x.jsonl",
     knowledgeSha: null,
+    maxTurns: 30,
+    timeoutSec: 600,
     ...rest,
   } as RunRecord;
 }
@@ -96,4 +98,10 @@ test("an arm that mixes knowledge versions gets a note", () => {
   const s = summarizeTask("t", runs);
   assert.equal(s.arms.find((a) => a.arm === "newtv")!.versions, 2);
   assert.ok(s.comparisons[0].notes.some((n) => /2 versions/.test(n)));
+});
+
+test("an arm that mixes turn budgets gets a note", () => {
+  const runs = [...arm("none", 2, 5).map((r, i) => ({ ...r, maxTurns: i < 3 ? 10 : 30 })), ...arm("rule", 4, 5).map((r) => ({ ...r, maxTurns: 10 }))];
+  const c = summarizeTask("t", runs).comparisons[0];
+  assert.ok(c.notes.some((n) => /arm none mixes turn budgets \(10, 30\)/.test(n)), c.notes.join("; "));
 });

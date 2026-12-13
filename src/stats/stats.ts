@@ -27,6 +27,8 @@ export interface ArmSummary {
   meanTestsPassed: number;
   /** Distinct knowledge texts seen in this arm (should be 0 for none, 1 otherwise). */
   versions: number;
+  /** Distinct turn budgets seen in this arm (should be one). */
+  budgets: number[];
 }
 
 export interface Comparison {
@@ -98,6 +100,7 @@ export function summarizeArm(arm: string, runs: RunRecord[]): ArmSummary {
     meanDurationMs: mean(valid.map((r) => r.agent.durationMs)),
     meanTestsPassed: mean(valid.map((r) => r.grade.passedTests)),
     versions: new Set(mine.map((r) => r.knowledgeSha).filter(Boolean)).size,
+    budgets: [...new Set(mine.map((r) => r.maxTurns).filter((x): x is number => typeof x === "number"))].sort((a, b) => a - b),
   };
 }
 
@@ -124,6 +127,7 @@ export function compareArms(baseline: ArmSummary, treatment: ArmSummary): Compar
     verdict = "no measurable effect";
   }
   for (const a of [baseline, treatment]) {
+    if (a.budgets.length > 1) notes.push(`arm ${a.arm} mixes turn budgets (${a.budgets.join(", ")}); compare like with like`);
     if (a.versions > 1) notes.push(`arm ${a.arm} mixes ${a.versions} versions of its knowledge text; compare like with like`);
   }
   if (baseline.excluded || treatment.excluded) {

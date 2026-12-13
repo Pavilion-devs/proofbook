@@ -50,7 +50,7 @@ test("a task name resolves under tasks/, a path stays a path", () => {
 
 const arm = (a: string, passes: number, n: number) => ({
   arm: a, n, passes, passRate: passes / n, ci95: [0.1, 0.9] as [number, number], excluded: 0,
-  meanCostUsd: 0.0412, meanTestRuns: 2.4, meanDurationMs: 61000, meanTestsPassed: 3.2, versions: a === "none" ? 0 : 1,
+  meanCostUsd: 0.0412, meanTestRuns: 2.4, meanDurationMs: 61000, meanTestsPassed: 3.2, versions: a === "none" ? 0 : 1, budgets: [30],
 });
 
 test("summary shows raw counts, verdicts and the noise caveat", () => {

@@ -233,3 +233,15 @@ test("a failed setup is an infrastructure error and the agent never runs", async
     assert.match(run.error ?? "", /setup failed \(exit 3\).*registry down/s);
   } finally { await removeTree(dir); await rm(out, { recursive: true, force: true }); }
 });
+
+test("each run records the turn budget and timeout it ran under", async () => {
+  await withExperiment(async ({ pack, out }) => {
+    const [run] = await runExperiment({
+      pack: { ...pack, maxTurns: 7, timeoutSec: 99 }, adapter: fakeAdapter([]), reps: 1, concurrency: 1,
+      arms: [await resolveKnowledge("none", pack)],
+      resultsPath: join(out, "results.json"), runsDir: join(out, "runs"),
+    });
+    assert.equal(run.maxTurns, 7);
+    assert.equal(run.timeoutSec, 99);
+  });
+});

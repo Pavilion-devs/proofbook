@@ -22,6 +22,9 @@ export interface RunRecord {
   };
   grade: Omit<GradeResult, "outputTail"> & { outputTail: string };
   transcript: string;
+  /** The task budget this run ran under, so batches at different budgets stay distinguishable. */
+  maxTurns: number;
+  timeoutSec: number;
   /** Hash of the knowledge text this run got (null = no knowledge file). */
   knowledgeSha: string | null;
   error?: string;
@@ -79,6 +82,7 @@ async function runOne(o: ExperimentOptions, arm: KnowledgeArm, rep: number): Pro
     runId, task: o.pack.id, arm: arm.label, rep, adapter: o.adapter.name, startedAt,
     agent: { ok: false, subtype: "not_started", timedOut: false, costUsd: 0, numTurns: 0, durationMs: 0, testRuns: 0 },
     grade: failedGrade(""), transcript, knowledgeSha: arm.sha,
+    maxTurns: o.pack.maxTurns, timeoutSec: o.pack.timeoutSec,
   };
   try {
     await cp(o.pack.starterDir, workdir, { recursive: true });
