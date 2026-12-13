@@ -8,6 +8,10 @@ Proofbook measures whether agent knowledge (a NewTv.Dev playbook, CLAUDE.md, AGE
 - **From scratch.** Write all code here, on stream. Open-source libraries are fine when added on stream. Never copy code from other teams (for example Rescuer).
 - **Secrets.** Keys go in `.env` only (gitignored). Never put them in code, prompts, logs, test fixtures or commit messages. Commit `.env.example` with placeholder names only.
 
+## Current phase: the engine
+
+Build and harden the engine first: task packs, adapter, runner, grader, stats and knowledge sources. The HTML report, dashboard and all UI work are a separate, later phase with their own plan. Don't start them yet (decided 2026-12-13).
+
 ## How we work
 
 - **Tests first.** For each piece, write the failing tests, then the code, then run the tests.

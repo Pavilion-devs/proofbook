@@ -83,7 +83,7 @@ async function runOne(o: ExperimentOptions, arm: KnowledgeArm, rep: number): Pro
 
     const a = await o.adapter.run({
       cwd: workdir, prompt: o.pack.prompt, maxTurns: o.pack.maxTurns,
-      timeoutSec: o.pack.timeoutSec, transcriptPath: transcript,
+      timeoutSec: o.pack.timeoutSec, transcriptPath: transcript, extraTools: o.pack.extraTools,
     });
     record.agent = {
       ok: a.ok, subtype: a.subtype, timedOut: a.timedOut, costUsd: a.costUsd,

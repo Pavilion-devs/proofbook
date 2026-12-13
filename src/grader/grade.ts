@@ -35,6 +35,17 @@ export function parseTapSummary(output: string): TapSummary | null {
   return { total, passed, failed: failed + (read("cancelled") ?? 0) };
 }
 
+/** Read Python unittest's summary (`Ran N tests`, then `OK` or `FAILED (failures=a, errors=b)`). */
+export function parseUnittestSummary(output: string): TapSummary | null {
+  const ran = output.match(/^Ran (\d+) tests? in /m);
+  if (!ran) return null;
+  const total = Number(ran[1]);
+  const count = (key: string) => Number(output.match(new RegExp(`${key}=(\\d+)`))?.[1] ?? 0);
+  const failed = count("failures") + count("errors") + count("unexpected successes");
+  const skipped = count("skipped") + count("expected failures");
+  return { total, passed: Math.max(0, total - failed - skipped), failed };
+}
+
 /**
  * Copy the pack's hidden tests into the workdir (replacing anything the agent
  * put at hidden/) and run the check command. Call only after the agent stops.
@@ -46,7 +57,8 @@ export async function grade(pack: TaskPack, workdir: string, o: { timeoutSec?: n
 
   const r = await execGroup(pack.check, [], { cwd: workdir, shell: true, timeoutMs: (o.timeoutSec ?? 120) * 1000 });
   const output = r.stdout + (r.stderr ? `\n${r.stderr}` : "");
-  const summary = parseTapSummary(r.stdout);
+  // node:test prints TAP on stdout; unittest prints its summary on stderr.
+  const summary = pack.reporter === "unittest" ? parseUnittestSummary(r.stderr + r.stdout) : parseTapSummary(r.stdout);
   const total = summary?.total ?? 0;
   const failedTests = summary?.failed ?? 0;
 

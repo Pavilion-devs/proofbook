@@ -39,7 +39,7 @@ export function buildClaudeArgs(o: ClaudeArgsOptions): string[] {
   ];
 }
 
-const TEST_COMMAND = /\bnpm\s+(run\s+)?test\b|\bnode\s+(--[\w-]+(=\S+)?\s+)*--test\b|\bnpx\s+(vitest|jest|mocha)\b/;
+const TEST_COMMAND = /\bnpm\s+(run\s+)?test\b|\bnode\s+(--[\w-]+(=\S+)?\s+)*--test\b|\bnpx\s+(vitest|jest|mocha)\b|\bpython3?\s+-m\s+(unittest|pytest)\b|(^|[;&|]\s*)pytest\b/;
 
 export function isTestCommand(command: string): boolean {
   return TEST_COMMAND.test(command);
@@ -106,7 +106,10 @@ export function createClaudeAdapter(options: ClaudeAdapterOptions = {}): AgentAd
     async run(run: AgentRunOptions): Promise<AgentResult> {
       const args = [
         ...(options.commandArgs ?? []),
-        ...buildClaudeArgs({ prompt: run.prompt, model, maxTurns: run.maxTurns, allowedTools: options.allowedTools }),
+        ...buildClaudeArgs({
+          prompt: run.prompt, model, maxTurns: run.maxTurns,
+          allowedTools: [...(options.allowedTools ?? DEFAULT_ALLOWED_TOOLS), ...(run.extraTools ?? [])],
+        }),
       ];
       const r = await execGroup(command, args, { cwd: run.cwd, env: childEnv(options.env), timeoutMs: run.timeoutSec * 1000 });
       if (run.transcriptPath) await writeFile(run.transcriptPath, r.stdout);

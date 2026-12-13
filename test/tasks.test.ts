@@ -43,7 +43,30 @@ test("lists knowledge files by name", async () => {
   });
 });
 
+test("defaults for the optional fields", async () => {
+  await withPack(packFiles(), async (dir) => {
+    const pack = await loadTaskPack(dir);
+    assert.equal(pack.newtvPlaybook, undefined);
+    assert.deepEqual(pack.extraTools, []);
+    assert.equal(pack.reporter, "tap");
+  });
+});
+
+test("reads newtvPlaybook, extraTools and reporter", async () => {
+  const files = packFiles({ newtvPlaybook: "pb2a2b4a73917a4d0", extraTools: ["Bash(python3:*)"], reporter: "unittest" });
+  await withPack(files, async (dir) => {
+    const pack = await loadTaskPack(dir);
+    assert.equal(pack.newtvPlaybook, "pb2a2b4a73917a4d0");
+    assert.deepEqual(pack.extraTools, ["Bash(python3:*)"]);
+    assert.equal(pack.reporter, "unittest");
+  });
+});
+
 const bad: Array<[string, Record<string, string>, RegExp]> = [
+  ["unknown reporter", packFiles({ reporter: "junit" }), /reporter/],
+  ["non-string extra tool", packFiles({ extraTools: [3] }), /extraTools/],
+  ["unrestricted Bash as an extra tool", packFiles({ extraTools: ["Bash"] }), /extraTools/],
+  ["bad playbook id", packFiles({ newtvPlaybook: "../etc" }), /newtvPlaybook/],
   ["missing task.json", { "starter/a": "", "hidden/b": "" }, /task\.json/],
   ["invalid JSON", { ...packFiles(), "task.json": "{nope" }, /not valid JSON/],
   ["empty prompt", packFiles({ prompt: "  " }), /prompt/],

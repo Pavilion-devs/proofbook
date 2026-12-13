@@ -5,6 +5,8 @@ export interface AgentRunOptions {
   prompt: string;
   maxTurns: number;
   timeoutSec: number;
+  /** Tools this task needs beyond the adapter defaults. */
+  extraTools?: string[];
   /** Where to save the raw event stream, for replay and mining. */
   transcriptPath?: string;
 }

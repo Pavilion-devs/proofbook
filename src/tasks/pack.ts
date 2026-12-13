@@ -21,7 +21,16 @@ export interface TaskPack {
   hiddenDir: string;
   /** Knowledge files shipped with the pack, by name (file name without extension). */
   knowledge: Record<string, string>;
+  /** NewTv.Dev playbook this task comes from; `--playbook newtv` fetches it. */
+  newtvPlaybook?: string;
+  /** Tools the agent needs beyond the defaults, e.g. "Bash(python3:*)". */
+  extraTools: string[];
+  /** How the check command reports results: node:test TAP or Python unittest. */
+  reporter: Reporter;
 }
+
+export type Reporter = "tap" | "unittest";
+const REPORTERS: Reporter[] = ["tap", "unittest"];
 
 export class TaskPackError extends Error {
   constructor(dir: string, problem: string) {
@@ -83,6 +92,20 @@ export async function loadTaskPack(dir: string): Promise<TaskPack> {
   const maxTurns = intInRange(dir, obj, "maxTurns", DEFAULT_MAX_TURNS, 1, 200);
   const timeoutSec = intInRange(dir, obj, "timeoutSec", DEFAULT_TIMEOUT_SEC, 10, 3600);
 
+  const reporter = (obj.reporter ?? "tap") as Reporter;
+  if (!REPORTERS.includes(reporter)) throw new TaskPackError(dir, `reporter must be one of: ${REPORTERS.join(", ")}`);
+
+  const extraTools = obj.extraTools ?? [];
+  // Extra tools must be scoped: a bare "Bash" would hand the agent every command.
+  if (!Array.isArray(extraTools) || !extraTools.every((t) => typeof t === "string" && t.trim() && t !== "Bash")) {
+    throw new TaskPackError(dir, "extraTools must be a list of scoped tool names, e.g. \"Bash(python3:*)\"");
+  }
+
+  const newtvPlaybook = obj.newtvPlaybook;
+  if (newtvPlaybook !== undefined && (typeof newtvPlaybook !== "string" || !/^p[0-9a-f]{8,32}$/.test(newtvPlaybook))) {
+    throw new TaskPackError(dir, "newtvPlaybook must be a NewTv.Dev playbook id like p0123abcd...");
+  }
+
   const starterDir = join(dir, "starter");
   const hiddenDir = join(dir, "hidden");
   if (!(await isDir(starterDir))) throw new TaskPackError(dir, "starter/ folder is missing");
@@ -102,5 +125,8 @@ export async function loadTaskPack(dir: string): Promise<TaskPack> {
     }
   }
 
-  return { id, title, prompt, maxTurns, timeoutSec, check, dir, starterDir, hiddenDir, knowledge };
+  return {
+    id, title, prompt, maxTurns, timeoutSec, check, dir, starterDir, hiddenDir, knowledge,
+    newtvPlaybook: newtvPlaybook as string | undefined, extraTools: extraTools as string[], reporter,
+  };
 }

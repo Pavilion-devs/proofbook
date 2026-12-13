@@ -44,10 +44,10 @@ test("default tools are least-privilege", () => {
 });
 
 test("recognises test commands", () => {
-  for (const c of ["npm test", "npm run test", "node --test", "node --test \"test/**/*.test.js\"", "npx vitest run", "cd app && npm test"]) {
+  for (const c of ["npm test", "npm run test", "node --test", "node --test \"test/**/*.test.js\"", "npx vitest run", "cd app && npm test", "python3 -m unittest", "python -m unittest discover -s tests", "python3 -m pytest -q", "pytest"]) {
     assert.ok(isTestCommand(c), c);
   }
-  for (const c of ["ls", "node server.js", "npm install", "cat test/basic.test.js"]) {
+  for (const c of ["ls", "node server.js", "npm install", "cat test/basic.test.js", "python3 main.py", "python3 -c \"import unittest\""]) {
     assert.ok(!isTestCommand(c), c);
   }
 });
@@ -125,5 +125,18 @@ test("a crashing binary yields a failed result with stderr", async () => {
     assert.equal(r.ok, false);
     assert.equal(r.exitCode, 2);
     assert.match(r.stderr, /boom/);
+  });
+});
+
+test("a run's extra tools are added to the defaults", async () => {
+  await withWorkdir(async (dir) => {
+    const log = join(dir, "..", `fake-log-extra-${process.pid}.json`);
+    const adapter = createClaudeAdapter({ command: process.execPath, commandArgs: [fake], env: { FAKE_CLAUDE_LOG: log } });
+    await adapter.run({ cwd: dir, prompt: "p", maxTurns: 1, timeoutSec: 10, extraTools: ["Bash(python3:*)"] });
+    const { argv } = JSON.parse(await readFile(log, "utf8"));
+    const tools = argv.find((a: string) => a.startsWith("--allowedTools=")).split("=")[1].split(",");
+    assert.ok(tools.includes("Bash(python3:*)"));
+    assert.ok(tools.includes("Edit"));
+    await rm(log);
   });
 });
