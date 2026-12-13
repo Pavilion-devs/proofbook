@@ -58,3 +58,5 @@ claude -p --model haiku \
 - On Node 22, `node --test hidden/` tries to import the folder and always fails. Use a glob: `node --test "hidden/**/*.test.js"`.
 - `node:test` sets `NODE_TEST_CONTEXT` in child processes. A nested `node --test` that inherits it always exits 0. Strip it from the env of every check command.
 - Your shell may default to an older Node. This repo pins 22 in `.nvmrc`.
+- `--max-turns` and the result's `num_turns` don't count the same thing: runs reported 13–15 turns under a 12-turn budget and finished normally. Don't set budgets from `num_turns` and expect an exact cut-off.
+- The safety check can refuse a command it can't parse, such as `${...}` inside an inline `node -e` script. Put scripts and commit messages in files.
