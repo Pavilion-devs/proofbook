@@ -107,3 +107,19 @@ test("rejects a starter that already contains the hidden tests", async () => {
     await assert.rejects(loadTaskPack(dir), /must not contain a hidden/);
   });
 });
+
+test("reads an optional setup command and its timeout", async () => {
+  await withPack(packFiles(), async (dir) => {
+    const pack = await loadTaskPack(dir);
+    assert.equal(pack.setup, undefined);
+    assert.equal(pack.setupTimeoutSec, 300);
+  });
+  await withPack(packFiles({ setup: "npm ci", setupTimeoutSec: 120 }), async (dir) => {
+    const pack = await loadTaskPack(dir);
+    assert.equal(pack.setup, "npm ci");
+    assert.equal(pack.setupTimeoutSec, 120);
+  });
+  await withPack(packFiles({ setup: "" }), async (dir) => {
+    await assert.rejects(loadTaskPack(dir), /setup/);
+  });
+});

@@ -191,3 +191,45 @@ test("a timeout or an exhausted turn budget is still the agent's failure", async
     }
   });
 });
+
+test("setup runs in the workdir before the agent starts", async () => {
+  const dir = await makeTree(packFiles({ setup: "node -e \"require('fs').writeFileSync('setup-ran.txt','yes')\"" }, {
+    "hidden/add.test.js": hidden, "starter/package.json": JSON.stringify({ type: "commonjs" }),
+  }));
+  const out = await mkdtemp(join(tmpdir(), "proofbook-results-"));
+  try {
+    const pack = await loadTaskPack(dir);
+    let sawSetup = false;
+    const adapter: AgentAdapter = {
+      name: "checks-setup", knowledgeFile: "CLAUDE.md",
+      async run({ cwd }) {
+        sawSetup = (await readFile(join(cwd, "setup-ran.txt"), "utf8").catch(() => "")) === "yes";
+        return baseResult;
+      },
+    };
+    const [run] = await runExperiment({
+      pack, adapter, reps: 1, concurrency: 1, arms: [await resolveKnowledge("none", pack)],
+      resultsPath: join(out, "results.json"), runsDir: join(out, "runs"),
+    });
+    assert.equal(sawSetup, true);
+    assert.equal(run.error, undefined);
+  } finally { await removeTree(dir); await rm(out, { recursive: true, force: true }); }
+});
+
+test("a failed setup is an infrastructure error and the agent never runs", async () => {
+  const dir = await makeTree(packFiles({ setup: "node -e \"console.error('registry down'); process.exit(3)\"" }, {
+    "hidden/add.test.js": hidden,
+  }));
+  const out = await mkdtemp(join(tmpdir(), "proofbook-results-"));
+  try {
+    const pack = await loadTaskPack(dir);
+    let agentRan = false;
+    const adapter: AgentAdapter = { name: "x", knowledgeFile: "CLAUDE.md", async run() { agentRan = true; return baseResult; } };
+    const [run] = await runExperiment({
+      pack, adapter, reps: 1, concurrency: 1, arms: [await resolveKnowledge("none", pack)],
+      resultsPath: join(out, "results.json"), runsDir: join(out, "runs"),
+    });
+    assert.equal(agentRan, false);
+    assert.match(run.error ?? "", /setup failed \(exit 3\).*registry down/s);
+  } finally { await removeTree(dir); await rm(out, { recursive: true, force: true }); }
+});

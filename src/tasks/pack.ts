@@ -27,6 +27,9 @@ export interface TaskPack {
   extraTools: string[];
   /** How the check command reports results: node:test TAP or Python unittest. */
   reporter: Reporter;
+  /** Optional command run in the workdir before the agent starts, e.g. "npm ci". */
+  setup?: string;
+  setupTimeoutSec: number;
 }
 
 export type Reporter = "tap" | "unittest";
@@ -106,6 +109,9 @@ export async function loadTaskPack(dir: string): Promise<TaskPack> {
     throw new TaskPackError(dir, "newtvPlaybook must be a NewTv.Dev playbook id like p0123abcd...");
   }
 
+  const setup = obj.setup === undefined ? undefined : nonEmptyString(dir, obj, "setup");
+  const setupTimeoutSec = intInRange(dir, obj, "setupTimeoutSec", 300, 10, 1800);
+
   const starterDir = join(dir, "starter");
   const hiddenDir = join(dir, "hidden");
   if (!(await isDir(starterDir))) throw new TaskPackError(dir, "starter/ folder is missing");
@@ -128,5 +134,6 @@ export async function loadTaskPack(dir: string): Promise<TaskPack> {
   return {
     id, title, prompt, maxTurns, timeoutSec, check, dir, starterDir, hiddenDir, knowledge,
     newtvPlaybook: newtvPlaybook as string | undefined, extraTools: extraTools as string[], reporter,
+    setup, setupTimeoutSec,
   };
 }

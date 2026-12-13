@@ -7,6 +7,7 @@ import type { KnowledgeArm } from "../knowledge/resolve.ts";
 import type { TaskPack } from "../tasks/pack.ts";
 import { grade, type GradeResult } from "../grader/grade.ts";
 import { runPool } from "./pool.ts";
+import { execGroup } from "../util/exec.ts";
 
 export interface RunRecord {
   runId: string;
@@ -81,6 +82,15 @@ async function runOne(o: ExperimentOptions, arm: KnowledgeArm, rep: number): Pro
   };
   try {
     await cp(o.pack.starterDir, workdir, { recursive: true });
+    // Setup (e.g. npm ci) is the task's environment, not the agent's work:
+    // it runs before the agent, and a failure is an infrastructure error.
+    if (o.pack.setup) {
+      const s = await execGroup(o.pack.setup, [], { cwd: workdir, shell: true, timeoutMs: o.pack.setupTimeoutSec * 1000 });
+      if (s.exitCode !== 0 || s.timedOut) {
+        record.error = `setup failed (${s.timedOut ? "timed out" : `exit ${s.exitCode}`}): ${(s.stderr || s.stdout).trim().slice(-300)}`;
+        return record;
+      }
+    }
     if (arm.text !== null) await writeFile(join(workdir, o.adapter.knowledgeFile), arm.text);
 
     const a = await o.adapter.run({
