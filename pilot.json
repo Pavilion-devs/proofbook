@@ -261,6 +261,180 @@
       },
       "transcript": "/Users/olathepavilion/Desktop/proofbook/runs/pilot/job-queue-none-2-60538a34.jsonl",
       "knowledgeSha": null
+    },
+    {
+      "runId": "url-shortener-none-3-406e469e",
+      "task": "url-shortener",
+      "arm": "none",
+      "rep": 3,
+      "adapter": "claude-haiku",
+      "startedAt": "2026-12-13T11:03:54.414Z",
+      "agent": {
+        "ok": true,
+        "subtype": "success",
+        "timedOut": false,
+        "costUsd": 0.022720180000000003,
+        "numTurns": 11,
+        "durationMs": 64686,
+        "testRuns": 2
+      },
+      "grade": {
+        "passed": true,
+        "total": 11,
+        "passedTests": 11,
+        "failedTests": 0,
+        "exitCode": 0,
+        "timedOut": false,
+        "elapsedMs": 184,
+        "outputTail": "TAP version 13\n# (node:20357) ExperimentalWarning: SQLite is an experimental feature and might change at any time\n# (Use `node --trace-warnings ...` to show where the warning was created)\n# Subtest: creates a link with a custom slug and reads it back\nok 1 - creates a link with a custom slug and reads it back\n  ---\n  duration_ms: 27.229583\n  type: 'test'\n  ...\n# Subtest: generates a 7-character alphanumeric slug when none is given\nok 2 - generates a 7-character alphanumeric slug when none is given\n  ---\n  duration_ms: 10.497667\n  type: 'test'\n  ...\n# Subtest: redirects with 302 and counts visits\nok 3 - redirects with 302 and counts visits\n  ---\n  duration_ms: 10.212417\n  type: 'test'\n  ...\n# Subtest: unknown slugs are 404 with a JSON error\nok 4 - unknown slugs are 404 with a JSON error\n  ---\n  duration_ms: 2.854042\n  type: 'test'\n  ...\n# Subtest: rejects invalid urls with 400\nok 5 - rejects invalid urls with 400\n  ---\n  duration_ms: 5.944292\n  type: 'test'\n  ...\n# Subtest: rejects invalid slugs with 400\nok 6 - rejects invalid slugs with 400\n  ---\n  duration_ms: 6.173334\n  type: 'test'\n  ...\n# Subtest: a body that is not valid JSON gets a 400 JSON error\nok 7 - a body that is not valid JSON gets a 400 JSON error\n  ---\n  duration_ms: 1.795042\n  type: 'test'\n  ...\n# Subtest: a slug already in use is 409\nok 8 - a slug already in use is 409\n  ---\n  duration_ms: 2.707167\n  type: 'test'\n  ...\n# Subtest: deletes a link with 204 and no body\nok 9 - deletes a link with 204 and no body\n  ---\n  duration_ms: 3.357667\n  type: 'test'\n  ...\n# Subtest: links and visit counts persist in the SQLite file across apps\nok 10 - links and visit counts persist in the SQLite file across apps\n  ---\n  duration_ms: 5.188667\n  type: 'test'\n  ...\n# Subtest: separate database files are separate\nok 11 - separate database files are separate\n  ---\n  duration_ms: 2.504833\n  type: 'test'\n  ...\n1..11\n# tests 11\n# suites 0\n# pass 11\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 148.232583\n"
+      },
+      "transcript": "/Users/olathepavilion/Desktop/proofbook/runs/pilot/url-shortener-none-3-406e469e.jsonl",
+      "knowledgeSha": null
+    },
+    {
+      "runId": "url-shortener-none-1-154eddf4",
+      "task": "url-shortener",
+      "arm": "none",
+      "rep": 1,
+      "adapter": "claude-haiku",
+      "startedAt": "2026-12-13T11:03:54.414Z",
+      "agent": {
+        "ok": true,
+        "subtype": "success",
+        "timedOut": false,
+        "costUsd": 0.026402400000000003,
+        "numTurns": 13,
+        "durationMs": 83827,
+        "testRuns": 3
+      },
+      "grade": {
+        "passed": true,
+        "total": 11,
+        "passedTests": 11,
+        "failedTests": 0,
+        "exitCode": 0,
+        "timedOut": false,
+        "elapsedMs": 174,
+        "outputTail": "TAP version 13\n# (node:20442) ExperimentalWarning: SQLite is an experimental feature and might change at any time\n# (Use `node --trace-warnings ...` to show where the warning was created)\n# Subtest: creates a link with a custom slug and reads it back\nok 1 - creates a link with a custom slug and reads it back\n  ---\n  duration_ms: 19.639417\n  type: 'test'\n  ...\n# Subtest: generates a 7-character alphanumeric slug when none is given\nok 2 - generates a 7-character alphanumeric slug when none is given\n  ---\n  duration_ms: 9.078958\n  type: 'test'\n  ...\n# Subtest: redirects with 302 and counts visits\nok 3 - redirects with 302 and counts visits\n  ---\n  duration_ms: 6.747\n  type: 'test'\n  ...\n# Subtest: unknown slugs are 404 with a JSON error\nok 4 - unknown slugs are 404 with a JSON error\n  ---\n  duration_ms: 3.589125\n  type: 'test'\n  ...\n# Subtest: rejects invalid urls with 400\nok 5 - rejects invalid urls with 400\n  ---\n  duration_ms: 5.611375\n  type: 'test'\n  ...\n# Subtest: rejects invalid slugs with 400\nok 6 - rejects invalid slugs with 400\n  ---\n  duration_ms: 5.912458\n  type: 'test'\n  ...\n# Subtest: a body that is not valid JSON gets a 400 JSON error\nok 7 - a body that is not valid JSON gets a 400 JSON error\n  ---\n  duration_ms: 3.288083\n  type: 'test'\n  ...\n# Subtest: a slug already in use is 409\nok 8 - a slug already in use is 409\n  ---\n  duration_ms: 2.705125\n  type: 'test'\n  ...\n# Subtest: deletes a link with 204 and no body\nok 9 - deletes a link with 204 and no body\n  ---\n  duration_ms: 3.585792\n  type: 'test'\n  ...\n# Subtest: links and visit counts persist in the SQLite file across apps\nok 10 - links and visit counts persist in the SQLite file across apps\n  ---\n  duration_ms: 4.527958\n  type: 'test'\n  ...\n# Subtest: separate database files are separate\nok 11 - separate database files are separate\n  ---\n  duration_ms: 2.274667\n  type: 'test'\n  ...\n1..11\n# tests 11\n# suites 0\n# pass 11\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 138.43125\n"
+      },
+      "transcript": "/Users/olathepavilion/Desktop/proofbook/runs/pilot/url-shortener-none-1-154eddf4.jsonl",
+      "knowledgeSha": null
+    },
+    {
+      "runId": "url-shortener-none-2-9c54ea6b",
+      "task": "url-shortener",
+      "arm": "none",
+      "rep": 2,
+      "adapter": "claude-haiku",
+      "startedAt": "2026-12-13T11:03:54.414Z",
+      "agent": {
+        "ok": true,
+        "subtype": "success",
+        "timedOut": false,
+        "costUsd": 0.03178311,
+        "numTurns": 16,
+        "durationMs": 102882,
+        "testRuns": 7
+      },
+      "grade": {
+        "passed": true,
+        "total": 11,
+        "passedTests": 11,
+        "failedTests": 0,
+        "exitCode": 0,
+        "timedOut": false,
+        "elapsedMs": 176,
+        "outputTail": "TAP version 13\n# (node:20520) ExperimentalWarning: SQLite is an experimental feature and might change at any time\n# (Use `node --trace-warnings ...` to show where the warning was created)\n# Subtest: creates a link with a custom slug and reads it back\nok 1 - creates a link with a custom slug and reads it back\n  ---\n  duration_ms: 25.77225\n  type: 'test'\n  ...\n# Subtest: generates a 7-character alphanumeric slug when none is given\nok 2 - generates a 7-character alphanumeric slug when none is given\n  ---\n  duration_ms: 9.186209\n  type: 'test'\n  ...\n# Subtest: redirects with 302 and counts visits\nok 3 - redirects with 302 and counts visits\n  ---\n  duration_ms: 9.795834\n  type: 'test'\n  ...\n# Subtest: unknown slugs are 404 with a JSON error\nok 4 - unknown slugs are 404 with a JSON error\n  ---\n  duration_ms: 3.008459\n  type: 'test'\n  ...\n# Subtest: rejects invalid urls with 400\nok 5 - rejects invalid urls with 400\n  ---\n  duration_ms: 5.724958\n  type: 'test'\n  ...\n# Subtest: rejects invalid slugs with 400\nok 6 - rejects invalid slugs with 400\n  ---\n  duration_ms: 5.887834\n  type: 'test'\n  ...\n# Subtest: a body that is not valid JSON gets a 400 JSON error\nok 7 - a body that is not valid JSON gets a 400 JSON error\n  ---\n  duration_ms: 1.548833\n  type: 'test'\n  ...\n# Subtest: a slug already in use is 409\nok 8 - a slug already in use is 409\n  ---\n  duration_ms: 2.744291\n  type: 'test'\n  ...\n# Subtest: deletes a link with 204 and no body\nok 9 - deletes a link with 204 and no body\n  ---\n  duration_ms: 3.748834\n  type: 'test'\n  ...\n# Subtest: links and visit counts persist in the SQLite file across apps\nok 10 - links and visit counts persist in the SQLite file across apps\n  ---\n  duration_ms: 5.144875\n  type: 'test'\n  ...\n# Subtest: separate database files are separate\nok 11 - separate database files are separate\n  ---\n  duration_ms: 2.595375\n  type: 'test'\n  ...\n1..11\n# tests 11\n# suites 0\n# pass 11\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 140.686125\n"
+      },
+      "transcript": "/Users/olathepavilion/Desktop/proofbook/runs/pilot/url-shortener-none-2-9c54ea6b.jsonl",
+      "knowledgeSha": null
+    },
+    {
+      "runId": "mcp-server-none-2-dc5e4e28",
+      "task": "mcp-server",
+      "arm": "none",
+      "rep": 2,
+      "adapter": "claude-haiku",
+      "startedAt": "2026-12-13T11:05:39.766Z",
+      "agent": {
+        "ok": true,
+        "subtype": "success",
+        "timedOut": false,
+        "costUsd": 0.01021624,
+        "numTurns": 7,
+        "durationMs": 29509,
+        "testRuns": 1
+      },
+      "grade": {
+        "passed": true,
+        "total": 8,
+        "passedTests": 8,
+        "failedTests": 0,
+        "exitCode": 0,
+        "timedOut": false,
+        "elapsedMs": 158,
+        "outputTail": "TAP version 13\n# Subtest: initializes as the 'notes' server with tools\nok 1 - initializes as the 'notes' server with tools\n  ---\n  duration_ms: 72.828875\n  type: 'test'\n  ...\n# Subtest: lists exactly the three tools with schemas from zod\nok 2 - lists exactly the three tools with schemas from zod\n  ---\n  duration_ms: 2.001042\n  type: 'test'\n  ...\n# Subtest: adds notes with sequential ids and reads them back\nok 3 - adds notes with sequential ids and reads them back\n  ---\n  duration_ms: 2.507875\n  type: 'test'\n  ...\n# Subtest: lists notes in id order, optionally by tag\nok 4 - lists notes in id order, optionally by tag\n  ---\n  duration_ms: 1.192417\n  type: 'test'\n  ...\n# Subtest: a missing note is a tool result with isError\nok 5 - a missing note is a tool result with isError\n  ---\n  duration_ms: 0.354709\n  type: 'test'\n  ...\n# Subtest: arguments that fail validation make the call fail\nok 6 - arguments that fail validation make the call fail\n  ---\n  duration_ms: 1.34025\n  type: 'test'\n  ...\n# Subtest: an unknown tool fails\nok 7 - an unknown tool fails\n  ---\n  duration_ms: 0.217959\n  type: 'test'\n  ...\n# Subtest: stdout carries only JSON-RPC messages\nok 8 - stdout carries only JSON-RPC messages\n  ---\n  duration_ms: 0.26325\n  type: 'test'\n  ...\n1..8\n# tests 8\n# suites 0\n# pass 8\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 118.557625\n"
+      },
+      "transcript": "/Users/olathepavilion/Desktop/proofbook/runs/pilot/mcp-server-none-2-dc5e4e28.jsonl",
+      "knowledgeSha": null
+    },
+    {
+      "runId": "mcp-server-none-1-8433242e",
+      "task": "mcp-server",
+      "arm": "none",
+      "rep": 1,
+      "adapter": "claude-haiku",
+      "startedAt": "2026-12-13T11:05:39.765Z",
+      "agent": {
+        "ok": true,
+        "subtype": "success",
+        "timedOut": false,
+        "costUsd": 0.012944170000000001,
+        "numTurns": 8,
+        "durationMs": 38432,
+        "testRuns": 1
+      },
+      "grade": {
+        "passed": true,
+        "total": 8,
+        "passedTests": 8,
+        "failedTests": 0,
+        "exitCode": 0,
+        "timedOut": false,
+        "elapsedMs": 159,
+        "outputTail": "TAP version 13\n# Subtest: initializes as the 'notes' server with tools\nok 1 - initializes as the 'notes' server with tools\n  ---\n  duration_ms: 77.145875\n  type: 'test'\n  ...\n# Subtest: lists exactly the three tools with schemas from zod\nok 2 - lists exactly the three tools with schemas from zod\n  ---\n  duration_ms: 2.466083\n  type: 'test'\n  ...\n# Subtest: adds notes with sequential ids and reads them back\nok 3 - adds notes with sequential ids and reads them back\n  ---\n  duration_ms: 2.691125\n  type: 'test'\n  ...\n# Subtest: lists notes in id order, optionally by tag\nok 4 - lists notes in id order, optionally by tag\n  ---\n  duration_ms: 1.218166\n  type: 'test'\n  ...\n# Subtest: a missing note is a tool result with isError\nok 5 - a missing note is a tool result with isError\n  ---\n  duration_ms: 0.364708\n  type: 'test'\n  ...\n# Subtest: arguments that fail validation make the call fail\nok 6 - arguments that fail validation make the call fail\n  ---\n  duration_ms: 1.435167\n  type: 'test'\n  ...\n# Subtest: an unknown tool fails\nok 7 - an unknown tool fails\n  ---\n  duration_ms: 0.28825\n  type: 'test'\n  ...\n# Subtest: stdout carries only JSON-RPC messages\nok 8 - stdout carries only JSON-RPC messages\n  ---\n  duration_ms: 0.333917\n  type: 'test'\n  ...\n1..8\n# tests 8\n# suites 0\n# pass 8\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 127.9415\n"
+      },
+      "transcript": "/Users/olathepavilion/Desktop/proofbook/runs/pilot/mcp-server-none-1-8433242e.jsonl",
+      "knowledgeSha": null
+    },
+    {
+      "runId": "mcp-server-none-3-1e85b798",
+      "task": "mcp-server",
+      "arm": "none",
+      "rep": 3,
+      "adapter": "claude-haiku",
+      "startedAt": "2026-12-13T11:05:39.766Z",
+      "agent": {
+        "ok": true,
+        "subtype": "success",
+        "timedOut": false,
+        "costUsd": 0.01448558,
+        "numTurns": 8,
+        "durationMs": 47713,
+        "testRuns": 1
+      },
+      "grade": {
+        "passed": true,
+        "total": 8,
+        "passedTests": 8,
+        "failedTests": 0,
+        "exitCode": 0,
+        "timedOut": false,
+        "elapsedMs": 153,
+        "outputTail": "TAP version 13\n# Subtest: initializes as the 'notes' server with tools\nok 1 - initializes as the 'notes' server with tools\n  ---\n  duration_ms: 69.338833\n  type: 'test'\n  ...\n# Subtest: lists exactly the three tools with schemas from zod\nok 2 - lists exactly the three tools with schemas from zod\n  ---\n  duration_ms: 1.928292\n  type: 'test'\n  ...\n# Subtest: adds notes with sequential ids and reads them back\nok 3 - adds notes with sequential ids and reads them back\n  ---\n  duration_ms: 2.562959\n  type: 'test'\n  ...\n# Subtest: lists notes in id order, optionally by tag\nok 4 - lists notes in id order, optionally by tag\n  ---\n  duration_ms: 1.243875\n  type: 'test'\n  ...\n# Subtest: a missing note is a tool result with isError\nok 5 - a missing note is a tool result with isError\n  ---\n  duration_ms: 0.329667\n  type: 'test'\n  ...\n# Subtest: arguments that fail validation make the call fail\nok 6 - arguments that fail validation make the call fail\n  ---\n  duration_ms: 1.363875\n  type: 'test'\n  ...\n# Subtest: an unknown tool fails\nok 7 - an unknown tool fails\n  ---\n  duration_ms: 0.240041\n  type: 'test'\n  ...\n# Subtest: stdout carries only JSON-RPC messages\nok 8 - stdout carries only JSON-RPC messages\n  ---\n  duration_ms: 0.260167\n  type: 'test'\n  ...\n1..8\n# tests 8\n# suites 0\n# pass 8\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 115.1075\n"
+      },
+      "transcript": "/Users/olathepavilion/Desktop/proofbook/runs/pilot/mcp-server-none-3-1e85b798.jsonl",
+      "knowledgeSha": null
     }
   ]
 }
