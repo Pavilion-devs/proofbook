@@ -50,7 +50,7 @@ test("a task name resolves under tasks/, a path stays a path", () => {
 
 const arm = (a: string, passes: number, n: number) => ({
   arm: a, n, passes, passRate: passes / n, ci95: [0.1, 0.9] as [number, number], excluded: 0,
-  meanCostUsd: 0.0412, meanTestRuns: 2.4, meanDurationMs: 61000, meanTestsPassed: 3.2, versions: a === "none" ? 0 : 1, budgets: [30],
+  meanCostUsd: 0.0412, meanTestRuns: 2.4, meanDurationMs: 61000, meanTestsPassed: 3.2, versions: a === "none" ? 0 : 1, budgets: [30], costs: [0.0412], meanTurns: 9.4,
 });
 
 test("summary shows raw counts, verdicts and the noise caveat", () => {
@@ -59,7 +59,10 @@ test("summary shows raw counts, verdicts and the noise caveat", () => {
   const s: TaskSummary = {
     task: "calibration",
     arms: [none, rule],
-    comparisons: [{ baseline: none, treatment: rule, deltaPassRate: 1, costRatio: 1, pValue: 2 / 252, verdict: "helps", notes: ["a note"] }],
+    comparisons: [{
+      baseline: none, treatment: rule, deltaPassRate: 1, costRatio: 0.62, pValue: 2 / 252, verdict: "helps",
+      costChange: -0.38, costP: 0.0317, efficiency: "more efficient", notes: ["a note"],
+    }],
   };
   const out = formatSummary(s);
   assert.match(out, /calibration/);
@@ -68,5 +71,8 @@ test("summary shows raw counts, verdicts and the noise caveat", () => {
   assert.match(out, /\$0\.041/);
   assert.match(out, /rule vs none: helps \(\+5\/5 → \+100 points, p=0\.008\)/);
   assert.match(out, /a note/);
+  assert.match(out, /turns/);
+  assert.match(out, /9\.4/);
+  assert.match(out, /rule vs none efficiency: more efficient \(cost -38%, p=0\.032\)/);
   assert.match(out, /small samples/i);
 });

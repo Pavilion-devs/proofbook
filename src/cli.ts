@@ -5,7 +5,7 @@ import { loadTaskPack } from "./tasks/pack.ts";
 import { resolveKnowledge } from "./knowledge/resolve.ts";
 import { createClaudeAdapter } from "./adapters/claude.ts";
 import { runExperiment, type ResultsFile } from "./runner/run.ts";
-import { summarizeTask, VERDICT_RULES, type TaskSummary } from "./stats/stats.ts";
+import { summarizeTask, VERDICT_RULES, EFFICIENCY_RULES, type TaskSummary } from "./stats/stats.ts";
 
 export const USAGE = `proofbook: unit tests for agent knowledge
 
@@ -91,13 +91,14 @@ const signed = (x: number) => (x > 0 ? `+${x}` : `${x}`);
 
 export function formatSummary(s: TaskSummary): string {
   const lines = [`Task: ${s.task}`, ""];
-  lines.push("arm           passed   95% CI        hidden tests  test runs  mean cost  mean time");
+  lines.push("arm           passed   95% CI        hidden tests  turns  test runs  mean cost  mean time");
   for (const a of s.arms) {
     lines.push([
       a.arm.padEnd(13),
       `${a.passes}/${a.n}`.padEnd(8),
       `${pct(a.ci95[0])}–${pct(a.ci95[1])}`.padEnd(13),
       a.meanTestsPassed.toFixed(1).padEnd(13),
+      a.meanTurns.toFixed(1).padEnd(6),
       a.meanTestRuns.toFixed(1).padEnd(10),
       `$${a.meanCostUsd.toFixed(3)}`.padEnd(10),
       `${Math.round(a.meanDurationMs / 1000)}s`,
@@ -108,10 +109,13 @@ export function formatSummary(s: TaskSummary): string {
     const dp = c.treatment.passes - c.baseline.passes;
     const points = Math.round(c.deltaPassRate * 100);
     lines.push(`${c.treatment.arm} vs ${c.baseline.arm}: ${c.verdict} (${signed(dp)}/${c.treatment.n} → ${signed(points)} points, p=${c.pValue.toFixed(3)})`);
+    const cost = c.costChange === null ? "cost n/a" : `cost ${c.costChange > 0 ? "+" : ""}${Math.round(c.costChange * 100)}%`;
+    lines.push(`${c.treatment.arm} vs ${c.baseline.arm} efficiency: ${c.efficiency} (${cost}, p=${c.costP.toFixed(3)})`);
     for (const n of c.notes) lines.push(`  note: ${n}`);
   }
   lines.push("");
   lines.push(`Verdict rules (fixed before running): helps = pass rate up ${VERDICT_RULES.minDelta * 100}+ points at under ${VERDICT_RULES.maxCostRatio}x cost; hurts = down ${VERDICT_RULES.minDelta * 100}+ points; at least ${VERDICT_RULES.minRuns} valid runs per arm.`);
+  lines.push(`Efficiency rule (fixed before the main runs): mean cost ${EFFICIENCY_RULES.minChange * 100}%+ lower (or higher) with permutation p <= ${EFFICIENCY_RULES.maxP}, and for "more efficient" a pass rate no lower.`);
   lines.push("These are small samples: read the raw counts, not just the verdict.");
   return lines.join("\n");
 }

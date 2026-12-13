@@ -105,3 +105,48 @@ test("an arm that mixes turn budgets gets a note", () => {
   const c = summarizeTask("t", runs).comparisons[0];
   assert.ok(c.notes.some((n) => /arm none mixes turn budgets \(10, 30\)/.test(n)), c.notes.join("; "));
 });
+
+import { permutationP } from "../src/stats/stats.ts";
+
+test("exact permutation p for a difference in means, hand-checked", () => {
+  // Fully separated 5 vs 5: only 2 of the 252 splits are this extreme.
+  close(permutationP([1, 1, 1, 1, 1], [2, 2, 2, 2, 2]), 2 / 252);
+  close(permutationP([1, 2, 3, 4, 5], [1, 2, 3, 4, 5]), 1);
+  close(permutationP([3], [3]), 1);
+  assert.equal(permutationP([], [1, 2]), 1);
+});
+
+const costed = (label: string, passes: number, costs: number[]) =>
+  costs.map((cost, i) => run(label, i < passes, { cost }));
+
+test("efficiency: more efficient at 30%+ lower cost, p <= 0.05, pass rate not lower", () => {
+  const runs = [...costed("none", 5, [0.10, 0.11, 0.12, 0.10, 0.11]), ...costed("newtv", 5, [0.05, 0.06, 0.05, 0.06, 0.05])];
+  const c = summarizeTask("t", runs).comparisons[0];
+  assert.equal(c.efficiency, "more efficient");
+  assert.ok(c.costChange! < -0.3);
+  assert.ok(c.costP <= 0.05);
+});
+
+test("efficiency: less efficient at 30%+ higher cost", () => {
+  const runs = [...costed("none", 5, [0.05, 0.06, 0.05, 0.06, 0.05]), ...costed("newtv", 5, [0.10, 0.11, 0.12, 0.10, 0.11])];
+  assert.equal(summarizeTask("t", runs).comparisons[0].efficiency, "less efficient");
+});
+
+test("efficiency: a big but noisy cost gap is no measurable effect", () => {
+  const runs = [...costed("none", 5, [0.02, 0.20, 0.03, 0.18, 0.05]), ...costed("newtv", 5, [0.01, 0.02, 0.15, 0.03, 0.04])];
+  const c = summarizeTask("t", runs).comparisons[0];
+  assert.ok(c.costChange! < -0.3, "the means differ by more than 30%");
+  assert.equal(c.efficiency, "no measurable efficiency effect");
+});
+
+test("efficiency: cheaper but passing less often is not 'more efficient'", () => {
+  const runs = [...costed("none", 5, [0.10, 0.11, 0.12, 0.10, 0.11]), ...costed("newtv", 4, [0.05, 0.06, 0.05, 0.06, 0.05])];
+  const c = summarizeTask("t", runs).comparisons[0];
+  assert.equal(c.efficiency, "no measurable efficiency effect");
+  assert.ok(c.notes.some((n) => /pass rate/.test(n)));
+});
+
+test("efficiency: too few runs gets no efficiency verdict", () => {
+  const runs = [...costed("none", 2, [0.1, 0.1]), ...costed("newtv", 2, [0.01, 0.01])];
+  assert.equal(summarizeTask("t", runs).comparisons[0].efficiency, "too few runs");
+});

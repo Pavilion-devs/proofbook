@@ -11,7 +11,17 @@ import type { RunRecord } from "../runner/run.ts";
  */
 export const VERDICT_RULES = { minDelta: 0.4, maxCostRatio: 2, minRuns: 3 } as const;
 
+/**
+ * Pre-registered efficiency rule (PREREGISTRATION.md, fixed before the main runs).
+ * Primary metric: mean cost per run.
+ *   more efficient   cost >= 30% lower, exact permutation p <= 0.05, pass rate not lower
+ *   less efficient   cost >= 30% higher, p <= 0.05
+ *   no measurable efficiency effect   anything else
+ */
+export const EFFICIENCY_RULES = { minChange: 0.3, maxP: 0.05 } as const;
+
 export type Verdict = "helps" | "hurts" | "no measurable effect" | "too few runs";
+export type EfficiencyVerdict = "more efficient" | "less efficient" | "no measurable efficiency effect" | "too few runs";
 
 export interface ArmSummary {
   arm: string;
@@ -23,12 +33,15 @@ export interface ArmSummary {
   excluded: number;
   meanCostUsd: number;
   meanTestRuns: number;
+  meanTurns: number;
   meanDurationMs: number;
   meanTestsPassed: number;
   /** Distinct knowledge texts seen in this arm (should be 0 for none, 1 otherwise). */
   versions: number;
   /** Distinct turn budgets seen in this arm (should be one). */
   budgets: number[];
+  /** Per-run cost of the valid runs, for the efficiency test. */
+  costs: number[];
 }
 
 export interface Comparison {
@@ -38,6 +51,11 @@ export interface Comparison {
   costRatio: number | null;
   pValue: number;
   verdict: Verdict;
+  /** Relative change in mean cost (treatment / baseline - 1), null if the baseline cost is 0. */
+  costChange: number | null;
+  /** Two-sided exact permutation p-value for the difference in mean cost. */
+  costP: number;
+  efficiency: EfficiencyVerdict;
   notes: string[];
 }
 
@@ -82,6 +100,49 @@ export function wilson(k: number, n: number, z = 1.96): [number, number] {
 
 const mean = (xs: number[]) => (xs.length ? xs.reduce((s, x) => s + x, 0) / xs.length : 0);
 
+function choose(n: number, k: number): number {
+  let c = 1;
+  for (let i = 1; i <= k; i++) c = (c * (n - k + i)) / i;
+  return Math.round(c);
+}
+
+/**
+ * Two-sided permutation p-value for a difference in means between a and b.
+ * Exact (every split of the pooled values) up to 20,000 splits; beyond
+ * that, 20,000 seeded random splits, so results are reproducible.
+ */
+export function permutationP(a: number[], b: number[]): number {
+  if (a.length === 0 || b.length === 0) return 1;
+  const pooled = [...a, ...b];
+  const n = pooled.length, k = a.length;
+  const total = pooled.reduce((s, x) => s + x, 0);
+  const observed = Math.abs(mean(a) - mean(b));
+  const eps = 1e-12;
+  const extreme = (sumA: number) => Math.abs(sumA / k - (total - sumA) / (n - k)) >= observed - eps;
+
+  if (choose(n, k) <= 20_000) {
+    let hits = 0, splits = 0;
+    const walk = (start: number, left: number, sum: number) => {
+      if (left === 0) { splits++; if (extreme(sum)) hits++; return; }
+      for (let i = start; i <= n - left; i++) walk(i + 1, left - 1, sum + pooled[i]);
+    };
+    walk(0, k, 0);
+    return hits / splits;
+  }
+  let seed = 0x9e3779b9;
+  const rand = () => { seed = (seed * 1664525 + 1013904223) >>> 0; return seed / 2 ** 32; };
+  let hits = 0;
+  const samples = 20_000;
+  for (let s = 0; s < samples; s++) {
+    const idx = pooled.map((_, i) => i);
+    for (let i = 0; i < k; i++) { const j = i + Math.floor(rand() * (n - i)); [idx[i], idx[j]] = [idx[j], idx[i]]; }
+    let sum = 0;
+    for (let i = 0; i < k; i++) sum += pooled[idx[i]];
+    if (extreme(sum)) hits++;
+  }
+  return (hits + 1) / (samples + 1);
+}
+
 export function summarizeArm(arm: string, runs: RunRecord[]): ArmSummary {
   const mine = runs.filter((r) => r.arm === arm);
   // An infrastructure error (rate limit, crash before the agent ran) says
@@ -97,9 +158,11 @@ export function summarizeArm(arm: string, runs: RunRecord[]): ArmSummary {
     excluded: mine.length - valid.length,
     meanCostUsd: mean(valid.map((r) => r.agent.costUsd)),
     meanTestRuns: mean(valid.map((r) => r.agent.testRuns)),
+    meanTurns: mean(valid.map((r) => r.agent.numTurns)),
     meanDurationMs: mean(valid.map((r) => r.agent.durationMs)),
     meanTestsPassed: mean(valid.map((r) => r.grade.passedTests)),
     versions: new Set(mine.map((r) => r.knowledgeSha).filter(Boolean)).size,
+    costs: valid.map((r) => r.agent.costUsd),
     budgets: [...new Set(mine.map((r) => r.maxTurns).filter((x): x is number => typeof x === "number"))].sort((a, b) => a - b),
   };
 }
@@ -133,7 +196,20 @@ export function compareArms(baseline: ArmSummary, treatment: ArmSummary): Compar
   if (baseline.excluded || treatment.excluded) {
     notes.push(`${baseline.excluded + treatment.excluded} run(s) excluded for infrastructure errors`);
   }
-  return { baseline, treatment, deltaPassRate, costRatio, pValue, verdict, notes };
+  const costChange = costRatio === null ? null : costRatio - 1;
+  const costP = permutationP(treatment.costs, baseline.costs);
+  let efficiency: EfficiencyVerdict = "no measurable efficiency effect";
+  if (verdict === "too few runs") {
+    efficiency = "too few runs";
+  } else if (costChange !== null && costP <= EFFICIENCY_RULES.maxP) {
+    if (costChange <= -EFFICIENCY_RULES.minChange) {
+      if (treatment.passRate >= baseline.passRate - eps) efficiency = "more efficient";
+      else notes.push("cost fell, but so did the pass rate, so this is not counted as more efficient");
+    } else if (costChange >= EFFICIENCY_RULES.minChange) {
+      efficiency = "less efficient";
+    }
+  }
+  return { baseline, treatment, deltaPassRate, costRatio, pValue, verdict, costChange, costP, efficiency, notes };
 }
 
 /** Summarise one task: every arm, and each non-baseline arm against the baseline. */
