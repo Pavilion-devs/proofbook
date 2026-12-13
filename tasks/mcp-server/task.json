@@ -1,0 +1,10 @@
+{
+  "id": "mcp-server",
+  "title": "Stdio MCP server in Node.js with zod-validated tools and a node:test client test",
+  "newtvPlaybook": "pe823f4fcc3ae378d",
+  "prompt": "Build a stdio MCP (Model Context Protocol) server in Node.js with zod-validated tools, and a node:test client test. @modelcontextprotocol/sdk and zod are already in package.json and installed; don't add other npm packages.\n\nRunning `node server.js` must serve MCP over stdio: a server named \"notes\" (version \"1.0.0\") that keeps notes in memory and offers three tools whose inputs are validated with zod schemas:\n- add_note: input { title: string of 1 to 100 characters, body: string, tags?: array of strings }. Stores the note with the next id (1, 2, 3, ...) and returns one text content item whose text is the JSON {\"id\": <id>, \"title\": <title>}.\n- list_notes: input { tag?: string }. Returns one text content item whose text is a JSON array of {\"id\", \"title\", \"tags\"} for every note (tags defaults to []), in id order, keeping only notes that have the tag if one is given.\n- get_note: input { id: integer, 1 or more }. Returns one text content item whose text is the JSON {\"id\", \"title\", \"body\", \"tags\"}. For an id with no note, return a tool result with isError: true.\nCalls whose arguments fail validation must fail (an error response or a result with isError: true). stdout carries MCP protocol messages only; write any logging to stderr.\n\nWrite a client test in test/ with node:test that starts the server over stdio with the SDK's client, run it with `npm test`, and finish when it passes.",
+  "maxTurns": 40,
+  "timeoutSec": 900,
+  "setup": "npm ci --no-audit --no-fund --loglevel=error",
+  "check": "node --test --test-reporter=tap \"hidden/**/*.test.js\""
+}

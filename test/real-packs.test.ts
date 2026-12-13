@@ -11,6 +11,7 @@ const packs: Array<{ id: string; minHidden: number }> = [
   { id: "sql-csv", minHidden: 12 },
   { id: "job-queue", minHidden: 12 },
   { id: "url-shortener", minHidden: 10 },
+  { id: "mcp-server", minHidden: 8 },
 ];
 
 for (const { id, minHidden } of packs) {
