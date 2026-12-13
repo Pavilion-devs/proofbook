@@ -8,9 +8,16 @@ Proofbook measures whether agent knowledge (a NewTv.Dev playbook, CLAUDE.md, AGE
 - **From scratch.** Write all code here, on stream. Open-source libraries are fine when added on stream. Never copy code from other teams (for example Rescuer).
 - **Secrets.** Keys go in `.env` only (gitignored). Never put them in code, prompts, logs, test fixtures or commit messages. Commit `.env.example` with placeholder names only.
 
-## Current phase: the engine
+## Current phase: Miner → Forge → publish → report
 
-Build and harden the engine first: task packs, adapter, runner, grader, stats and knowledge sources. The HTML report, dashboard and all UI work are a separate, later phase with their own plan. Don't start them yet (decided 2026-12-13).
+The engine is done, and the 50 main runs are measured (see [RESULTS.md](RESULTS.md)). The order now, decided 2026-12-13 after the main runs:
+
+1. Miner: failure-to-fix chains from transcripts.
+2. Forge: a rewritten playbook, judged only on fresh runs, with its keep rule pre-registered before those runs.
+3. `--publish` feedback to NewTv.Dev, for real runs only.
+4. A deployed interactive HTML report with side-by-side transcript replay.
+
+Engine fixes still come first whenever a run exposes a flaw in the instrument.
 
 ## How we work
 
