@@ -1,0 +1,37 @@
+# Proofbook: working rules
+
+Proofbook measures whether agent knowledge (a NewTv.Dev playbook, CLAUDE.md, AGENTS.md...) helps an agent pass hidden tests. Team Pavilion, NewTv.Dev Agent Online Hackathon (AGEN-Y866). The full plan, scope and experiment design are in [PLAN.md](PLAN.md): read it before starting work, and follow its Must → Should → Could order.
+
+## Event rules (non-negotiable)
+
+- **Broadcast.** Every session on this project is public in the event, start to end. Never pause or go private.
+- **From scratch.** Write all code here, on stream. Open-source libraries are fine when added on stream. Never copy code from other teams (for example Rescuer).
+- **Secrets.** Keys go in `.env` only (gitignored). Never put them in code, prompts, logs, test fixtures or commit messages. Commit `.env.example` with placeholder names only.
+
+## How we work
+
+- **Tests first.** For each piece, write the failing tests, then the code, then run the tests.
+- **One commit per piece**, in the order PLAN.md gives. Commit only when its tests pass.
+- **Explain design choices.** Give viewers one line saying why for each design choice.
+- **Honest numbers.** Report raw counts next to every verdict. Never fake a result or tune hidden tests to a playbook. Write hidden tests from the task statement only, before reading the playbook.
+
+## Stack
+
+- TypeScript on **Node 22+** (we need built-ins such as `node:test` and `node:sqlite`). Use minimal dependencies.
+- Layout: `src/tasks`, `src/knowledge`, `src/adapters`, `src/runner`, `src/grader`, `src/stats`, `src/miner`, `src/forge`, `src/report`, `src/newtv`.
+- CLI: `npx proofbook run <task> --playbook <source> --reps N`.
+
+## Child agents must never stream into the event
+
+Every `claude -p` that Proofbook launches must run with the NewTv hook disabled. This is verified: a test run made no NewTv run record and wasn't broadcast.
+
+```bash
+claude -p --model haiku \
+  --settings '{"disableAllHooks":true,"enabledPlugins":{"newtv@newtv":false}}' \
+  --no-session-persistence --output-format json "<prompt>" < /dev/null
+```
+
+- `--settings` applies to that one process only and outranks the user's settings.
+- `< /dev/null` avoids a 3-second wait for input.
+- Don't use `--bare`: it only accepts `ANTHROPIC_API_KEY`, and this machine signs in with OAuth.
+- Run each child in its own temp dir. Never run one in this repo, where it would read this file.
