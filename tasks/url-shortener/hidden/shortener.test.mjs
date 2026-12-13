@@ -5,7 +5,11 @@ import assert from "node:assert/strict";
 import { mkdtempSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { createApp } from "../app.js";
+// Load the agent's module whether it uses ES modules or CommonJS: the task
+// statement names the export, not the module format.
+const mod = await import("../app.js");
+const createApp = mod.createApp ?? mod.default?.createApp;
+if (typeof createApp !== "function") throw new Error("app.js does not export a function createApp");
 
 const dirs = [];
 const servers = [];

@@ -3,7 +3,11 @@
 import { test, before, after } from "node:test";
 import assert from "node:assert/strict";
 import net from "node:net";
-import { createServer } from "../server.js";
+// Load the agent's module whether it uses ES modules or CommonJS: the task
+// statement names the export, not the module format.
+const mod = await import("../server.js");
+const createServer = mod.createServer ?? mod.default?.createServer;
+if (typeof createServer !== "function") throw new Error("server.js does not export a function createServer");
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
@@ -88,6 +92,8 @@ async function client() {
 }
 const str = (v) => (Buffer.isBuffer(v) ? v.toString() : v);
 const isErr = (v) => v && typeof v === "object" && typeof v.error === "string" && v.error.startsWith("ERR");
+// INCR on a non-integer: the statement asks only for "an error reply", so any error prefix counts.
+const isAnyErr = (v) => v && typeof v === "object" && typeof v.error === "string";
 
 before(async () => {
   server = createServer();
@@ -171,7 +177,7 @@ test("INCR and DECR, missing key counts as 0, non-integers are errors", async ()
   assert.equal(await c.send("DECR", "counter"), 1);
   assert.equal(await c.send("DECR", "fresh"), -1);
   await c.send("SET", "word", "abc");
-  assert.ok(isErr(await c.send("INCR", "word")));
+  assert.ok(isAnyErr(await c.send("INCR", "word")));
   assert.equal(str(await c.send("GET", "word")), "abc");
 });
 

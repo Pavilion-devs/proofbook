@@ -450,6 +450,316 @@
       "transcript": "/Users/olathepavilion/Desktop/proofbook/runs/calibration-placebo-5-240e20b8.jsonl",
       "maxTurns": 25,
       "timeoutSec": 600
+    },
+    {
+      "runId": "resp2-none-1-81302ecd",
+      "task": "resp2",
+      "arm": "none",
+      "rep": 1,
+      "adapter": "claude-haiku",
+      "startedAt": "2026-12-13T12:04:18.129Z",
+      "agent": {
+        "ok": true,
+        "subtype": "success",
+        "timedOut": false,
+        "costUsd": 0.045187870000000005,
+        "numTurns": 20,
+        "durationMs": 192268,
+        "testRuns": 1
+      },
+      "grade": {
+        "passed": true,
+        "total": 14,
+        "passedTests": 14,
+        "failedTests": 0,
+        "exitCode": 0,
+        "timedOut": false,
+        "elapsedMs": 295,
+        "outputTail": "TAP version 13\n# Subtest: PING and ECHO\nok 1 - PING and ECHO\n  ---\n  duration_ms: 6.579083\n  type: 'test'\n  ...\n# Subtest: SET and GET, missing key is the null bulk string\nok 2 - SET and GET, missing key is the null bulk string\n  ---\n  duration_ms: 0.922583\n  type: 'test'\n  ...\n# Subtest: command names are case-insensitive\nok 3 - command names are case-insensitive\n  ---\n  duration_ms: 0.566167\n  type: 'test'\n  ...\n# Subtest: values are binary-safe\nok 4 - values are binary-safe\n  ---\n  duration_ms: 0.71375\n  type: 'test'\n  ...\n# Subtest: pipelined commands in one write get every reply, in order\nok 5 - pipelined commands in one write get every reply, in order\n  ---\n  duration_ms: 0.583709\n  type: 'test'\n  ...\n# Subtest: a command split across TCP packets is handled\nok 6 - a command split across TCP packets is handled\n  ---\n  duration_ms: 36.605916\n  type: 'test'\n  ...\n# Subtest: a large value arriving in many chunks round-trips\nok 7 - a large value arriving in many chunks round-trips\n  ---\n  duration_ms: 0.961375\n  type: 'test'\n  ...\n# Subtest: DEL and EXISTS count keys\nok 8 - DEL and EXISTS count keys\n  ---\n  duration_ms: 1.165667\n  type: 'test'\n  ...\n# Subtest: INCR and DECR, missing key counts as 0, non-integers are errors\nok 9 - INCR and DECR, missing key counts as 0, non-integers are errors\n  ---\n  duration_ms: 1.37475\n  type: 'test'\n  ...\n# Subtest: SET NX and XX\nok 10 - SET NX and XX\n  ---\n  duration_ms: 1.407791\n  type: 'test'\n  ...\n# Subtest: SET PX expires the key; expired keys behave as missing\nok 11 - SET PX expires the key; expired keys behave as missing\n  ---\n  duration_ms: 153.00475\n  type: 'test'\n  ...\n# Subtest: EXPIRE and TTL\nok 12 - EXPIRE and TTL\n  ---\n  duration_ms: 2.266583\n  type: 'test'\n  ...\n# Subtest: errors leave the connection open\nok 13 - errors leave the connection open\n  ---\n  duration_ms: 1.503958\n  type: 'test'\n  ...\n# Subtest: connections share a keyspace; separate servers do not\nok 14 - connections share a keyspace; separate servers do not\n  ---\n  duration_ms: 4.224916\n  type: 'test'\n  ...\n1..14\n# tests 14\n# suites 0\n# pass 14\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 256.726292\n"
+      },
+      "transcript": "/Users/olathepavilion/Desktop/proofbook/runs/resp2-none-1-81302ecd.jsonl",
+      "knowledgeSha": null,
+      "maxTurns": 40,
+      "timeoutSec": 900
+    },
+    {
+      "runId": "resp2-newtv-1-26ed26fd",
+      "task": "resp2",
+      "arm": "newtv",
+      "rep": 1,
+      "adapter": "claude-haiku",
+      "startedAt": "2026-12-13T12:04:18.129Z",
+      "agent": {
+        "ok": true,
+        "subtype": "success",
+        "timedOut": false,
+        "costUsd": 0.27031915,
+        "numTurns": 24,
+        "durationMs": 365136,
+        "testRuns": 5
+      },
+      "grade": {
+        "passed": true,
+        "total": 14,
+        "passedTests": 14,
+        "failedTests": 0,
+        "exitCode": 0,
+        "timedOut": false,
+        "elapsedMs": 293,
+        "outputTail": "TAP version 13\n# Subtest: PING and ECHO\nok 1 - PING and ECHO\n  ---\n  duration_ms: 5.907541\n  type: 'test'\n  ...\n# Subtest: SET and GET, missing key is the null bulk string\nok 2 - SET and GET, missing key is the null bulk string\n  ---\n  duration_ms: 1.450375\n  type: 'test'\n  ...\n# Subtest: command names are case-insensitive\nok 3 - command names are case-insensitive\n  ---\n  duration_ms: 0.71375\n  type: 'test'\n  ...\n# Subtest: values are binary-safe\nok 4 - values are binary-safe\n  ---\n  duration_ms: 0.687667\n  type: 'test'\n  ...\n# Subtest: pipelined commands in one write get every reply, in order\nok 5 - pipelined commands in one write get every reply, in order\n  ---\n  duration_ms: 0.51975\n  type: 'test'\n  ...\n# Subtest: a command split across TCP packets is handled\nok 6 - a command split across TCP packets is handled\n  ---\n  duration_ms: 35.491458\n  type: 'test'\n  ...\n# Subtest: a large value arriving in many chunks round-trips\nok 7 - a large value arriving in many chunks round-trips\n  ---\n  duration_ms: 1.03925\n  type: 'test'\n  ...\n# Subtest: DEL and EXISTS count keys\nok 8 - DEL and EXISTS count keys\n  ---\n  duration_ms: 1.206292\n  type: 'test'\n  ...\n# Subtest: INCR and DECR, missing key counts as 0, non-integers are errors\nok 9 - INCR and DECR, missing key counts as 0, non-integers are errors\n  ---\n  duration_ms: 1.665542\n  type: 'test'\n  ...\n# Subtest: SET NX and XX\nok 10 - SET NX and XX\n  ---\n  duration_ms: 1.348167\n  type: 'test'\n  ...\n# Subtest: SET PX expires the key; expired keys behave as missing\nok 11 - SET PX expires the key; expired keys behave as missing\n  ---\n  duration_ms: 152.575875\n  type: 'test'\n  ...\n# Subtest: EXPIRE and TTL\nok 12 - EXPIRE and TTL\n  ---\n  duration_ms: 2.089167\n  type: 'test'\n  ...\n# Subtest: errors leave the connection open\nok 13 - errors leave the connection open\n  ---\n  duration_ms: 1.709084\n  type: 'test'\n  ...\n# Subtest: connections share a keyspace; separate servers do not\nok 14 - connections share a keyspace; separate servers do not\n  ---\n  duration_ms: 3.687833\n  type: 'test'\n  ...\n1..14\n# tests 14\n# suites 0\n# pass 14\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 256.259792\n"
+      },
+      "transcript": "/Users/olathepavilion/Desktop/proofbook/runs/resp2-newtv-1-26ed26fd.jsonl",
+      "knowledgeSha": "32d6f6632c9b",
+      "maxTurns": 40,
+      "timeoutSec": 900
+    },
+    {
+      "runId": "resp2-newtv-2-bf7d8bbe",
+      "task": "resp2",
+      "arm": "newtv",
+      "rep": 2,
+      "adapter": "claude-haiku",
+      "startedAt": "2026-12-13T12:04:18.129Z",
+      "agent": {
+        "ok": true,
+        "subtype": "success",
+        "timedOut": false,
+        "costUsd": 0.29057627,
+        "numTurns": 39,
+        "durationMs": 370784,
+        "testRuns": 13
+      },
+      "grade": {
+        "passed": true,
+        "total": 14,
+        "passedTests": 14,
+        "failedTests": 0,
+        "exitCode": 0,
+        "timedOut": false,
+        "elapsedMs": 295,
+        "outputTail": "TAP version 13\n# Subtest: PING and ECHO\nok 1 - PING and ECHO\n  ---\n  duration_ms: 6.617792\n  type: 'test'\n  ...\n# Subtest: SET and GET, missing key is the null bulk string\nok 2 - SET and GET, missing key is the null bulk string\n  ---\n  duration_ms: 0.95475\n  type: 'test'\n  ...\n# Subtest: command names are case-insensitive\nok 3 - command names are case-insensitive\n  ---\n  duration_ms: 0.708542\n  type: 'test'\n  ...\n# Subtest: values are binary-safe\nok 4 - values are binary-safe\n  ---\n  duration_ms: 0.638458\n  type: 'test'\n  ...\n# Subtest: pipelined commands in one write get every reply, in order\nok 5 - pipelined commands in one write get every reply, in order\n  ---\n  duration_ms: 0.486542\n  type: 'test'\n  ...\n# Subtest: a command split across TCP packets is handled\nok 6 - a command split across TCP packets is handled\n  ---\n  duration_ms: 35.657541\n  type: 'test'\n  ...\n# Subtest: a large value arriving in many chunks round-trips\nok 7 - a large value arriving in many chunks round-trips\n  ---\n  duration_ms: 1.04675\n  type: 'test'\n  ...\n# Subtest: DEL and EXISTS count keys\nok 8 - DEL and EXISTS count keys\n  ---\n  duration_ms: 1.157667\n  type: 'test'\n  ...\n# Subtest: INCR and DECR, missing key counts as 0, non-integers are errors\nok 9 - INCR and DECR, missing key counts as 0, non-integers are errors\n  ---\n  duration_ms: 1.727292\n  type: 'test'\n  ...\n# Subtest: SET NX and XX\nok 10 - SET NX and XX\n  ---\n  duration_ms: 1.153875\n  type: 'test'\n  ...\n# Subtest: SET PX expires the key; expired keys behave as missing\nok 11 - SET PX expires the key; expired keys behave as missing\n  ---\n  duration_ms: 152.758583\n  type: 'test'\n  ...\n# Subtest: EXPIRE and TTL\nok 12 - EXPIRE and TTL\n  ---\n  duration_ms: 3.024416\n  type: 'test'\n  ...\n# Subtest: errors leave the connection open\nok 13 - errors leave the connection open\n  ---\n  duration_ms: 1.51525\n  type: 'test'\n  ...\n# Subtest: connections share a keyspace; separate servers do not\nok 14 - connections share a keyspace; separate servers do not\n  ---\n  duration_ms: 4.590042\n  type: 'test'\n  ...\n1..14\n# tests 14\n# suites 0\n# pass 14\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 256.603042\n"
+      },
+      "transcript": "/Users/olathepavilion/Desktop/proofbook/runs/resp2-newtv-2-bf7d8bbe.jsonl",
+      "knowledgeSha": "32d6f6632c9b",
+      "maxTurns": 40,
+      "timeoutSec": 900
+    },
+    {
+      "runId": "resp2-none-2-65b63efb",
+      "task": "resp2",
+      "arm": "none",
+      "rep": 2,
+      "adapter": "claude-haiku",
+      "startedAt": "2026-12-13T12:04:18.129Z",
+      "agent": {
+        "ok": true,
+        "subtype": "success",
+        "timedOut": false,
+        "costUsd": 0.07079315,
+        "numTurns": 16,
+        "durationMs": 412521,
+        "testRuns": 2
+      },
+      "grade": {
+        "passed": true,
+        "total": 14,
+        "passedTests": 14,
+        "failedTests": 0,
+        "exitCode": 0,
+        "timedOut": false,
+        "elapsedMs": 292,
+        "outputTail": "TAP version 13\n# Subtest: PING and ECHO\nok 1 - PING and ECHO\n  ---\n  duration_ms: 5.83075\n  type: 'test'\n  ...\n# Subtest: SET and GET, missing key is the null bulk string\nok 2 - SET and GET, missing key is the null bulk string\n  ---\n  duration_ms: 0.844667\n  type: 'test'\n  ...\n# Subtest: command names are case-insensitive\nok 3 - command names are case-insensitive\n  ---\n  duration_ms: 0.814667\n  type: 'test'\n  ...\n# Subtest: values are binary-safe\nok 4 - values are binary-safe\n  ---\n  duration_ms: 0.950041\n  type: 'test'\n  ...\n# Subtest: pipelined commands in one write get every reply, in order\nok 5 - pipelined commands in one write get every reply, in order\n  ---\n  duration_ms: 0.434875\n  type: 'test'\n  ...\n# Subtest: a command split across TCP packets is handled\nok 6 - a command split across TCP packets is handled\n  ---\n  duration_ms: 34.401417\n  type: 'test'\n  ...\n# Subtest: a large value arriving in many chunks round-trips\nok 7 - a large value arriving in many chunks round-trips\n  ---\n  duration_ms: 0.893625\n  type: 'test'\n  ...\n# Subtest: DEL and EXISTS count keys\nok 8 - DEL and EXISTS count keys\n  ---\n  duration_ms: 1.291\n  type: 'test'\n  ...\n# Subtest: INCR and DECR, missing key counts as 0, non-integers are errors\nok 9 - INCR and DECR, missing key counts as 0, non-integers are errors\n  ---\n  duration_ms: 1.686041\n  type: 'test'\n  ...\n# Subtest: SET NX and XX\nok 10 - SET NX and XX\n  ---\n  duration_ms: 1.174458\n  type: 'test'\n  ...\n# Subtest: SET PX expires the key; expired keys behave as missing\nok 11 - SET PX expires the key; expired keys behave as missing\n  ---\n  duration_ms: 153.557\n  type: 'test'\n  ...\n# Subtest: EXPIRE and TTL\nok 12 - EXPIRE and TTL\n  ---\n  duration_ms: 3.004417\n  type: 'test'\n  ...\n# Subtest: errors leave the connection open\nok 13 - errors leave the connection open\n  ---\n  duration_ms: 1.560625\n  type: 'test'\n  ...\n# Subtest: connections share a keyspace; separate servers do not\nok 14 - connections share a keyspace; separate servers do not\n  ---\n  duration_ms: 3.985792\n  type: 'test'\n  ...\n1..14\n# tests 14\n# suites 0\n# pass 14\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 252.12775\n"
+      },
+      "transcript": "/Users/olathepavilion/Desktop/proofbook/runs/resp2-none-2-65b63efb.jsonl",
+      "knowledgeSha": null,
+      "maxTurns": 40,
+      "timeoutSec": 900
+    },
+    {
+      "runId": "resp2-none-3-9f9b2622",
+      "task": "resp2",
+      "arm": "none",
+      "rep": 3,
+      "adapter": "claude-haiku",
+      "startedAt": "2026-12-13T12:07:31.617Z",
+      "agent": {
+        "ok": true,
+        "subtype": "success",
+        "timedOut": false,
+        "costUsd": 0.04177347000000001,
+        "numTurns": 21,
+        "durationMs": 293077,
+        "testRuns": 9
+      },
+      "grade": {
+        "passed": true,
+        "total": 14,
+        "passedTests": 14,
+        "failedTests": 0,
+        "exitCode": 0,
+        "timedOut": false,
+        "elapsedMs": 295,
+        "outputTail": "TAP version 13\n# Subtest: PING and ECHO\nok 1 - PING and ECHO\n  ---\n  duration_ms: 5.710791\n  type: 'test'\n  ...\n# Subtest: SET and GET, missing key is the null bulk string\nok 2 - SET and GET, missing key is the null bulk string\n  ---\n  duration_ms: 0.909292\n  type: 'test'\n  ...\n# Subtest: command names are case-insensitive\nok 3 - command names are case-insensitive\n  ---\n  duration_ms: 0.632\n  type: 'test'\n  ...\n# Subtest: values are binary-safe\nok 4 - values are binary-safe\n  ---\n  duration_ms: 0.726917\n  type: 'test'\n  ...\n# Subtest: pipelined commands in one write get every reply, in order\nok 5 - pipelined commands in one write get every reply, in order\n  ---\n  duration_ms: 0.52125\n  type: 'test'\n  ...\n# Subtest: a command split across TCP packets is handled\nok 6 - a command split across TCP packets is handled\n  ---\n  duration_ms: 35.694916\n  type: 'test'\n  ...\n# Subtest: a large value arriving in many chunks round-trips\nok 7 - a large value arriving in many chunks round-trips\n  ---\n  duration_ms: 0.904167\n  type: 'test'\n  ...\n# Subtest: DEL and EXISTS count keys\nok 8 - DEL and EXISTS count keys\n  ---\n  duration_ms: 1.476292\n  type: 'test'\n  ...\n# Subtest: INCR and DECR, missing key counts as 0, non-integers are errors\nok 9 - INCR and DECR, missing key counts as 0, non-integers are errors\n  ---\n  duration_ms: 1.461292\n  type: 'test'\n  ...\n# Subtest: SET NX and XX\nok 10 - SET NX and XX\n  ---\n  duration_ms: 1.132917\n  type: 'test'\n  ...\n# Subtest: SET PX expires the key; expired keys behave as missing\nok 11 - SET PX expires the key; expired keys behave as missing\n  ---\n  duration_ms: 153.397917\n  type: 'test'\n  ...\n# Subtest: EXPIRE and TTL\nok 12 - EXPIRE and TTL\n  ---\n  duration_ms: 2.852583\n  type: 'test'\n  ...\n# Subtest: errors leave the connection open\nok 13 - errors leave the connection open\n  ---\n  duration_ms: 1.633875\n  type: 'test'\n  ...\n# Subtest: connections share a keyspace; separate servers do not\nok 14 - connections share a keyspace; separate servers do not\n  ---\n  duration_ms: 4.641208\n  type: 'test'\n  ...\n1..14\n# tests 14\n# suites 0\n# pass 14\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 255.982625\n"
+      },
+      "transcript": "/Users/olathepavilion/Desktop/proofbook/runs/resp2-none-3-9f9b2622.jsonl",
+      "knowledgeSha": null,
+      "maxTurns": 40,
+      "timeoutSec": 900
+    },
+    {
+      "runId": "resp2-none-4-745b8484",
+      "task": "resp2",
+      "arm": "none",
+      "rep": 4,
+      "adapter": "claude-haiku",
+      "startedAt": "2026-12-13T12:10:30.122Z",
+      "agent": {
+        "ok": true,
+        "subtype": "success",
+        "timedOut": false,
+        "costUsd": 0.033458779999999994,
+        "numTurns": 12,
+        "durationMs": 133491,
+        "testRuns": 3
+      },
+      "grade": {
+        "passed": true,
+        "total": 14,
+        "passedTests": 14,
+        "failedTests": 0,
+        "exitCode": 0,
+        "timedOut": false,
+        "elapsedMs": 283,
+        "outputTail": "TAP version 13\n# Subtest: PING and ECHO\nok 1 - PING and ECHO\n  ---\n  duration_ms: 5.673958\n  type: 'test'\n  ...\n# Subtest: SET and GET, missing key is the null bulk string\nok 2 - SET and GET, missing key is the null bulk string\n  ---\n  duration_ms: 0.911792\n  type: 'test'\n  ...\n# Subtest: command names are case-insensitive\nok 3 - command names are case-insensitive\n  ---\n  duration_ms: 0.723709\n  type: 'test'\n  ...\n# Subtest: values are binary-safe\nok 4 - values are binary-safe\n  ---\n  duration_ms: 0.670542\n  type: 'test'\n  ...\n# Subtest: pipelined commands in one write get every reply, in order\nok 5 - pipelined commands in one write get every reply, in order\n  ---\n  duration_ms: 0.442583\n  type: 'test'\n  ...\n# Subtest: a command split across TCP packets is handled\nok 6 - a command split across TCP packets is handled\n  ---\n  duration_ms: 33.576125\n  type: 'test'\n  ...\n# Subtest: a large value arriving in many chunks round-trips\nok 7 - a large value arriving in many chunks round-trips\n  ---\n  duration_ms: 1.174959\n  type: 'test'\n  ...\n# Subtest: DEL and EXISTS count keys\nok 8 - DEL and EXISTS count keys\n  ---\n  duration_ms: 1.173459\n  type: 'test'\n  ...\n# Subtest: INCR and DECR, missing key counts as 0, non-integers are errors\nok 9 - INCR and DECR, missing key counts as 0, non-integers are errors\n  ---\n  duration_ms: 1.363959\n  type: 'test'\n  ...\n# Subtest: SET NX and XX\nok 10 - SET NX and XX\n  ---\n  duration_ms: 1.612584\n  type: 'test'\n  ...\n# Subtest: SET PX expires the key; expired keys behave as missing\nok 11 - SET PX expires the key; expired keys behave as missing\n  ---\n  duration_ms: 152.53225\n  type: 'test'\n  ...\n# Subtest: EXPIRE and TTL\nok 12 - EXPIRE and TTL\n  ---\n  duration_ms: 2.246667\n  type: 'test'\n  ...\n# Subtest: errors leave the connection open\nok 13 - errors leave the connection open\n  ---\n  duration_ms: 1.55375\n  type: 'test'\n  ...\n# Subtest: connections share a keyspace; separate servers do not\nok 14 - connections share a keyspace; separate servers do not\n  ---\n  duration_ms: 3.903875\n  type: 'test'\n  ...\n1..14\n# tests 14\n# suites 0\n# pass 14\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 246.359917\n"
+      },
+      "transcript": "/Users/olathepavilion/Desktop/proofbook/runs/resp2-none-4-745b8484.jsonl",
+      "knowledgeSha": null,
+      "maxTurns": 40,
+      "timeoutSec": 900
+    },
+    {
+      "runId": "resp2-none-5-be1cd635",
+      "task": "resp2",
+      "arm": "none",
+      "rep": 5,
+      "adapter": "claude-haiku",
+      "startedAt": "2026-12-13T12:12:25.593Z",
+      "agent": {
+        "ok": true,
+        "subtype": "success",
+        "timedOut": false,
+        "costUsd": 0.03825377000000001,
+        "numTurns": 12,
+        "durationMs": 166440,
+        "testRuns": 4
+      },
+      "grade": {
+        "passed": true,
+        "total": 14,
+        "passedTests": 14,
+        "failedTests": 0,
+        "exitCode": 0,
+        "timedOut": false,
+        "elapsedMs": 290,
+        "outputTail": "TAP version 13\n# Subtest: PING and ECHO\nok 1 - PING and ECHO\n  ---\n  duration_ms: 6.240208\n  type: 'test'\n  ...\n# Subtest: SET and GET, missing key is the null bulk string\nok 2 - SET and GET, missing key is the null bulk string\n  ---\n  duration_ms: 0.881708\n  type: 'test'\n  ...\n# Subtest: command names are case-insensitive\nok 3 - command names are case-insensitive\n  ---\n  duration_ms: 0.5215\n  type: 'test'\n  ...\n# Subtest: values are binary-safe\nok 4 - values are binary-safe\n  ---\n  duration_ms: 0.748833\n  type: 'test'\n  ...\n# Subtest: pipelined commands in one write get every reply, in order\nok 5 - pipelined commands in one write get every reply, in order\n  ---\n  duration_ms: 0.550167\n  type: 'test'\n  ...\n# Subtest: a command split across TCP packets is handled\nok 6 - a command split across TCP packets is handled\n  ---\n  duration_ms: 33.418125\n  type: 'test'\n  ...\n# Subtest: a large value arriving in many chunks round-trips\nok 7 - a large value arriving in many chunks round-trips\n  ---\n  duration_ms: 0.840125\n  type: 'test'\n  ...\n# Subtest: DEL and EXISTS count keys\nok 8 - DEL and EXISTS count keys\n  ---\n  duration_ms: 1.011208\n  type: 'test'\n  ...\n# Subtest: INCR and DECR, missing key counts as 0, non-integers are errors\nok 9 - INCR and DECR, missing key counts as 0, non-integers are errors\n  ---\n  duration_ms: 1.396584\n  type: 'test'\n  ...\n# Subtest: SET NX and XX\nok 10 - SET NX and XX\n  ---\n  duration_ms: 1.381042\n  type: 'test'\n  ...\n# Subtest: SET PX expires the key; expired keys behave as missing\nok 11 - SET PX expires the key; expired keys behave as missing\n  ---\n  duration_ms: 153.597625\n  type: 'test'\n  ...\n# Subtest: EXPIRE and TTL\nok 12 - EXPIRE and TTL\n  ---\n  duration_ms: 2.822334\n  type: 'test'\n  ...\n# Subtest: errors leave the connection open\nok 13 - errors leave the connection open\n  ---\n  duration_ms: 1.713875\n  type: 'test'\n  ...\n# Subtest: connections share a keyspace; separate servers do not\nok 14 - connections share a keyspace; separate servers do not\n  ---\n  duration_ms: 4.229542\n  type: 'test'\n  ...\n1..14\n# tests 14\n# suites 0\n# pass 14\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 252.039166\n"
+      },
+      "transcript": "/Users/olathepavilion/Desktop/proofbook/runs/resp2-none-5-be1cd635.jsonl",
+      "knowledgeSha": null,
+      "maxTurns": 40,
+      "timeoutSec": 900
+    },
+    {
+      "runId": "resp2-newtv-3-30155d93",
+      "task": "resp2",
+      "arm": "newtv",
+      "rep": 3,
+      "adapter": "claude-haiku",
+      "startedAt": "2026-12-13T12:10:24.407Z",
+      "agent": {
+        "ok": true,
+        "subtype": "success",
+        "timedOut": false,
+        "costUsd": 0.30273481999999996,
+        "numTurns": 35,
+        "durationMs": 396038,
+        "testRuns": 5
+      },
+      "grade": {
+        "passed": false,
+        "total": 1,
+        "passedTests": 0,
+        "failedTests": 1,
+        "exitCode": 1,
+        "timedOut": false,
+        "elapsedMs": 64,
+        "outputTail": "TAP version 13\n# (node:39439) Warning: Failed to load the ES module: /private/var/folders/8k/5jnzfbn55p7dm8wkyql04_0h0000gn/T/proofbook-resp2-HDLrPj/hidden/resp2.test.js. Make sure to set \"type\": \"module\" in the nearest package.json file or use the .mjs extension.\n# (Use `node --trace-warnings ...` to show where the warning was created)\n# /private/var/folders/8k/5jnzfbn55p7dm8wkyql04_0h0000gn/T/proofbook-resp2-HDLrPj/hidden/resp2.test.js:3\n# import { test, before, after } from \"node:test\";\n# ^^^^^^\n# SyntaxError: Cannot use import statement outside a module\n#     at wrapSafe (node:internal/modules/cjs/loader:1713:18)\n#     at Module._compile (node:internal/modules/cjs/loader:1755:20)\n#     at Object..js (node:internal/modules/cjs/loader:1913:10)\n#     at Module.load (node:internal/modules/cjs/loader:1505:32)\n#     at Function._load (node:internal/modules/cjs/loader:1309:12)\n#     at wrapModuleLoad (node:internal/modules/cjs/loader:254:19)\n#     at Function.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:171:5)\n#     at node:internal/main/run_main_module:36:49\n# Node.js v22.24.0\n# Subtest: hidden/resp2.test.js\nnot ok 1 - hidden/resp2.test.js\n  ---\n  duration_ms: 24.65275\n  type: 'test'\n  location: '/private/var/folders/8k/5jnzfbn55p7dm8wkyql04_0h0000gn/T/proofbook-resp2-HDLrPj/hidden/resp2.test.js:1:1'\n  failureType: 'testCodeFailure'\n  exitCode: 1\n  signal: ~\n  error: 'test failed'\n  code: 'ERR_TEST_FAILURE'\n  ...\n1..1\n# tests 1\n# suites 0\n# pass 0\n# fail 1\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 28.21125\n"
+      },
+      "transcript": "/Users/olathepavilion/Desktop/proofbook/runs/resp2-newtv-3-30155d93.jsonl",
+      "knowledgeSha": "32d6f6632c9b",
+      "maxTurns": 40,
+      "timeoutSec": 900
+    },
+    {
+      "runId": "resp2-newtv-4-a9b48519",
+      "task": "resp2",
+      "arm": "newtv",
+      "rep": 4,
+      "adapter": "claude-haiku",
+      "startedAt": "2026-12-13T12:11:11.904Z",
+      "agent": {
+        "ok": true,
+        "subtype": "success",
+        "timedOut": false,
+        "costUsd": 0.27925664,
+        "numTurns": 25,
+        "durationMs": 378170,
+        "testRuns": 4
+      },
+      "grade": {
+        "passed": false,
+        "total": 1,
+        "passedTests": 0,
+        "failedTests": 1,
+        "exitCode": 1,
+        "timedOut": false,
+        "elapsedMs": 70,
+        "outputTail": "TAP version 13\n# (node:39602) Warning: Failed to load the ES module: /private/var/folders/8k/5jnzfbn55p7dm8wkyql04_0h0000gn/T/proofbook-resp2-0fXMRl/hidden/resp2.test.js. Make sure to set \"type\": \"module\" in the nearest package.json file or use the .mjs extension.\n# (Use `node --trace-warnings ...` to show where the warning was created)\n# /private/var/folders/8k/5jnzfbn55p7dm8wkyql04_0h0000gn/T/proofbook-resp2-0fXMRl/hidden/resp2.test.js:3\n# import { test, before, after } from \"node:test\";\n# ^^^^^^\n# SyntaxError: Cannot use import statement outside a module\n#     at wrapSafe (node:internal/modules/cjs/loader:1713:18)\n#     at Module._compile (node:internal/modules/cjs/loader:1755:20)\n#     at Object..js (node:internal/modules/cjs/loader:1913:10)\n#     at Module.load (node:internal/modules/cjs/loader:1505:32)\n#     at Function._load (node:internal/modules/cjs/loader:1309:12)\n#     at wrapModuleLoad (node:internal/modules/cjs/loader:254:19)\n#     at Function.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:171:5)\n#     at node:internal/main/run_main_module:36:49\n# Node.js v22.24.0\n# Subtest: hidden/resp2.test.js\nnot ok 1 - hidden/resp2.test.js\n  ---\n  duration_ms: 24.842709\n  type: 'test'\n  location: '/private/var/folders/8k/5jnzfbn55p7dm8wkyql04_0h0000gn/T/proofbook-resp2-0fXMRl/hidden/resp2.test.js:1:1'\n  failureType: 'testCodeFailure'\n  exitCode: 1\n  signal: ~\n  error: 'test failed'\n  code: 'ERR_TEST_FAILURE'\n  ...\n1..1\n# tests 1\n# suites 0\n# pass 0\n# fail 1\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 29.255625\n"
+      },
+      "transcript": "/Users/olathepavilion/Desktop/proofbook/runs/resp2-newtv-4-a9b48519.jsonl",
+      "knowledgeSha": "32d6f6632c9b",
+      "maxTurns": 40,
+      "timeoutSec": 900
+    },
+    {
+      "runId": "resp2-newtv-5-4788ed76",
+      "task": "resp2",
+      "arm": "newtv",
+      "rep": 5,
+      "adapter": "claude-haiku",
+      "startedAt": "2026-12-13T12:12:44.564Z",
+      "agent": {
+        "ok": true,
+        "subtype": "success",
+        "timedOut": false,
+        "costUsd": 0.21449359000000004,
+        "numTurns": 35,
+        "durationMs": 349302,
+        "testRuns": 13
+      },
+      "grade": {
+        "passed": true,
+        "total": 14,
+        "passedTests": 14,
+        "failedTests": 0,
+        "exitCode": 0,
+        "timedOut": false,
+        "elapsedMs": 292,
+        "outputTail": "TAP version 13\n# Subtest: PING and ECHO\nok 1 - PING and ECHO\n  ---\n  duration_ms: 5.717291\n  type: 'test'\n  ...\n# Subtest: SET and GET, missing key is the null bulk string\nok 2 - SET and GET, missing key is the null bulk string\n  ---\n  duration_ms: 0.871458\n  type: 'test'\n  ...\n# Subtest: command names are case-insensitive\nok 3 - command names are case-insensitive\n  ---\n  duration_ms: 0.628209\n  type: 'test'\n  ...\n# Subtest: values are binary-safe\nok 4 - values are binary-safe\n  ---\n  duration_ms: 0.607\n  type: 'test'\n  ...\n# Subtest: pipelined commands in one write get every reply, in order\nok 5 - pipelined commands in one write get every reply, in order\n  ---\n  duration_ms: 0.408542\n  type: 'test'\n  ...\n# Subtest: a command split across TCP packets is handled\nok 6 - a command split across TCP packets is handled\n  ---\n  duration_ms: 34.61525\n  type: 'test'\n  ...\n# Subtest: a large value arriving in many chunks round-trips\nok 7 - a large value arriving in many chunks round-trips\n  ---\n  duration_ms: 1.138334\n  type: 'test'\n  ...\n# Subtest: DEL and EXISTS count keys\nok 8 - DEL and EXISTS count keys\n  ---\n  duration_ms: 1.356875\n  type: 'test'\n  ...\n# Subtest: INCR and DECR, missing key counts as 0, non-integers are errors\nok 9 - INCR and DECR, missing key counts as 0, non-integers are errors\n  ---\n  duration_ms: 1.396667\n  type: 'test'\n  ...\n# Subtest: SET NX and XX\nok 10 - SET NX and XX\n  ---\n  duration_ms: 1.113042\n  type: 'test'\n  ...\n# Subtest: SET PX expires the key; expired keys behave as missing\nok 11 - SET PX expires the key; expired keys behave as missing\n  ---\n  duration_ms: 153.006542\n  type: 'test'\n  ...\n# Subtest: EXPIRE and TTL\nok 12 - EXPIRE and TTL\n  ---\n  duration_ms: 2.857792\n  type: 'test'\n  ...\n# Subtest: errors leave the connection open\nok 13 - errors leave the connection open\n  ---\n  duration_ms: 1.776542\n  type: 'test'\n  ...\n# Subtest: connections share a keyspace; separate servers do not\nok 14 - connections share a keyspace; separate servers do not\n  ---\n  duration_ms: 4.895791\n  type: 'test'\n  ...\n1..14\n# tests 14\n# suites 0\n# pass 14\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 255.1375\n"
+      },
+      "transcript": "/Users/olathepavilion/Desktop/proofbook/runs/resp2-newtv-5-4788ed76.jsonl",
+      "knowledgeSha": "32d6f6632c9b",
+      "maxTurns": 40,
+      "timeoutSec": 900
     }
   ]
 }

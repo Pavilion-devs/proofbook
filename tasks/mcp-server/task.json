@@ -6,5 +6,5 @@
   "maxTurns": 40,
   "timeoutSec": 900,
   "setup": "npm ci --no-audit --no-fund --loglevel=error",
-  "check": "node --test --test-reporter=tap \"hidden/**/*.test.js\""
+  "check": "node --test --test-reporter=tap \"hidden/**/*.test.mjs\""
 }

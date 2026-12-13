@@ -2,7 +2,11 @@
 // The agent never sees this file. Time is driven by node:test mock timers.
 import { test, mock, beforeEach, afterEach } from "node:test";
 import assert from "node:assert/strict";
-import { createQueue } from "../queue.js";
+// Load the agent's module whether it uses ES modules or CommonJS: the task
+// statement names the export, not the module format.
+const mod = await import("../queue.js");
+const createQueue = mod.createQueue ?? mod.default?.createQueue;
+if (typeof createQueue !== "function") throw new Error("queue.js does not export a function createQueue");
 
 // setImmediate is not mocked, so it lets every pending promise callback run.
 const flush = () => new Promise((resolve) => setImmediate(resolve));
