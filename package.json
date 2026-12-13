@@ -1,0 +1,21 @@
+{
+  "name": "proofbook",
+  "version": "0.1.0",
+  "description": "Unit tests for agent knowledge: measure whether a playbook or CLAUDE.md actually helps an agent pass hidden tests.",
+  "type": "module",
+  "license": "MIT",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "bin": {
+    "proofbook": "bin/proofbook.mjs"
+  },
+  "scripts": {
+    "test": "node --test \"test/**/*.test.ts\"",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.8",
+    "typescript": "^5.9.3"
+  }
+}
