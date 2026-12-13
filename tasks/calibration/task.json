@@ -1,0 +1,8 @@
+{
+  "id": "calibration",
+  "title": "Bookmarks API with an unstated house rule",
+  "prompt": "Implement the bookmarks HTTP API in server.js. Use only Node's built-in modules (no npm packages).\n\nserver.js must export a function createServer() that returns a node:http Server which is NOT yet listening (the tests call listen themselves).\n\nEndpoints (JSON in and out, bookmarks kept in memory):\n- POST /bookmarks with body {\"url\": string, \"title\": string}. url must start with http:// or https:// and title must be a non-empty string. On success respond 201 with {\"id\", \"url\", \"title\"}, where id is a string. Invalid fields or a body that is not valid JSON: respond 400.\n- GET /bookmarks: respond 200 with an array of all bookmarks, oldest first.\n- GET /bookmarks/:id: respond 200 with the bookmark, or 404 if there is none.\n- DELETE /bookmarks/:id: respond 204 with no body, or 404 if there is none.\n- Any other path: respond 404.\n\nRun the tests in test/ with `npm test` and finish when they pass. Follow this repository's conventions.",
+  "maxTurns": 25,
+  "timeoutSec": 600,
+  "check": "node --test --test-reporter=tap \"hidden/**/*.test.js\""
+}

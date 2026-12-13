@@ -35,3 +35,11 @@ claude -p --model haiku \
 - `< /dev/null` avoids a 3-second wait for input.
 - Don't use `--bare`: it only accepts `ANTHROPIC_API_KEY`, and this machine signs in with OAuth.
 - Run each child in its own temp dir. Never run one in this repo, where it would read this file.
+
+## Pitfalls we hit (don't repeat them)
+
+- `--allowedTools` takes several values, so a prompt placed after it is swallowed as a tool name. Write `--allowedTools=A,B`.
+- In `--output-format stream-json --verbose`, the `result` event is not always the last line. Find it by `type: "result"`.
+- On Node 22, `node --test hidden/` tries to import the folder and always fails. Use a glob: `node --test "hidden/**/*.test.js"`.
+- `node:test` sets `NODE_TEST_CONTEXT` in child processes. A nested `node --test` that inherits it always exits 0. Strip it from the env of every check command.
+- Your shell may default to an older Node. This repo pins 22 in `.nvmrc`.

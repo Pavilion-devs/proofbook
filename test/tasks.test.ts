@@ -17,7 +17,7 @@ test("loads a valid pack and fills defaults", async () => {
     assert.equal(pack.prompt, "Write add.js exporting add(a, b).");
     assert.equal(pack.maxTurns, 30);
     assert.equal(pack.timeoutSec, 600);
-    assert.equal(pack.check, "node --test --test-reporter=tap hidden/");
+    assert.equal(pack.check, "node --test --test-reporter=tap \"hidden/**/*.test.js\"");
     assert.equal(pack.starterDir, join(dir, "starter"));
     assert.equal(pack.hiddenDir, join(dir, "hidden"));
     assert.deepEqual(pack.knowledge, {});

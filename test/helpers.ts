@@ -25,7 +25,7 @@ export function packFiles(task: Record<string, unknown> = {}, extra: Record<stri
       id: "demo",
       title: "Demo task",
       prompt: "Write add.js exporting add(a, b).",
-      check: "node --test --test-reporter=tap hidden/",
+      check: "node --test --test-reporter=tap \"hidden/**/*.test.js\"",
       ...task,
     }),
     "starter/README.md": "# demo\n",
