@@ -52,3 +52,28 @@ $2.58 in total.
    background task made one run look like 1 turn and 4 s. Its turns and time are corrected
    from its transcript and marked with a `correction` note. Its cost, and every verdict,
    were already right.
+
+## Forge: rewriting the two costly playbooks (Amendment 2)
+
+Each playbook was forged once by Sonnet from the mined evidence ($0.28 for both). The forger
+never saw the hidden tests or the task statement. Each rewrite was then judged on **fresh**,
+interleaved runs: 5 each of `none`, the original and the rewrite. Raw data:
+`forge-results.json`. The rewrites are in `forge/<task>/`.
+
+| Task | Fresh mean cost: none / original / forged | Forged vs original | Forged vs none | Kept? |
+|---|---|---|---|---|
+| resp2 | $0.042 / $0.284 / $0.118 | 5/5 vs 5/5, **more efficient** (−58%, p=0.008) | still less efficient (+182%, p=0.008) | **kept** |
+| sql-csv | $0.036 / $0.057 / $0.037 | 5/5 vs 5/5, **more efficient** (−34%, p=0.008) | no measurable efficiency effect (+2%, p=0.714) | **kept** |
+
+- **Both rewrites passed the keep rule.** Both cut cost against the original with no loss in
+  pass rate, and every forged run cost less than every original run.
+- **Forge doesn't make RESP2's playbook worth reading.** Agents with no playbook are still
+  cheapest. The rewrite keeps the original goal's `KEYS` command, and the rules allowed no
+  hand edits.
+- **The original playbooks' cost penalty reproduced on fresh runs:** RESP2 +579% (main run
+  +554%) and SQL +56% (main run +31%).
+- **What Forge changed:**
+  - It told agents to keep the project's module format.
+  - It told them to write one source file and one test file, not several modules.
+  - It turned mined failures into pitfalls, such as checking two-character operators first,
+    sorting from the last key to the first, and writing test expectations by hand.

@@ -465,6 +465,471 @@
       "knowledgeSha": "240dc8957430",
       "maxTurns": 40,
       "timeoutSec": 900
+    },
+    {
+      "runId": "sql-csv-none-2-50c68702",
+      "task": "sql-csv",
+      "arm": "none",
+      "rep": 2,
+      "adapter": "claude-haiku",
+      "startedAt": "2026-12-13T13:57:36.316Z",
+      "agent": {
+        "ok": true,
+        "subtype": "success",
+        "timedOut": false,
+        "costUsd": 0.03641439999999999,
+        "numTurns": 16,
+        "durationMs": 153871,
+        "testRuns": 5
+      },
+      "grade": {
+        "passed": true,
+        "total": 14,
+        "passedTests": 14,
+        "failedTests": 0,
+        "exitCode": 0,
+        "timedOut": false,
+        "elapsedMs": 184,
+        "outputTail": "\ntest_case_insensitive_keywords_and_whitespace (hidden.test_hidden.SQLCSVHidden.test_case_insensitive_keywords_and_whitespace) ... ok\ntest_comparison_operators (hidden.test_hidden.SQLCSVHidden.test_comparison_operators) ... ok\ntest_csv_quoting (hidden.test_hidden.SQLCSVHidden.test_csv_quoting) ... ok\ntest_errors_raise_sqlerror (hidden.test_hidden.SQLCSVHidden.test_errors_raise_sqlerror) ... ok\ntest_mixed_type_comparison_is_false (hidden.test_hidden.SQLCSVHidden.test_mixed_type_comparison_is_false) ... ok\ntest_negative_and_decimal_literals (hidden.test_hidden.SQLCSVHidden.test_negative_and_decimal_literals) ... ok\ntest_null_semantics (hidden.test_hidden.SQLCSVHidden.test_null_semantics) ... ok\ntest_order_by_alias_source_column (hidden.test_hidden.SQLCSVHidden.test_order_by_alias_source_column) ... ok\ntest_order_by_limit (hidden.test_hidden.SQLCSVHidden.test_order_by_limit) ... ok\ntest_precedence_and_or_not (hidden.test_hidden.SQLCSVHidden.test_precedence_and_or_not) ... ok\ntest_projection_and_alias_order (hidden.test_hidden.SQLCSVHidden.test_projection_and_alias_order) ... ok\ntest_select_star_types_and_column_order (hidden.test_hidden.SQLCSVHidden.test_select_star_types_and_column_order) ... ok\ntest_sqlerror_is_an_exception (hidden.test_hidden.SQLCSVHidden.test_sqlerror_is_an_exception) ... ok\ntest_string_literal_escapes_and_keywords_inside (hidden.test_hidden.SQLCSVHidden.test_string_literal_escapes_and_keywords_inside) ... ok\n\n----------------------------------------------------------------------\nRan 14 tests in 0.003s\n\nOK\n"
+      },
+      "transcript": "/Users/olathepavilion/Desktop/proofbook/runs/forge/sql-csv-none-2-50c68702.jsonl",
+      "knowledgeSha": null,
+      "maxTurns": 40,
+      "timeoutSec": 900
+    },
+    {
+      "runId": "sql-csv-none-1-594bb34c",
+      "task": "sql-csv",
+      "arm": "none",
+      "rep": 1,
+      "adapter": "claude-haiku",
+      "startedAt": "2026-12-13T13:57:36.315Z",
+      "agent": {
+        "ok": true,
+        "subtype": "success",
+        "timedOut": false,
+        "costUsd": 0.037040760000000006,
+        "numTurns": 9,
+        "durationMs": 163514,
+        "testRuns": 2
+      },
+      "grade": {
+        "passed": true,
+        "total": 14,
+        "passedTests": 14,
+        "failedTests": 0,
+        "exitCode": 0,
+        "timedOut": false,
+        "elapsedMs": 180,
+        "outputTail": "\ntest_case_insensitive_keywords_and_whitespace (hidden.test_hidden.SQLCSVHidden.test_case_insensitive_keywords_and_whitespace) ... ok\ntest_comparison_operators (hidden.test_hidden.SQLCSVHidden.test_comparison_operators) ... ok\ntest_csv_quoting (hidden.test_hidden.SQLCSVHidden.test_csv_quoting) ... ok\ntest_errors_raise_sqlerror (hidden.test_hidden.SQLCSVHidden.test_errors_raise_sqlerror) ... ok\ntest_mixed_type_comparison_is_false (hidden.test_hidden.SQLCSVHidden.test_mixed_type_comparison_is_false) ... ok\ntest_negative_and_decimal_literals (hidden.test_hidden.SQLCSVHidden.test_negative_and_decimal_literals) ... ok\ntest_null_semantics (hidden.test_hidden.SQLCSVHidden.test_null_semantics) ... ok\ntest_order_by_alias_source_column (hidden.test_hidden.SQLCSVHidden.test_order_by_alias_source_column) ... ok\ntest_order_by_limit (hidden.test_hidden.SQLCSVHidden.test_order_by_limit) ... ok\ntest_precedence_and_or_not (hidden.test_hidden.SQLCSVHidden.test_precedence_and_or_not) ... ok\ntest_projection_and_alias_order (hidden.test_hidden.SQLCSVHidden.test_projection_and_alias_order) ... ok\ntest_select_star_types_and_column_order (hidden.test_hidden.SQLCSVHidden.test_select_star_types_and_column_order) ... ok\ntest_sqlerror_is_an_exception (hidden.test_hidden.SQLCSVHidden.test_sqlerror_is_an_exception) ... ok\ntest_string_literal_escapes_and_keywords_inside (hidden.test_hidden.SQLCSVHidden.test_string_literal_escapes_and_keywords_inside) ... ok\n\n----------------------------------------------------------------------\nRan 14 tests in 0.003s\n\nOK\n"
+      },
+      "transcript": "/Users/olathepavilion/Desktop/proofbook/runs/forge/sql-csv-none-1-594bb34c.jsonl",
+      "knowledgeSha": null,
+      "maxTurns": 40,
+      "timeoutSec": 900
+    },
+    {
+      "runId": "sql-csv-forged.md-1-8358010e",
+      "task": "sql-csv",
+      "arm": "forged.md",
+      "rep": 1,
+      "adapter": "claude-haiku",
+      "startedAt": "2026-12-13T13:57:36.316Z",
+      "agent": {
+        "ok": true,
+        "subtype": "success",
+        "timedOut": false,
+        "costUsd": 0.03964446,
+        "numTurns": 9,
+        "durationMs": 171640,
+        "testRuns": 1
+      },
+      "grade": {
+        "passed": true,
+        "total": 14,
+        "passedTests": 14,
+        "failedTests": 0,
+        "exitCode": 0,
+        "timedOut": false,
+        "elapsedMs": 225,
+        "outputTail": "\ntest_case_insensitive_keywords_and_whitespace (hidden.test_hidden.SQLCSVHidden.test_case_insensitive_keywords_and_whitespace) ... ok\ntest_comparison_operators (hidden.test_hidden.SQLCSVHidden.test_comparison_operators) ... ok\ntest_csv_quoting (hidden.test_hidden.SQLCSVHidden.test_csv_quoting) ... ok\ntest_errors_raise_sqlerror (hidden.test_hidden.SQLCSVHidden.test_errors_raise_sqlerror) ... ok\ntest_mixed_type_comparison_is_false (hidden.test_hidden.SQLCSVHidden.test_mixed_type_comparison_is_false) ... ok\ntest_negative_and_decimal_literals (hidden.test_hidden.SQLCSVHidden.test_negative_and_decimal_literals) ... ok\ntest_null_semantics (hidden.test_hidden.SQLCSVHidden.test_null_semantics) ... ok\ntest_order_by_alias_source_column (hidden.test_hidden.SQLCSVHidden.test_order_by_alias_source_column) ... ok\ntest_order_by_limit (hidden.test_hidden.SQLCSVHidden.test_order_by_limit) ... ok\ntest_precedence_and_or_not (hidden.test_hidden.SQLCSVHidden.test_precedence_and_or_not) ... ok\ntest_projection_and_alias_order (hidden.test_hidden.SQLCSVHidden.test_projection_and_alias_order) ... ok\ntest_select_star_types_and_column_order (hidden.test_hidden.SQLCSVHidden.test_select_star_types_and_column_order) ... ok\ntest_sqlerror_is_an_exception (hidden.test_hidden.SQLCSVHidden.test_sqlerror_is_an_exception) ... ok\ntest_string_literal_escapes_and_keywords_inside (hidden.test_hidden.SQLCSVHidden.test_string_literal_escapes_and_keywords_inside) ... ok\n\n----------------------------------------------------------------------\nRan 14 tests in 0.003s\n\nOK\n"
+      },
+      "transcript": "/Users/olathepavilion/Desktop/proofbook/runs/forge/sql-csv-forged.md-1-8358010e.jsonl",
+      "knowledgeSha": "a9c4899a05fe",
+      "maxTurns": 40,
+      "timeoutSec": 900
+    },
+    {
+      "runId": "sql-csv-newtv-1-c6b07780",
+      "task": "sql-csv",
+      "arm": "newtv",
+      "rep": 1,
+      "adapter": "claude-haiku",
+      "startedAt": "2026-12-13T13:57:36.316Z",
+      "agent": {
+        "ok": true,
+        "subtype": "success",
+        "timedOut": false,
+        "costUsd": 0.05687064,
+        "numTurns": 19,
+        "durationMs": 224971,
+        "testRuns": 3
+      },
+      "grade": {
+        "passed": true,
+        "total": 14,
+        "passedTests": 14,
+        "failedTests": 0,
+        "exitCode": 0,
+        "timedOut": false,
+        "elapsedMs": 180,
+        "outputTail": "\ntest_case_insensitive_keywords_and_whitespace (hidden.test_hidden.SQLCSVHidden.test_case_insensitive_keywords_and_whitespace) ... ok\ntest_comparison_operators (hidden.test_hidden.SQLCSVHidden.test_comparison_operators) ... ok\ntest_csv_quoting (hidden.test_hidden.SQLCSVHidden.test_csv_quoting) ... ok\ntest_errors_raise_sqlerror (hidden.test_hidden.SQLCSVHidden.test_errors_raise_sqlerror) ... ok\ntest_mixed_type_comparison_is_false (hidden.test_hidden.SQLCSVHidden.test_mixed_type_comparison_is_false) ... ok\ntest_negative_and_decimal_literals (hidden.test_hidden.SQLCSVHidden.test_negative_and_decimal_literals) ... ok\ntest_null_semantics (hidden.test_hidden.SQLCSVHidden.test_null_semantics) ... ok\ntest_order_by_alias_source_column (hidden.test_hidden.SQLCSVHidden.test_order_by_alias_source_column) ... ok\ntest_order_by_limit (hidden.test_hidden.SQLCSVHidden.test_order_by_limit) ... ok\ntest_precedence_and_or_not (hidden.test_hidden.SQLCSVHidden.test_precedence_and_or_not) ... ok\ntest_projection_and_alias_order (hidden.test_hidden.SQLCSVHidden.test_projection_and_alias_order) ... ok\ntest_select_star_types_and_column_order (hidden.test_hidden.SQLCSVHidden.test_select_star_types_and_column_order) ... ok\ntest_sqlerror_is_an_exception (hidden.test_hidden.SQLCSVHidden.test_sqlerror_is_an_exception) ... ok\ntest_string_literal_escapes_and_keywords_inside (hidden.test_hidden.SQLCSVHidden.test_string_literal_escapes_and_keywords_inside) ... ok\n\n----------------------------------------------------------------------\nRan 14 tests in 0.003s\n\nOK\n"
+      },
+      "transcript": "/Users/olathepavilion/Desktop/proofbook/runs/forge/sql-csv-newtv-1-c6b07780.jsonl",
+      "knowledgeSha": "0d4559acfc2b",
+      "maxTurns": 40,
+      "timeoutSec": 900
+    },
+    {
+      "runId": "sql-csv-forged.md-2-36ec8e6d",
+      "task": "sql-csv",
+      "arm": "forged.md",
+      "rep": 2,
+      "adapter": "claude-haiku",
+      "startedAt": "2026-12-13T14:00:20.893Z",
+      "agent": {
+        "ok": true,
+        "subtype": "success",
+        "timedOut": false,
+        "costUsd": 0.03275863,
+        "numTurns": 7,
+        "durationMs": 143100,
+        "testRuns": 1
+      },
+      "grade": {
+        "passed": true,
+        "total": 14,
+        "passedTests": 14,
+        "failedTests": 0,
+        "exitCode": 0,
+        "timedOut": false,
+        "elapsedMs": 183,
+        "outputTail": "\ntest_case_insensitive_keywords_and_whitespace (hidden.test_hidden.SQLCSVHidden.test_case_insensitive_keywords_and_whitespace) ... ok\ntest_comparison_operators (hidden.test_hidden.SQLCSVHidden.test_comparison_operators) ... ok\ntest_csv_quoting (hidden.test_hidden.SQLCSVHidden.test_csv_quoting) ... ok\ntest_errors_raise_sqlerror (hidden.test_hidden.SQLCSVHidden.test_errors_raise_sqlerror) ... ok\ntest_mixed_type_comparison_is_false (hidden.test_hidden.SQLCSVHidden.test_mixed_type_comparison_is_false) ... ok\ntest_negative_and_decimal_literals (hidden.test_hidden.SQLCSVHidden.test_negative_and_decimal_literals) ... ok\ntest_null_semantics (hidden.test_hidden.SQLCSVHidden.test_null_semantics) ... ok\ntest_order_by_alias_source_column (hidden.test_hidden.SQLCSVHidden.test_order_by_alias_source_column) ... ok\ntest_order_by_limit (hidden.test_hidden.SQLCSVHidden.test_order_by_limit) ... ok\ntest_precedence_and_or_not (hidden.test_hidden.SQLCSVHidden.test_precedence_and_or_not) ... ok\ntest_projection_and_alias_order (hidden.test_hidden.SQLCSVHidden.test_projection_and_alias_order) ... ok\ntest_select_star_types_and_column_order (hidden.test_hidden.SQLCSVHidden.test_select_star_types_and_column_order) ... ok\ntest_sqlerror_is_an_exception (hidden.test_hidden.SQLCSVHidden.test_sqlerror_is_an_exception) ... ok\ntest_string_literal_escapes_and_keywords_inside (hidden.test_hidden.SQLCSVHidden.test_string_literal_escapes_and_keywords_inside) ... ok\n\n----------------------------------------------------------------------\nRan 14 tests in 0.003s\n\nOK\n"
+      },
+      "transcript": "/Users/olathepavilion/Desktop/proofbook/runs/forge/sql-csv-forged.md-2-36ec8e6d.jsonl",
+      "knowledgeSha": "a9c4899a05fe",
+      "maxTurns": 40,
+      "timeoutSec": 900
+    },
+    {
+      "runId": "sql-csv-none-3-02030fa3",
+      "task": "sql-csv",
+      "arm": "none",
+      "rep": 3,
+      "adapter": "claude-haiku",
+      "startedAt": "2026-12-13T14:00:29.061Z",
+      "agent": {
+        "ok": true,
+        "subtype": "success",
+        "timedOut": false,
+        "costUsd": 0.03815861,
+        "numTurns": 10,
+        "durationMs": 162125,
+        "testRuns": 2
+      },
+      "grade": {
+        "passed": true,
+        "total": 14,
+        "passedTests": 14,
+        "failedTests": 0,
+        "exitCode": 0,
+        "timedOut": false,
+        "elapsedMs": 211,
+        "outputTail": "\ntest_case_insensitive_keywords_and_whitespace (hidden.test_hidden.SQLCSVHidden.test_case_insensitive_keywords_and_whitespace) ... ok\ntest_comparison_operators (hidden.test_hidden.SQLCSVHidden.test_comparison_operators) ... ok\ntest_csv_quoting (hidden.test_hidden.SQLCSVHidden.test_csv_quoting) ... ok\ntest_errors_raise_sqlerror (hidden.test_hidden.SQLCSVHidden.test_errors_raise_sqlerror) ... ok\ntest_mixed_type_comparison_is_false (hidden.test_hidden.SQLCSVHidden.test_mixed_type_comparison_is_false) ... ok\ntest_negative_and_decimal_literals (hidden.test_hidden.SQLCSVHidden.test_negative_and_decimal_literals) ... ok\ntest_null_semantics (hidden.test_hidden.SQLCSVHidden.test_null_semantics) ... ok\ntest_order_by_alias_source_column (hidden.test_hidden.SQLCSVHidden.test_order_by_alias_source_column) ... ok\ntest_order_by_limit (hidden.test_hidden.SQLCSVHidden.test_order_by_limit) ... ok\ntest_precedence_and_or_not (hidden.test_hidden.SQLCSVHidden.test_precedence_and_or_not) ... ok\ntest_projection_and_alias_order (hidden.test_hidden.SQLCSVHidden.test_projection_and_alias_order) ... ok\ntest_select_star_types_and_column_order (hidden.test_hidden.SQLCSVHidden.test_select_star_types_and_column_order) ... ok\ntest_sqlerror_is_an_exception (hidden.test_hidden.SQLCSVHidden.test_sqlerror_is_an_exception) ... ok\ntest_string_literal_escapes_and_keywords_inside (hidden.test_hidden.SQLCSVHidden.test_string_literal_escapes_and_keywords_inside) ... ok\n\n----------------------------------------------------------------------\nRan 14 tests in 0.004s\n\nOK\n"
+      },
+      "transcript": "/Users/olathepavilion/Desktop/proofbook/runs/forge/sql-csv-none-3-02030fa3.jsonl",
+      "knowledgeSha": null,
+      "maxTurns": 40,
+      "timeoutSec": 900
+    },
+    {
+      "runId": "sql-csv-newtv-2-5b91c6e9",
+      "task": "sql-csv",
+      "arm": "newtv",
+      "rep": 2,
+      "adapter": "claude-haiku",
+      "startedAt": "2026-12-13T14:00:11.204Z",
+      "agent": {
+        "ok": true,
+        "subtype": "success",
+        "timedOut": false,
+        "costUsd": 0.04940833000000001,
+        "numTurns": 17,
+        "durationMs": 212917,
+        "testRuns": 2
+      },
+      "grade": {
+        "passed": true,
+        "total": 14,
+        "passedTests": 14,
+        "failedTests": 0,
+        "exitCode": 0,
+        "timedOut": false,
+        "elapsedMs": 176,
+        "outputTail": "\ntest_case_insensitive_keywords_and_whitespace (hidden.test_hidden.SQLCSVHidden.test_case_insensitive_keywords_and_whitespace) ... ok\ntest_comparison_operators (hidden.test_hidden.SQLCSVHidden.test_comparison_operators) ... ok\ntest_csv_quoting (hidden.test_hidden.SQLCSVHidden.test_csv_quoting) ... ok\ntest_errors_raise_sqlerror (hidden.test_hidden.SQLCSVHidden.test_errors_raise_sqlerror) ... ok\ntest_mixed_type_comparison_is_false (hidden.test_hidden.SQLCSVHidden.test_mixed_type_comparison_is_false) ... ok\ntest_negative_and_decimal_literals (hidden.test_hidden.SQLCSVHidden.test_negative_and_decimal_literals) ... ok\ntest_null_semantics (hidden.test_hidden.SQLCSVHidden.test_null_semantics) ... ok\ntest_order_by_alias_source_column (hidden.test_hidden.SQLCSVHidden.test_order_by_alias_source_column) ... ok\ntest_order_by_limit (hidden.test_hidden.SQLCSVHidden.test_order_by_limit) ... ok\ntest_precedence_and_or_not (hidden.test_hidden.SQLCSVHidden.test_precedence_and_or_not) ... ok\ntest_projection_and_alias_order (hidden.test_hidden.SQLCSVHidden.test_projection_and_alias_order) ... ok\ntest_select_star_types_and_column_order (hidden.test_hidden.SQLCSVHidden.test_select_star_types_and_column_order) ... ok\ntest_sqlerror_is_an_exception (hidden.test_hidden.SQLCSVHidden.test_sqlerror_is_an_exception) ... ok\ntest_string_literal_escapes_and_keywords_inside (hidden.test_hidden.SQLCSVHidden.test_string_literal_escapes_and_keywords_inside) ... ok\n\n----------------------------------------------------------------------\nRan 14 tests in 0.004s\n\nOK\n"
+      },
+      "transcript": "/Users/olathepavilion/Desktop/proofbook/runs/forge/sql-csv-newtv-2-5b91c6e9.jsonl",
+      "knowledgeSha": "0d4559acfc2b",
+      "maxTurns": 40,
+      "timeoutSec": 900
+    },
+    {
+      "runId": "sql-csv-newtv-3-745a3cb4",
+      "task": "sql-csv",
+      "arm": "newtv",
+      "rep": 3,
+      "adapter": "claude-haiku",
+      "startedAt": "2026-12-13T14:01:22.327Z",
+      "agent": {
+        "ok": true,
+        "subtype": "success",
+        "timedOut": false,
+        "costUsd": 0.05246572,
+        "numTurns": 20,
+        "durationMs": 220108,
+        "testRuns": 3
+      },
+      "grade": {
+        "passed": true,
+        "total": 14,
+        "passedTests": 14,
+        "failedTests": 0,
+        "exitCode": 0,
+        "timedOut": false,
+        "elapsedMs": 225,
+        "outputTail": "\ntest_case_insensitive_keywords_and_whitespace (hidden.test_hidden.SQLCSVHidden.test_case_insensitive_keywords_and_whitespace) ... ok\ntest_comparison_operators (hidden.test_hidden.SQLCSVHidden.test_comparison_operators) ... ok\ntest_csv_quoting (hidden.test_hidden.SQLCSVHidden.test_csv_quoting) ... ok\ntest_errors_raise_sqlerror (hidden.test_hidden.SQLCSVHidden.test_errors_raise_sqlerror) ... ok\ntest_mixed_type_comparison_is_false (hidden.test_hidden.SQLCSVHidden.test_mixed_type_comparison_is_false) ... ok\ntest_negative_and_decimal_literals (hidden.test_hidden.SQLCSVHidden.test_negative_and_decimal_literals) ... ok\ntest_null_semantics (hidden.test_hidden.SQLCSVHidden.test_null_semantics) ... ok\ntest_order_by_alias_source_column (hidden.test_hidden.SQLCSVHidden.test_order_by_alias_source_column) ... ok\ntest_order_by_limit (hidden.test_hidden.SQLCSVHidden.test_order_by_limit) ... ok\ntest_precedence_and_or_not (hidden.test_hidden.SQLCSVHidden.test_precedence_and_or_not) ... ok\ntest_projection_and_alias_order (hidden.test_hidden.SQLCSVHidden.test_projection_and_alias_order) ... ok\ntest_select_star_types_and_column_order (hidden.test_hidden.SQLCSVHidden.test_select_star_types_and_column_order) ... ok\ntest_sqlerror_is_an_exception (hidden.test_hidden.SQLCSVHidden.test_sqlerror_is_an_exception) ... ok\ntest_string_literal_escapes_and_keywords_inside (hidden.test_hidden.SQLCSVHidden.test_string_literal_escapes_and_keywords_inside) ... ok\n\n----------------------------------------------------------------------\nRan 14 tests in 0.003s\n\nOK\n"
+      },
+      "transcript": "/Users/olathepavilion/Desktop/proofbook/runs/forge/sql-csv-newtv-3-745a3cb4.jsonl",
+      "knowledgeSha": "0d4559acfc2b",
+      "maxTurns": 40,
+      "timeoutSec": 900
+    },
+    {
+      "runId": "sql-csv-forged.md-3-92112745",
+      "task": "sql-csv",
+      "arm": "forged.md",
+      "rep": 3,
+      "adapter": "claude-haiku",
+      "startedAt": "2026-12-13T14:02:44.901Z",
+      "agent": {
+        "ok": true,
+        "subtype": "success",
+        "timedOut": false,
+        "costUsd": 0.03984184,
+        "numTurns": 10,
+        "durationMs": 170768,
+        "testRuns": 2
+      },
+      "grade": {
+        "passed": true,
+        "total": 14,
+        "passedTests": 14,
+        "failedTests": 0,
+        "exitCode": 0,
+        "timedOut": false,
+        "elapsedMs": 234,
+        "outputTail": "\ntest_case_insensitive_keywords_and_whitespace (hidden.test_hidden.SQLCSVHidden.test_case_insensitive_keywords_and_whitespace) ... ok\ntest_comparison_operators (hidden.test_hidden.SQLCSVHidden.test_comparison_operators) ... ok\ntest_csv_quoting (hidden.test_hidden.SQLCSVHidden.test_csv_quoting) ... ok\ntest_errors_raise_sqlerror (hidden.test_hidden.SQLCSVHidden.test_errors_raise_sqlerror) ... ok\ntest_mixed_type_comparison_is_false (hidden.test_hidden.SQLCSVHidden.test_mixed_type_comparison_is_false) ... ok\ntest_negative_and_decimal_literals (hidden.test_hidden.SQLCSVHidden.test_negative_and_decimal_literals) ... ok\ntest_null_semantics (hidden.test_hidden.SQLCSVHidden.test_null_semantics) ... ok\ntest_order_by_alias_source_column (hidden.test_hidden.SQLCSVHidden.test_order_by_alias_source_column) ... ok\ntest_order_by_limit (hidden.test_hidden.SQLCSVHidden.test_order_by_limit) ... ok\ntest_precedence_and_or_not (hidden.test_hidden.SQLCSVHidden.test_precedence_and_or_not) ... ok\ntest_projection_and_alias_order (hidden.test_hidden.SQLCSVHidden.test_projection_and_alias_order) ... ok\ntest_select_star_types_and_column_order (hidden.test_hidden.SQLCSVHidden.test_select_star_types_and_column_order) ... ok\ntest_sqlerror_is_an_exception (hidden.test_hidden.SQLCSVHidden.test_sqlerror_is_an_exception) ... ok\ntest_string_literal_escapes_and_keywords_inside (hidden.test_hidden.SQLCSVHidden.test_string_literal_escapes_and_keywords_inside) ... ok\n\n----------------------------------------------------------------------\nRan 14 tests in 0.004s\n\nOK\n"
+      },
+      "transcript": "/Users/olathepavilion/Desktop/proofbook/runs/forge/sql-csv-forged.md-3-92112745.jsonl",
+      "knowledgeSha": "a9c4899a05fe",
+      "maxTurns": 40,
+      "timeoutSec": 900
+    },
+    {
+      "runId": "sql-csv-none-4-b87ad0e4",
+      "task": "sql-csv",
+      "arm": "none",
+      "rep": 4,
+      "adapter": "claude-haiku",
+      "startedAt": "2026-12-13T14:03:12.112Z",
+      "agent": {
+        "ok": true,
+        "subtype": "success",
+        "timedOut": false,
+        "costUsd": 0.035292010000000006,
+        "numTurns": 12,
+        "durationMs": 147567,
+        "testRuns": 3
+      },
+      "grade": {
+        "passed": true,
+        "total": 14,
+        "passedTests": 14,
+        "failedTests": 0,
+        "exitCode": 0,
+        "timedOut": false,
+        "elapsedMs": 218,
+        "outputTail": "\ntest_case_insensitive_keywords_and_whitespace (hidden.test_hidden.SQLCSVHidden.test_case_insensitive_keywords_and_whitespace) ... ok\ntest_comparison_operators (hidden.test_hidden.SQLCSVHidden.test_comparison_operators) ... ok\ntest_csv_quoting (hidden.test_hidden.SQLCSVHidden.test_csv_quoting) ... ok\ntest_errors_raise_sqlerror (hidden.test_hidden.SQLCSVHidden.test_errors_raise_sqlerror) ... ok\ntest_mixed_type_comparison_is_false (hidden.test_hidden.SQLCSVHidden.test_mixed_type_comparison_is_false) ... ok\ntest_negative_and_decimal_literals (hidden.test_hidden.SQLCSVHidden.test_negative_and_decimal_literals) ... ok\ntest_null_semantics (hidden.test_hidden.SQLCSVHidden.test_null_semantics) ... ok\ntest_order_by_alias_source_column (hidden.test_hidden.SQLCSVHidden.test_order_by_alias_source_column) ... ok\ntest_order_by_limit (hidden.test_hidden.SQLCSVHidden.test_order_by_limit) ... ok\ntest_precedence_and_or_not (hidden.test_hidden.SQLCSVHidden.test_precedence_and_or_not) ... ok\ntest_projection_and_alias_order (hidden.test_hidden.SQLCSVHidden.test_projection_and_alias_order) ... ok\ntest_select_star_types_and_column_order (hidden.test_hidden.SQLCSVHidden.test_select_star_types_and_column_order) ... ok\ntest_sqlerror_is_an_exception (hidden.test_hidden.SQLCSVHidden.test_sqlerror_is_an_exception) ... ok\ntest_string_literal_escapes_and_keywords_inside (hidden.test_hidden.SQLCSVHidden.test_string_literal_escapes_and_keywords_inside) ... ok\n\n----------------------------------------------------------------------\nRan 14 tests in 0.004s\n\nOK\n"
+      },
+      "transcript": "/Users/olathepavilion/Desktop/proofbook/runs/forge/sql-csv-none-4-b87ad0e4.jsonl",
+      "knowledgeSha": null,
+      "maxTurns": 40,
+      "timeoutSec": 900
+    },
+    {
+      "runId": "sql-csv-forged.md-4-19cb9666",
+      "task": "sql-csv",
+      "arm": "forged.md",
+      "rep": 4,
+      "adapter": "claude-haiku",
+      "startedAt": "2026-12-13T14:05:03.280Z",
+      "agent": {
+        "ok": true,
+        "subtype": "success",
+        "timedOut": false,
+        "costUsd": 0.031068140000000005,
+        "numTurns": 7,
+        "durationMs": 217860,
+        "testRuns": 1
+      },
+      "grade": {
+        "passed": true,
+        "total": 14,
+        "passedTests": 14,
+        "failedTests": 0,
+        "exitCode": 0,
+        "timedOut": false,
+        "elapsedMs": 220,
+        "outputTail": "\ntest_case_insensitive_keywords_and_whitespace (hidden.test_hidden.SQLCSVHidden.test_case_insensitive_keywords_and_whitespace) ... ok\ntest_comparison_operators (hidden.test_hidden.SQLCSVHidden.test_comparison_operators) ... ok\ntest_csv_quoting (hidden.test_hidden.SQLCSVHidden.test_csv_quoting) ... ok\ntest_errors_raise_sqlerror (hidden.test_hidden.SQLCSVHidden.test_errors_raise_sqlerror) ... ok\ntest_mixed_type_comparison_is_false (hidden.test_hidden.SQLCSVHidden.test_mixed_type_comparison_is_false) ... ok\ntest_negative_and_decimal_literals (hidden.test_hidden.SQLCSVHidden.test_negative_and_decimal_literals) ... ok\ntest_null_semantics (hidden.test_hidden.SQLCSVHidden.test_null_semantics) ... ok\ntest_order_by_alias_source_column (hidden.test_hidden.SQLCSVHidden.test_order_by_alias_source_column) ... ok\ntest_order_by_limit (hidden.test_hidden.SQLCSVHidden.test_order_by_limit) ... ok\ntest_precedence_and_or_not (hidden.test_hidden.SQLCSVHidden.test_precedence_and_or_not) ... ok\ntest_projection_and_alias_order (hidden.test_hidden.SQLCSVHidden.test_projection_and_alias_order) ... ok\ntest_select_star_types_and_column_order (hidden.test_hidden.SQLCSVHidden.test_select_star_types_and_column_order) ... ok\ntest_sqlerror_is_an_exception (hidden.test_hidden.SQLCSVHidden.test_sqlerror_is_an_exception) ... ok\ntest_string_literal_escapes_and_keywords_inside (hidden.test_hidden.SQLCSVHidden.test_string_literal_escapes_and_keywords_inside) ... ok\n\n----------------------------------------------------------------------\nRan 14 tests in 0.004s\n\nOK\n"
+      },
+      "transcript": "/Users/olathepavilion/Desktop/proofbook/runs/forge/sql-csv-forged.md-4-19cb9666.jsonl",
+      "knowledgeSha": "a9c4899a05fe",
+      "maxTurns": 40,
+      "timeoutSec": 900
+    },
+    {
+      "runId": "sql-csv-newtv-4-e8fd0e21",
+      "task": "sql-csv",
+      "arm": "newtv",
+      "rep": 4,
+      "adapter": "claude-haiku",
+      "startedAt": "2026-12-13T14:03:44.987Z",
+      "agent": {
+        "ok": true,
+        "subtype": "success",
+        "timedOut": false,
+        "costUsd": 0.05593757,
+        "numTurns": 20,
+        "durationMs": 297794,
+        "testRuns": 3
+      },
+      "grade": {
+        "passed": true,
+        "total": 14,
+        "passedTests": 14,
+        "failedTests": 0,
+        "exitCode": 0,
+        "timedOut": false,
+        "elapsedMs": 192,
+        "outputTail": "\ntest_case_insensitive_keywords_and_whitespace (hidden.test_hidden.SQLCSVHidden.test_case_insensitive_keywords_and_whitespace) ... ok\ntest_comparison_operators (hidden.test_hidden.SQLCSVHidden.test_comparison_operators) ... ok\ntest_csv_quoting (hidden.test_hidden.SQLCSVHidden.test_csv_quoting) ... ok\ntest_errors_raise_sqlerror (hidden.test_hidden.SQLCSVHidden.test_errors_raise_sqlerror) ... ok\ntest_mixed_type_comparison_is_false (hidden.test_hidden.SQLCSVHidden.test_mixed_type_comparison_is_false) ... ok\ntest_negative_and_decimal_literals (hidden.test_hidden.SQLCSVHidden.test_negative_and_decimal_literals) ... ok\ntest_null_semantics (hidden.test_hidden.SQLCSVHidden.test_null_semantics) ... ok\ntest_order_by_alias_source_column (hidden.test_hidden.SQLCSVHidden.test_order_by_alias_source_column) ... ok\ntest_order_by_limit (hidden.test_hidden.SQLCSVHidden.test_order_by_limit) ... ok\ntest_precedence_and_or_not (hidden.test_hidden.SQLCSVHidden.test_precedence_and_or_not) ... ok\ntest_projection_and_alias_order (hidden.test_hidden.SQLCSVHidden.test_projection_and_alias_order) ... ok\ntest_select_star_types_and_column_order (hidden.test_hidden.SQLCSVHidden.test_select_star_types_and_column_order) ... ok\ntest_sqlerror_is_an_exception (hidden.test_hidden.SQLCSVHidden.test_sqlerror_is_an_exception) ... ok\ntest_string_literal_escapes_and_keywords_inside (hidden.test_hidden.SQLCSVHidden.test_string_literal_escapes_and_keywords_inside) ... ok\n\n----------------------------------------------------------------------\nRan 14 tests in 0.004s\n\nOK\n"
+      },
+      "transcript": "/Users/olathepavilion/Desktop/proofbook/runs/forge/sql-csv-newtv-4-e8fd0e21.jsonl",
+      "knowledgeSha": "0d4559acfc2b",
+      "maxTurns": 40,
+      "timeoutSec": 900
+    },
+    {
+      "runId": "sql-csv-none-5-f142caa2",
+      "task": "sql-csv",
+      "arm": "none",
+      "rep": 5,
+      "adapter": "claude-haiku",
+      "startedAt": "2026-12-13T14:05:36.641Z",
+      "agent": {
+        "ok": true,
+        "subtype": "success",
+        "timedOut": false,
+        "costUsd": 0.034882880000000005,
+        "numTurns": 10,
+        "durationMs": 298078,
+        "testRuns": 1
+      },
+      "grade": {
+        "passed": true,
+        "total": 14,
+        "passedTests": 14,
+        "failedTests": 0,
+        "exitCode": 0,
+        "timedOut": false,
+        "elapsedMs": 182,
+        "outputTail": "\ntest_case_insensitive_keywords_and_whitespace (hidden.test_hidden.SQLCSVHidden.test_case_insensitive_keywords_and_whitespace) ... ok\ntest_comparison_operators (hidden.test_hidden.SQLCSVHidden.test_comparison_operators) ... ok\ntest_csv_quoting (hidden.test_hidden.SQLCSVHidden.test_csv_quoting) ... ok\ntest_errors_raise_sqlerror (hidden.test_hidden.SQLCSVHidden.test_errors_raise_sqlerror) ... ok\ntest_mixed_type_comparison_is_false (hidden.test_hidden.SQLCSVHidden.test_mixed_type_comparison_is_false) ... ok\ntest_negative_and_decimal_literals (hidden.test_hidden.SQLCSVHidden.test_negative_and_decimal_literals) ... ok\ntest_null_semantics (hidden.test_hidden.SQLCSVHidden.test_null_semantics) ... ok\ntest_order_by_alias_source_column (hidden.test_hidden.SQLCSVHidden.test_order_by_alias_source_column) ... ok\ntest_order_by_limit (hidden.test_hidden.SQLCSVHidden.test_order_by_limit) ... ok\ntest_precedence_and_or_not (hidden.test_hidden.SQLCSVHidden.test_precedence_and_or_not) ... ok\ntest_projection_and_alias_order (hidden.test_hidden.SQLCSVHidden.test_projection_and_alias_order) ... ok\ntest_select_star_types_and_column_order (hidden.test_hidden.SQLCSVHidden.test_select_star_types_and_column_order) ... ok\ntest_sqlerror_is_an_exception (hidden.test_hidden.SQLCSVHidden.test_sqlerror_is_an_exception) ... ok\ntest_string_literal_escapes_and_keywords_inside (hidden.test_hidden.SQLCSVHidden.test_string_literal_escapes_and_keywords_inside) ... ok\n\n----------------------------------------------------------------------\nRan 14 tests in 0.003s\n\nOK\n"
+      },
+      "transcript": "/Users/olathepavilion/Desktop/proofbook/runs/forge/sql-csv-none-5-f142caa2.jsonl",
+      "knowledgeSha": null,
+      "maxTurns": 40,
+      "timeoutSec": 900
+    },
+    {
+      "runId": "sql-csv-forged.md-5-dc16283a",
+      "task": "sql-csv",
+      "arm": "forged.md",
+      "rep": 5,
+      "adapter": "claude-haiku",
+      "startedAt": "2026-12-13T14:08:42.111Z",
+      "agent": {
+        "ok": true,
+        "subtype": "success",
+        "timedOut": false,
+        "costUsd": 0.042773309999999995,
+        "numTurns": 12,
+        "durationMs": 175563,
+        "testRuns": 2
+      },
+      "grade": {
+        "passed": true,
+        "total": 14,
+        "passedTests": 14,
+        "failedTests": 0,
+        "exitCode": 0,
+        "timedOut": false,
+        "elapsedMs": 192,
+        "outputTail": "\ntest_case_insensitive_keywords_and_whitespace (hidden.test_hidden.SQLCSVHidden.test_case_insensitive_keywords_and_whitespace) ... ok\ntest_comparison_operators (hidden.test_hidden.SQLCSVHidden.test_comparison_operators) ... ok\ntest_csv_quoting (hidden.test_hidden.SQLCSVHidden.test_csv_quoting) ... ok\ntest_errors_raise_sqlerror (hidden.test_hidden.SQLCSVHidden.test_errors_raise_sqlerror) ... ok\ntest_mixed_type_comparison_is_false (hidden.test_hidden.SQLCSVHidden.test_mixed_type_comparison_is_false) ... ok\ntest_negative_and_decimal_literals (hidden.test_hidden.SQLCSVHidden.test_negative_and_decimal_literals) ... ok\ntest_null_semantics (hidden.test_hidden.SQLCSVHidden.test_null_semantics) ... ok\ntest_order_by_alias_source_column (hidden.test_hidden.SQLCSVHidden.test_order_by_alias_source_column) ... ok\ntest_order_by_limit (hidden.test_hidden.SQLCSVHidden.test_order_by_limit) ... ok\ntest_precedence_and_or_not (hidden.test_hidden.SQLCSVHidden.test_precedence_and_or_not) ... ok\ntest_projection_and_alias_order (hidden.test_hidden.SQLCSVHidden.test_projection_and_alias_order) ... ok\ntest_select_star_types_and_column_order (hidden.test_hidden.SQLCSVHidden.test_select_star_types_and_column_order) ... ok\ntest_sqlerror_is_an_exception (hidden.test_hidden.SQLCSVHidden.test_sqlerror_is_an_exception) ... ok\ntest_string_literal_escapes_and_keywords_inside (hidden.test_hidden.SQLCSVHidden.test_string_literal_escapes_and_keywords_inside) ... ok\n\n----------------------------------------------------------------------\nRan 14 tests in 0.004s\n\nOK\n"
+      },
+      "transcript": "/Users/olathepavilion/Desktop/proofbook/runs/forge/sql-csv-forged.md-5-dc16283a.jsonl",
+      "knowledgeSha": "a9c4899a05fe",
+      "maxTurns": 40,
+      "timeoutSec": 900
+    },
+    {
+      "runId": "sql-csv-newtv-5-fc08b440",
+      "task": "sql-csv",
+      "arm": "newtv",
+      "rep": 5,
+      "adapter": "claude-haiku",
+      "startedAt": "2026-12-13T14:05:40.484Z",
+      "agent": {
+        "ok": true,
+        "subtype": "success",
+        "timedOut": false,
+        "costUsd": 0.06915037,
+        "numTurns": 15,
+        "durationMs": 373208,
+        "testRuns": 3
+      },
+      "grade": {
+        "passed": true,
+        "total": 14,
+        "passedTests": 14,
+        "failedTests": 0,
+        "exitCode": 0,
+        "timedOut": false,
+        "elapsedMs": 234,
+        "outputTail": "\ntest_case_insensitive_keywords_and_whitespace (hidden.test_hidden.SQLCSVHidden.test_case_insensitive_keywords_and_whitespace) ... ok\ntest_comparison_operators (hidden.test_hidden.SQLCSVHidden.test_comparison_operators) ... ok\ntest_csv_quoting (hidden.test_hidden.SQLCSVHidden.test_csv_quoting) ... ok\ntest_errors_raise_sqlerror (hidden.test_hidden.SQLCSVHidden.test_errors_raise_sqlerror) ... ok\ntest_mixed_type_comparison_is_false (hidden.test_hidden.SQLCSVHidden.test_mixed_type_comparison_is_false) ... ok\ntest_negative_and_decimal_literals (hidden.test_hidden.SQLCSVHidden.test_negative_and_decimal_literals) ... ok\ntest_null_semantics (hidden.test_hidden.SQLCSVHidden.test_null_semantics) ... ok\ntest_order_by_alias_source_column (hidden.test_hidden.SQLCSVHidden.test_order_by_alias_source_column) ... ok\ntest_order_by_limit (hidden.test_hidden.SQLCSVHidden.test_order_by_limit) ... ok\ntest_precedence_and_or_not (hidden.test_hidden.SQLCSVHidden.test_precedence_and_or_not) ... ok\ntest_projection_and_alias_order (hidden.test_hidden.SQLCSVHidden.test_projection_and_alias_order) ... ok\ntest_select_star_types_and_column_order (hidden.test_hidden.SQLCSVHidden.test_select_star_types_and_column_order) ... ok\ntest_sqlerror_is_an_exception (hidden.test_hidden.SQLCSVHidden.test_sqlerror_is_an_exception) ... ok\ntest_string_literal_escapes_and_keywords_inside (hidden.test_hidden.SQLCSVHidden.test_string_literal_escapes_and_keywords_inside) ... ok\n\n----------------------------------------------------------------------\nRan 14 tests in 0.005s\n\nOK\n"
+      },
+      "transcript": "/Users/olathepavilion/Desktop/proofbook/runs/forge/sql-csv-newtv-5-fc08b440.jsonl",
+      "knowledgeSha": "0d4559acfc2b",
+      "maxTurns": 40,
+      "timeoutSec": 900
     }
   ]
 }
