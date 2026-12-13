@@ -12,7 +12,8 @@
   },
   "scripts": {
     "test": "node --test \"test/**/*.test.ts\"",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "test:live": "PROOFBOOK_LIVE=1 node --test \"test/live/*.test.ts\""
   },
   "devDependencies": {
     "@types/node": "^22.20.8",
