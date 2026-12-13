@@ -140,3 +140,9 @@ test("a run's extra tools are added to the defaults", async () => {
     await rm(log);
   });
 });
+
+test("an API error status in the result is surfaced", () => {
+  const s = parseStreamJson(JSON.stringify({ type: "result", subtype: "error_during_execution", is_error: true, api_error_status: 529, num_turns: 1, total_cost_usd: 0, duration_ms: 1 }));
+  assert.equal(s.apiError, "529");
+  assert.equal(parseStreamJson(JSON.stringify({ type: "result", subtype: "success", is_error: false, api_error_status: null })).apiError, undefined);
+});

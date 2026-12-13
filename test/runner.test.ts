@@ -145,3 +145,49 @@ test("each run records the hash of the knowledge it was given", async () => {
     assert.equal(runs.find((r) => r.arm === "rule")!.knowledgeSha, arms[1].sha);
   });
 });
+
+test("an agent that produced no result is an infrastructure error, not a failed attempt", async () => {
+  await withExperiment(async ({ pack, out }) => {
+    const authFailed: AgentAdapter = {
+      name: "auth-failed", knowledgeFile: "CLAUDE.md",
+      run: async () => ({ ...baseResult, ok: false, subtype: "no_result", exitCode: 1, costUsd: 0, stderr: "Failed to authenticate" }),
+    };
+    const [run] = await runExperiment({
+      pack, adapter: authFailed, reps: 1, concurrency: 1, arms: [await resolveKnowledge("none", pack)],
+      resultsPath: join(out, "results.json"), runsDir: join(out, "runs"),
+    });
+    assert.match(run.error ?? "", /no result.*Failed to authenticate/s);
+    assert.equal(run.grade.total, 0, "the starter should not be graded");
+  });
+});
+
+test("an API error reported by the agent is an infrastructure error", async () => {
+  await withExperiment(async ({ pack, out }) => {
+    const overloaded: AgentAdapter = {
+      name: "overloaded", knowledgeFile: "CLAUDE.md",
+      run: async () => ({ ...baseResult, ok: false, subtype: "error_during_execution", apiError: "529" }),
+    };
+    const [run] = await runExperiment({
+      pack, adapter: overloaded, reps: 1, concurrency: 1, arms: [await resolveKnowledge("none", pack)],
+      resultsPath: join(out, "results.json"), runsDir: join(out, "runs"),
+    });
+    assert.match(run.error ?? "", /API error 529/);
+  });
+});
+
+test("a timeout or an exhausted turn budget is still the agent's failure", async () => {
+  await withExperiment(async ({ pack, out }) => {
+    for (const subtype of ["timeout", "error_max_turns"]) {
+      const stopped: AgentAdapter = {
+        name: subtype, knowledgeFile: "CLAUDE.md",
+        run: async () => ({ ...baseResult, ok: false, subtype, timedOut: subtype === "timeout" }),
+      };
+      const [run] = await runExperiment({
+        pack, adapter: stopped, reps: 1, concurrency: 1, arms: [await resolveKnowledge("none", pack)],
+        resultsPath: join(out, `${subtype}.json`), runsDir: join(out, "runs"),
+      });
+      assert.equal(run.error, undefined, subtype);
+      assert.equal(run.grade.total, 1, `${subtype}: the workdir is still graded`);
+    }
+  });
+});

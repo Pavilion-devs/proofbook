@@ -31,6 +31,8 @@ export interface AgentResult {
   toolCalls: ToolCall[];
   resultText: string;
   stderr: string;
+  /** Set when the model API reported an error (overload, rate limit...). */
+  apiError?: string;
 }
 
 export interface AgentAdapter {

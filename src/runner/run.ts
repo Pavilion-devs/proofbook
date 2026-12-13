@@ -91,8 +91,17 @@ async function runOne(o: ExperimentOptions, arm: KnowledgeArm, rep: number): Pro
       ok: a.ok, subtype: a.subtype, timedOut: a.timedOut, costUsd: a.costUsd,
       numTurns: a.numTurns, durationMs: a.durationMs, testRuns: a.testRuns,
     };
-    // Only now, with the agent stopped, do the hidden tests enter the workdir.
-    record.grade = await grade(o.pack, workdir);
+    // No result at all (auth failure, crash) or an API error is the
+    // infrastructure failing, not the agent: excluded from n, never graded.
+    // A timeout or an exhausted turn budget is the agent's own failure.
+    if (a.apiError) {
+      record.error = `API error ${a.apiError}`;
+    } else if (a.subtype === "no_result" && !a.timedOut) {
+      record.error = `agent produced no result (exit ${a.exitCode}): ${a.stderr.trim().slice(-300)}`;
+    } else {
+      // Only now, with the agent stopped, do the hidden tests enter the workdir.
+      record.grade = await grade(o.pack, workdir);
+    }
   } catch (err) {
     record.error = err instanceof Error ? err.message : String(err);
   } finally {

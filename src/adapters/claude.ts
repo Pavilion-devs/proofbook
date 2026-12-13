@@ -83,6 +83,7 @@ export function parseStreamJson(text: string): StreamSummary {
     testRuns,
     toolCalls,
     resultText: typeof result.result === "string" ? result.result : "",
+    ...(result.api_error_status != null ? { apiError: String(result.api_error_status) } : {}),
   };
 }
 
