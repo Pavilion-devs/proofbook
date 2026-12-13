@@ -6,12 +6,15 @@ import { resolveKnowledge } from "./knowledge/resolve.ts";
 import { createClaudeAdapter } from "./adapters/claude.ts";
 import { runExperiment, type ResultsFile } from "./runner/run.ts";
 import { summarizeTask, VERDICT_RULES, EFFICIENCY_RULES, type TaskSummary } from "./stats/stats.ts";
+import { collectEvidence } from "./forge/evidence.ts";
+import { runForge } from "./forge/forge.ts";
 
 export const USAGE = `proofbook: unit tests for agent knowledge
 
 Usage:
   proofbook run <task> --playbook <source> [--playbook <source>...] [options]
-  proofbook summary [task] [--results results.json]
+  proofbook summary [task] [--results results.json] [--baseline none]
+  proofbook forge <task> [--arm newtv] [--model sonnet] [--out forge/<task>]
 
 <task>      a folder under tasks/ (e.g. calibration) or a path to a task pack
 <source>    none | newtv (the pack's NewTv.Dev playbook) | newtv:<playbook id>
@@ -25,11 +28,15 @@ Options:
   --results FILE    results file, appended to (default results.json)
   --runs DIR        transcript folder (default runs)
   --no-baseline     don't add the "none" arm
+  --baseline ARM    (summary) the arm others are compared with (default none)
+  --arm SOURCE      (forge) the measured NewTv playbook arm to rewrite (default newtv)
+  --out DIR         (forge) where the forged playbook and its audit go
 `;
 
 export type Cli =
   | { command: "help" }
-  | { command: "summary"; results: string; task: string | undefined }
+  | { command: "summary"; results: string; task: string | undefined; baseline: string }
+  | { command: "forge"; task: string; results: string; model: string; arm: string; out: string | undefined }
   | {
       command: "run"; task: string; playbooks: string[]; reps: number;
       concurrency: number; model: string; results: string; runsDir: string;
@@ -54,6 +61,9 @@ export function parseCli(argv: string[]): Cli {
       results: { type: "string" },
       runs: { type: "string" },
       "no-baseline": { type: "boolean" },
+      baseline: { type: "string" },
+      arm: { type: "string" },
+      out: { type: "string" },
       help: { type: "boolean", short: "h" },
     },
   });
@@ -61,7 +71,11 @@ export function parseCli(argv: string[]): Cli {
   if (values.help || command === undefined || command === "help") return { command: "help" };
   const results = values.results ?? "results.json";
 
-  if (command === "summary") return { command: "summary", results, task };
+  if (command === "summary") return { command: "summary", results, task, baseline: values.baseline ?? "none" };
+  if (command === "forge") {
+    if (!task) throw new Error("forge needs a task, e.g. proofbook forge resp2");
+    return { command: "forge", task, results, model: values.model ?? "sonnet", arm: values.arm ?? "newtv", out: values.out };
+  }
   if (command !== "run") throw new Error(`Unknown command "${command}". Try: proofbook --help`);
   if (!task) throw new Error("run needs a task, e.g. proofbook run calibration --playbook rule");
 
@@ -131,7 +145,21 @@ export async function main(argv: string[], root = process.cwd()): Promise<number
   if (cli.command === "summary") {
     const { runs } = await readResultsFile(resolve(root, cli.results));
     const tasks = cli.task ? [cli.task] : [...new Set(runs.map((r) => r.task))];
-    console.log(tasks.map((t) => formatSummary(summarizeTask(t, runs))).join("\n\n"));
+    console.log(tasks.map((t) => formatSummary(summarizeTask(t, runs, cli.baseline))).join("\n\n"));
+    return 0;
+  }
+
+  if (cli.command === "forge") {
+    const pack = await loadTaskPack(resolveTaskDir(cli.task, root));
+    if (!cli.arm.startsWith("newtv")) throw new Error("forge rewrites a NewTv.Dev playbook arm: use --arm newtv or newtv:<id>");
+    const source = await resolveKnowledge(cli.arm, pack);
+    const playbookId = cli.arm === "newtv" ? pack.newtvPlaybook! : cli.arm.slice("newtv:".length);
+    const { runs } = await readResultsFile(resolve(root, cli.results));
+    const evidence = await collectEvidence({ task: pack.id, runs, playbookId, playbookText: source.text ?? "", treatment: cli.arm });
+    const outDir = resolve(root, cli.out ?? join("forge", pack.id));
+    console.log(`Forging ${playbookId} for ${pack.id} with ${cli.model}: ${evidence.chains.length} chains, scope leaks: ${evidence.leakage.map((l) => l.file).join(", ") || "none"}`);
+    const rec = await runForge({ task: pack.id, evidence, adapter: createClaudeAdapter({ model: cli.model }), outDir, model: cli.model });
+    console.log(`Forged playbook: ${join(cli.out ?? join("forge", pack.id), "forged.md")} (sha ${rec.forgedSha}, from ${rec.sourceSha}), cost ${rec.costUsd.toFixed(3)}`);
     return 0;
   }
 

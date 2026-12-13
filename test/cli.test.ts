@@ -36,8 +36,8 @@ test("rejects bad input with a clear message", () => {
 });
 
 test("parses summary and help", () => {
-  assert.deepEqual(parseCli(["summary"]), { command: "summary", results: "results.json", task: undefined });
-  assert.deepEqual(parseCli(["summary", "calibration", "--results", "x.json"]), { command: "summary", results: "x.json", task: "calibration" });
+  assert.deepEqual(parseCli(["summary"]), { command: "summary", results: "results.json", task: undefined, baseline: "none" });
+  assert.deepEqual(parseCli(["summary", "calibration", "--results", "x.json"]), { command: "summary", results: "x.json", task: "calibration", baseline: "none" });
   assert.deepEqual(parseCli([]), { command: "help" });
   assert.deepEqual(parseCli(["--help"]), { command: "help" });
 });
@@ -75,4 +75,11 @@ test("summary shows raw counts, verdicts and the noise caveat", () => {
   assert.match(out, /9\.4/);
   assert.match(out, /rule vs none efficiency: more efficient \(cost -38%, p=0\.032\)/);
   assert.match(out, /small samples/i);
+});
+
+test("parses forge and summary --baseline", () => {
+  assert.deepEqual(parseCli(["forge", "resp2"]), { command: "forge", task: "resp2", results: "results.json", model: "sonnet", arm: "newtv", out: undefined });
+  assert.deepEqual(parseCli(["forge", "resp2", "--model", "opus", "--arm", "newtv:pabc12345", "--out", "x"]), { command: "forge", task: "resp2", results: "results.json", model: "opus", arm: "newtv:pabc12345", out: "x" });
+  assert.throws(() => parseCli(["forge"]), /forge needs a task/);
+  assert.deepEqual(parseCli(["summary", "resp2", "--baseline", "newtv"]), { command: "summary", results: "results.json", task: "resp2", baseline: "newtv" });
 });
