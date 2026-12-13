@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Proofbook architecture (Excalidraw export)</title>
+<style>
+  @font-face { font-family: "Virgil"; src: url("https://unpkg.com/@excalidraw/excalidraw@0.17.6/dist/excalidraw-assets/Virgil.woff2"); }
+  body { margin: 0; background: #fff; font: 14px system-ui; }
+  #status { position: fixed; top: 8px; right: 12px; background: #111; color: #fff; padding: 6px 10px; border-radius: 6px; }
+  #out svg { width: 100%; height: auto; display: block; }
+</style>
+</head>
+<body>
+<div id="status">building…</div>
+<div id="out"></div>
+<script type="module">
+// The Proofbook architecture, drawn with Excalidraw's own API so the .excalidraw file stays editable.
+window.EXCALIDRAW_ASSET_PATH = "https://unpkg.com/@excalidraw/excalidraw@0.17.6/dist/";
+const status = (s) => (document.getElementById("status").textContent = s);
+await document.fonts.load("20px Virgil");
+const mod = await import("https://esm.sh/@excalidraw/excalidraw@0.17.6?deps=react@18.2.0,react-dom@18.2.0");
+const EX = mod.default ?? mod; // esm.sh puts the API on the default export
+
+const INK = "#1e1e1e", RED = "#e03131", F = 1; // fontFamily 1 = Virgil, the hand-drawn face
+const els = [];
+const box = (x, y, w, h, text, o = {}) => els.push({
+  type: "rectangle", x, y, width: w, height: h, strokeColor: o.color || INK, strokeWidth: o.sw || 1,
+  strokeStyle: o.dashed ? "dashed" : "solid", backgroundColor: "transparent", roughness: 1,
+  label: text ? { text, fontSize: o.size || 14, fontFamily: F, strokeColor: o.color || INK } : undefined,
+});
+// A borderless container: the easy way to centre a title across a band.
+const title = (x, y, w, text, size = 16) => els.push({
+  type: "rectangle", x, y, width: w, height: size + 14, strokeColor: "transparent", backgroundColor: "transparent",
+  label: { text, fontSize: size, fontFamily: F, strokeColor: INK },
+});
+const txt = (x, y, text, size = 11, o = {}) => els.push({ type: "text", x, y, text, fontSize: size, fontFamily: F, strokeColor: o.color || INK });
+const arrow = (pts, o = {}) => els.push({
+  type: "arrow", x: pts[0][0], y: pts[0][1], points: pts.map(([px, py]) => [px - pts[0][0], py - pts[0][1]]),
+  strokeColor: INK, strokeStyle: o.dashed ? "dashed" : "solid", endArrowhead: "arrow", startArrowhead: o.both ? "arrow" : null,
+});
+
+// Title, top left
+txt(40, 40, "PROOFBOOK\nARCHITECTURE", 44);
+txt(40, 162, "same task, with and without the playbook\nhidden tests decide", 14);
+
+// Inputs
+box(480, 30, 920, 190);
+title(480, 36, 920, "Inputs", 15);
+box(500, 75, 280, 125, "Task pack\nprompt states every check\nstarter/ project to begin from\nhidden/ tests, written first,\nbefore the playbook is read");
+box(800, 75, 280, 125, "Playbook under test\nnone · CLAUDE.md · AGENTS.md\nnewtv:<id> from NewTv.Dev\nplacebo + house rule\nfor calibration");
+box(1100, 75, 280, 125, "Run settings\nClaude Haiku as the agent\n5 runs per arm · interleaved\n40 turns · 900 s per run\n4 runs at once");
+arrow([[940, 220], [940, 270]]);
+txt(950, 236, "one fresh temp folder per run · arms interleaved");
+
+// Band 1: the runner
+box(40, 270, 1360, 300);
+title(40, 278, 1360, "Runner · Claude Code headless · the agent never sees the hidden tests");
+const row = (y, texts) => texts.forEach((t, i) => {
+  box(60 + i * 330, y, 310, 130, t);
+  if (i < texts.length - 1) arrow([[370 + i * 330, y + 65], [390 + i * 330, y + 65]]);
+});
+row(320, [
+  "Workspace\nmkdtemp · copy starter/\nnpm ci from the lockfile\nplaybook saved as CLAUDE.md\n(nothing for the none arm)",
+  "Agent\nclaude -p --model haiku\nall hooks off · NewTv plugin off\nno session persistence\nstream-json transcript",
+  "Grader\nruns only after the agent stops\ncopies hidden/ in\nnode --test \"hidden/**/*.test.js\"\nNODE_TEST_CONTEXT stripped",
+  "Run record\npassed · tests · cost · turns\ntest runs · time · playbook sha\nresults.json + runs/*.jsonl\npaths scrubbed before saving",
+]);
+box(60, 472, 640, 80, "Infra failures (API error, no result) are excluded from n, never graded.\nA timeout or a spent turn budget counts as the agent's own failure.", { dashed: true });
+box(720, 472, 640, 80, "Children never stream into the event:\n--settings disableAllHooks + newtv plugin off · < /dev/null\neach in its own temp dir, never inside this repo", { dashed: true });
+box(1480, 350, 290, 110, "Claude Code CLI\nheadless claude -p, OAuth sign-in\nHaiku = the agent under test\nSonnet = the Forge's rewriter");
+arrow([[1400, 405], [1480, 405]], { dashed: true, both: true });
+txt(1406, 414, "runs the\nagent", 11);
+
+arrow([[720, 570], [720, 620]]);
+txt(730, 586, "results.json + transcripts");
+
+// Band 2: analysis
+box(40, 620, 1360, 300);
+title(40, 628, 1360, "Analysis · deterministic code · no LLM decides a verdict");
+row(670, [
+  "Stats\nWilson 95% intervals\nFisher exact on pass rate\nexact permutation on cost\nraw counts beside every p",
+  "Verdicts (pre-registered)\nhelps: +40 pts pass rate\ncosts more: +30% cost, p ≤ 0.05\ncheaper: −30% cost, p ≤ 0.05\nelse: no measurable effect",
+  "Miner\nreads the transcripts\nfailure → fix chains\nout-of-scope edits: files\nthe task never asked for",
+  "Forge\nSonnet rewrites the playbook\nfrom the mined chains only\nnever sees the hidden tests\njudged on fresh runs",
+]);
+box(60, 822, 640, 80, "Keep rule, written before the fresh runs: the rewrite passes\nat least as often as the original AND helps or is cheaper", { dashed: true });
+box(720, 822, 640, 80, "hard rules: hidden tests never tuned to a playbook\na rewrite is judged on fresh runs only · raw counts, never just a verdict", { dashed: true, color: RED });
+box(1480, 650, 290, 110, "NewTv.Dev\nplaybooks fetched by id\nmeasured feedback posted\nback to each playbook");
+arrow([[1400, 705], [1480, 705]], { both: true });
+txt(1406, 714, "playbooks in,\nfeedback out", 11);
+
+// Outcome
+arrow([[720, 920], [720, 970]]);
+box(440, 970, 560, 62, "run · grade · compare · rewrite", { size: 28, sw: 2 });
+box(40, 962, 380, 78, "Proven live: 105 graded runs + 2 rewrites\nfor $7.49 · RESP2 playbook +554% cost,\nour rewrite −58% on fresh runs", { dashed: true });
+box(1020, 962, 380, 78, "No secrets, no private paths\nkeys in .env only · run records scrubbed\nprivacy check on every built page", { dashed: true });
+
+// Outputs
+arrow([[600, 1032], [250, 1110]]);
+arrow([[720, 1032], [720, 1110]]);
+arrow([[840, 1032], [1190, 1110]]);
+txt(500, 1060, "every playbook");
+txt(730, 1066, "every build");
+txt(878, 1060, "every user");
+box(40, 1110, 420, 110, "NewTv.Dev feedback\nproofbook publish <task>\nmeasured numbers for each playbook\n5 ratings posted");
+box(500, 1110, 440, 110, "Report\none self-contained HTML file\nverdicts · replay · forge · calibration\nproofbook-ten.vercel.app");
+box(980, 1110, 420, 110, "CLI + setup guide\nnpx proofbook run · summary\nforge · publish · report\n/setup on the live site");
+box(1480, 1110, 290, 110, "People + their agents\nclone the repo, test their\nown CLAUDE.md, or paste\nthe setup prompt");
+arrow([[1480, 1165], [1400, 1165]]);
+txt(1406, 1174, "clone,\nrun, ask", 11);
+
+// Footer
+txt(40, 1270, "SAME TASK, TWICE\nHIDDEN TESTS DECIDE\nRAW COUNTS NEXT TO EVERY VERDICT\nREWRITES MUST EARN THEIR KEEP", 22);
+txt(860, 1276, "task → run → grade → compare → mine → forge → report\nClaude Haiku + Sonnet via Claude Code · Node 22 · TypeScript · node:test\nproofbook-ten.vercel.app · github.com/Pavilion-devs/proofbook", 12);
+
+const elements = EX.convertToExcalidrawElements(els.map((e) => (e.label === undefined ? (delete e.label, e) : e)));
+const appState = { exportBackground: true, viewBackgroundColor: "#ffffff", exportWithDarkMode: false };
+const svg = await EX.exportToSvg({ elements, appState, files: null, exportPadding: 40 });
+document.getElementById("out").replaceChildren(svg);
+const blob = await EX.exportToBlob({ elements, appState, files: null, mimeType: "image/png", exportPadding: 40,
+  getDimensions: (w, h) => ({ width: w * 2, height: h * 2, scale: 2 }) }); // 2x, so small labels stay sharp
+const png = await new Promise((r) => { const fr = new FileReader(); fr.onload = () => r(fr.result); fr.readAsDataURL(blob); });
+const save = (kind, body) => fetch(`/save?kind=${kind}`, { method: "POST", body });
+await save("png", png);
+await save("svg", svg.outerHTML);
+await save("excalidraw", EX.serializeAsJSON(elements, { viewBackgroundColor: "#ffffff" }, {}, "local"));
+status(`saved: ${elements.length} elements`);
+window.__done = true;
+</script>
+</body>
+</html>

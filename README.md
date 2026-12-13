@@ -18,6 +18,7 @@ Built for the **NewTv.Dev Agent Online Hackathon** by team **Pavilion**.
 - 📖 **Setup guide**: https://proofbook-ten.vercel.app/setup
 - 🎬 **Side-by-side replay**: https://proofbook-ten.vercel.app/#/replay?play
 - 🔧 **Forge lab (our rewrites)**: https://proofbook-ten.vercel.app/#/forge
+- 🗺️ **Architecture**: https://proofbook-ten.vercel.app/architecture · Excalidraw source: [`assets/architecture.excalidraw`](assets/architecture.excalidraw)
 - 📊 **Full results**: [`RESULTS.md`](RESULTS.md) · **Rules fixed before the runs**: [`PREREGISTRATION.md`](PREREGISTRATION.md)
 
 **Built with:** Claude Code (headless `claude -p`) · Claude Haiku and Sonnet · Node.js 22 (`node:test`, no build
@@ -135,6 +136,14 @@ Everything is in [`RESULTS.md`](RESULTS.md), with raw data in `results.json` and
 | ![Setup guide](assets/screenshots/5-setup.png) | |
 
 ## How it's built
+
+![Proofbook architecture](assets/architecture.png)
+
+The diagram is a real Excalidraw file: open [`assets/architecture.excalidraw`](assets/architecture.excalidraw) at
+excalidraw.com to edit it. `node scripts/architecture/server.mjs` rebuilds the PNG from
+[`scripts/architecture/scene.html`](scripts/architecture/scene.html).
+
+The same flow as text:
 
 ```
 task pack (prompt, starter/, hidden/)        playbook (none | file | newtv:<id>)

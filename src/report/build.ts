@@ -1,12 +1,19 @@
 // Report I/O: read the committed result files, forge outputs and local
 // transcripts, build the data, check privacy, and write one HTML file.
-import { readFile, writeFile, mkdir, readdir } from "node:fs/promises";
+import { readFile, writeFile, mkdir, readdir, copyFile } from "node:fs/promises";
 import { existsSync, readFileSync } from "node:fs";
 import { basename, dirname, isAbsolute, join } from "node:path";
 import { homedir, userInfo } from "node:os";
 import { buildReportData, assertPrivacySafe, type ReportInputs } from "./data.ts";
 import { renderReport } from "./html.ts";
-import { renderSetup } from "./setup.ts";
+import { renderSetup, renderArchitecture, type ArchSize } from "./setup.ts";
+
+/** Width and height of a PNG from its IHDR chunk, or null if the file is missing. */
+async function pngSize(path: string): Promise<ArchSize | null> {
+  if (!existsSync(path)) return null;
+  const buf = await readFile(path);
+  return { width: buf.readUInt32BE(16), height: buf.readUInt32BE(20) };
+}
 
 /** The original playbook is quoted in the forge prompt, between its heading and "## Measured runs". */
 export function extractOriginalPlaybook(prompt: string): string {
@@ -98,14 +105,26 @@ export async function writeReport(root: string, out: string): Promise<{ bytes: n
   const pkg = JSON.parse(await readFile(join(root, "package.json"), "utf8"));
   const repo = typeof pkg.repository === "string" ? pkg.repository : pkg.repository?.url;
   const costs = [...inputs.main, ...inputs.forge].map((r) => r.agent.costUsd).filter((c) => c > 0);
+  const arch = await pngSize(join(root, "assets", "architecture.png"));
   const setup = renderSetup({
     repoUrl: repo ? String(repo).replace(/^git\+/, "").replace(/\.git$/, "") : null,
     sampleSummary: formatSummary(summarizeTask("resp2", inputs.main.filter((r) => r.task === "resp2"))),
     minCost: Math.min(...costs), maxCost: Math.max(...costs),
     tasks: inputs.tasks.filter((t) => t.id !== "calibration"), // calibration checks Proofbook itself
+    arch,
   });
   assertPrivacySafe(setup, inputs.privateNeedles);
   await mkdir(join(dirname(out), "setup"), { recursive: true });
   await writeFile(join(dirname(out), "setup", "index.html"), setup);
+
+  // /architecture: the Excalidraw diagram (assets/, made by scripts/architecture) and its page.
+  if (arch) {
+    const dir = join(dirname(out), "architecture");
+    await mkdir(dir, { recursive: true });
+    for (const f of ["architecture.png", "architecture.excalidraw"]) await copyFile(join(root, "assets", f), join(dir, f));
+    const page = renderArchitecture(arch);
+    assertPrivacySafe(page, inputs.privateNeedles);
+    await writeFile(join(dir, "index.html"), page);
+  }
   return { bytes: Buffer.byteLength(html), replaySteps: [...data.replays.resp2, ...data.replays.calibration].reduce((s, r) => s + r.steps.length, 0) };
 }

@@ -68,7 +68,7 @@ function cover(d: ReportData, hiCost: number): string {
   ] : [];
   const allSame = allPassed ? "The agent passed every time either way" : `The agent passed ${d.totals.mainPassed} of ${d.totals.mainRuns} runs`;
   return `<div class="cover view" id="cover" data-view="cover">
-  <header class="cover-top"><a class="brand" href="#/">Proofbook</a><nav class="top-links" aria-label="Site"><a href="#/verdicts">Results</a><a href="setup/">Setup</a></nav></header>
+  <header class="cover-top"><a class="brand" href="#/">Proofbook</a><nav class="top-links" aria-label="Site"><a href="#/verdicts">Results</a><a href="setup/">Setup</a><a href="architecture/">Architecture</a></nav></header>
   <main id="main-cover">
   <section class="hero" aria-labelledby="h-cover">
     <h1 id="h-cover"><span>Does your AI agent's playbook actually help?</span> <span class="cont">Proofbook checks.</span></h1>
@@ -112,6 +112,7 @@ const sidebar = (d: ReportData) => `<aside class="side" id="side">
     <a href="#/calibration" data-nav="calibration">Calibration</a>
     <a href="#/method" data-nav="method">CLI, badge and method</a>
     <a href="setup/">Setup guide</a>
+    <a href="architecture/">Architecture</a>
   </nav>
   <div class="side-foot">
     <button class="chip-btn" type="button" id="themeBtn" aria-pressed="false">Dark theme</button>

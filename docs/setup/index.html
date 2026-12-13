@@ -282,6 +282,18 @@ details summary{cursor:pointer;min-height:44px;display:flex;align-items:center;f
 .doc-body ul{padding-left:20px}.doc-body li+li{margin-top:6px}
 .doc-body .cmd{margin:var(--s3) 0}
 .sample{margin:var(--s3) 0;padding:var(--s4);border-radius:var(--r-md);background:var(--term-bg);color:var(--term-text);font:12.5px/1.6 var(--mono);overflow-x:auto;white-space:pre}
+.arch{margin:var(--s4) 0 0}
+.arch img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:var(--r-md);background:#fff}
+.arch figcaption{margin-top:var(--s2);font-size:15px;color:var(--muted)}
+.arch-page{max-width:1240px;margin:0 auto;padding:var(--s4) var(--s5) var(--s8)}
+.arch-page h1{font-size:clamp(34px,4vw,46px);max-width:none}
+.arch-page .intro{font-size:19px;color:var(--muted);margin:var(--s4) 0 0;max-width:64ch}
+.arch-page h2{font-size:26px;margin:var(--s7) 0 var(--s3)}
+.arch-page li{color:var(--muted);max-width:72ch}.arch-page li+li{margin-top:6px}.arch-page li strong{color:var(--text);font-weight:600}
+.dl{display:flex;flex-wrap:wrap;gap:var(--s3);margin-top:var(--s4)}
+.dl a{min-height:44px;display:inline-flex;align-items:center;padding:0 var(--s4);border:1px solid var(--line);border-radius:var(--r-md);background:var(--surface);color:var(--text);text-decoration:none;font-weight:500}
+.dl a:hover{border-color:var(--text)}
+@media (max-width:860px){.arch-page{padding:var(--s3) var(--s4) var(--s8)}}
 .callout{margin:var(--s3) 0;padding:var(--s4);border:1px solid var(--line);border-radius:var(--r-md);background:var(--surface);color:var(--text)}
 .doc-body table{font-size:15px}
 .doc-body td code{white-space:nowrap}
@@ -291,12 +303,18 @@ details summary{cursor:pointer;min-height:44px;display:flex;align-items:center;f
 </head>
 <body>
 <a class="skip" href="#doc">Skip to content</a>
-<header class="docs-top"><a class="brand" href="../">Proofbook</a><nav class="top-links" aria-label="Site"><a href="../#/verdicts">Results</a><a href="#doc" aria-current="page">Setup</a></nav></header>
+<header class="docs-top"><a class="brand" href="../">Proofbook</a><nav class="top-links" aria-label="Site"><a href="../#/verdicts">Results</a><a href="#doc" aria-current="page">Setup</a><a href="../architecture/">Architecture</a></nav></header>
 <div class="docs">
-  <nav class="toc" aria-label="On this page"><p>On this page</p><a href="#need">What you need</a><a href="#get">Get Proofbook</a><a href="#run">Test your playbook</a><a href="#read">Read the result</a><a href="#newtv">Use a NewTv.Dev playbook</a><a href="#tasks">Pick a task</a><a href="#report">Make a report and badge</a><a href="#agent">Ask your agent</a><a href="#private">What stays private</a></nav>
+  <nav class="toc" aria-label="On this page"><p>On this page</p><a href="#how">How it works</a><a href="#need">What you need</a><a href="#get">Get Proofbook</a><a href="#run">Test your playbook</a><a href="#read">Read the result</a><a href="#newtv">Use a NewTv.Dev playbook</a><a href="#tasks">Pick a task</a><a href="#report">Make a report and badge</a><a href="#agent">Ask your agent</a><a href="#private">What stays private</a></nav>
   <main class="doc-body" id="doc">
     <h1>Set up Proofbook</h1>
     <p class="intro">Find out whether a playbook helps your AI coding agent. Proofbook runs on your own machine with your own Claude Code login, and a first test takes a few commands.</p>
+
+    <section id="how" aria-labelledby="h-how"><h2 id="h-how">How it works</h2>
+      <p>The same task runs with your playbook and without it. Hidden tests grade every run, and fixed rules decide the verdict.</p>
+      <figure class="arch"><a href="../architecture/"><img src="../architecture/architecture.png" width="3620" height="2860" alt="Proofbook architecture: inputs (task pack, playbook, run settings) feed a runner that runs Claude Code headless in a fresh folder and grades it with hidden tests; an analysis layer turns run records into pre-registered verdicts, mines transcripts and forges rewrites; outputs are NewTv.Dev feedback, the report and the CLI." loading="lazy"></a>
+        <figcaption>Select it to open the <a href="../architecture/">full architecture page</a>.</figcaption></figure>
+    </section>
 
     <section id="need" aria-labelledby="h-need"><h2 id="h-need">What you need</h2>
       <ul>

@@ -13,13 +13,24 @@ export interface SetupInput {
   minCost: number;
   maxCost: number;
   tasks?: Array<{ id: string; title: string }>;
+  /** Pixel size of the architecture PNG; the diagram is shown only when it exists. */
+  arch?: ArchSize | null;
 }
+
+export interface ArchSize { width: number; height: number }
+
+const ARCH_ALT = "Proofbook architecture: inputs (task pack, playbook, run settings) feed a runner that runs Claude Code headless in a fresh folder and grades it with hidden tests; an analysis layer turns run records into pre-registered verdicts, mines transcripts and forges rewrites; outputs are NewTv.Dev feedback, the report and the CLI.";
+
+const navLinks = (active: "setup" | "architecture") =>
+  `<a href="../#/verdicts">Results</a>` +
+  (active === "setup" ? `<a href="#doc" aria-current="page">Setup</a>` : `<a href="../setup/">Setup</a>`) +
+  (active === "architecture" ? `<a href="#doc" aria-current="page">Architecture</a>` : `<a href="../architecture/">Architecture</a>`);
 
 const cmd = (text: string, prose = false) =>
   `<div class="cmd${prose ? " prose" : ""}"><code>${h(text)}</code><button class="chip-btn" type="button" data-copy="${h(text)}">Copy</button></div>`;
 
 const SECTIONS: Array<[string, string]> = [
-  ["need", "What you need"], ["get", "Get Proofbook"], ["run", "Test your playbook"], ["read", "Read the result"],
+  ["how", "How it works"], ["need", "What you need"], ["get", "Get Proofbook"], ["run", "Test your playbook"], ["read", "Read the result"],
   ["newtv", "Use a NewTv.Dev playbook"], ["tasks", "Pick a task"], ["report", "Make a report and badge"],
   ["agent", "Ask your agent"], ["private", "What stays private"],
 ];
@@ -42,6 +53,18 @@ const DOCS_CSS = `
 .doc-body ul{padding-left:20px}.doc-body li+li{margin-top:6px}
 .doc-body .cmd{margin:var(--s3) 0}
 .sample{margin:var(--s3) 0;padding:var(--s4);border-radius:var(--r-md);background:var(--term-bg);color:var(--term-text);font:12.5px/1.6 var(--mono);overflow-x:auto;white-space:pre}
+.arch{margin:var(--s4) 0 0}
+.arch img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:var(--r-md);background:#fff}
+.arch figcaption{margin-top:var(--s2);font-size:15px;color:var(--muted)}
+.arch-page{max-width:1240px;margin:0 auto;padding:var(--s4) var(--s5) var(--s8)}
+.arch-page h1{font-size:clamp(34px,4vw,46px);max-width:none}
+.arch-page .intro{font-size:19px;color:var(--muted);margin:var(--s4) 0 0;max-width:64ch}
+.arch-page h2{font-size:26px;margin:var(--s7) 0 var(--s3)}
+.arch-page li{color:var(--muted);max-width:72ch}.arch-page li+li{margin-top:6px}.arch-page li strong{color:var(--text);font-weight:600}
+.dl{display:flex;flex-wrap:wrap;gap:var(--s3);margin-top:var(--s4)}
+.dl a{min-height:44px;display:inline-flex;align-items:center;padding:0 var(--s4);border:1px solid var(--line);border-radius:var(--r-md);background:var(--surface);color:var(--text);text-decoration:none;font-weight:500}
+.dl a:hover{border-color:var(--text)}
+@media (max-width:860px){.arch-page{padding:var(--s3) var(--s4) var(--s8)}}
 .callout{margin:var(--s3) 0;padding:var(--s4);border:1px solid var(--line);border-radius:var(--r-md);background:var(--surface);color:var(--text)}
 .doc-body table{font-size:15px}
 .doc-body td code{white-space:nowrap}
@@ -60,6 +83,47 @@ const COPY_JS = `(function(){
   });
 })();`;
 
+const head = (title: string, description: string) => `<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>${title}</title>
+<meta name="description" content="${h(description)}">
+<meta name="theme-color" content="#F9F8F4">
+<link rel="icon" href="data:image/svg+xml,${encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="7" fill="#141413"/><path d="M9 17l5 5 9-12" fill="none" stroke="#F9F8F4" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg>')}">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,500;6..72,600&family=IBM+Plex+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap">
+<style>${CSS}${DOCS_CSS}</style>
+</head>`;
+
+/** The /architecture page: the Excalidraw diagram, how to read it, and its source file. */
+export function renderArchitecture(size: ArchSize): string {
+  return `${head("Proofbook architecture", "How Proofbook works: inputs, the headless runner, hidden-test grading, pre-registered verdicts, the Miner and the Forge.")}
+<body>
+<a class="skip" href="#doc">Skip to content</a>
+<header class="docs-top"><a class="brand" href="../">Proofbook</a><nav class="top-links" aria-label="Site">${navLinks("architecture")}</nav></header>
+<main class="arch-page" id="doc">
+  <h1>Proofbook architecture</h1>
+  <p class="intro">How one playbook gets tested: the same task runs with and without it, hidden tests grade every run, and fixed rules turn the numbers into a verdict.</p>
+  <figure class="arch"><a href="../architecture/architecture.png"><img src="../architecture/architecture.png" width="${size.width}" height="${size.height}" alt="${h(ARCH_ALT)}"></a>
+    <figcaption>Select the diagram to open it full size.</figcaption></figure>
+  <h2>How to read it</h2>
+  <ul>
+    <li><strong>Inputs.</strong> A task pack (its prompt, a starter project and hidden tests written first), the playbook under test, and the run settings.</li>
+    <li><strong>Runner.</strong> Each run gets a fresh temp folder and a headless Claude Code agent. The hidden tests go in only after the agent stops.</li>
+    <li><strong>Analysis.</strong> Plain code, not a model, turns run records into verdicts by rules fixed before the runs. The Miner reads transcripts, and the Forge rewrites a costly playbook.</li>
+    <li><strong>Outputs.</strong> Feedback for each NewTv.Dev playbook, this report, and the CLI anyone can run.</li>
+  </ul>
+  <div class="dl"><a href="../architecture/architecture.excalidraw" download>Download the Excalidraw file</a><a href="../architecture/architecture.png" download>Download the PNG</a></div>
+  <p class="doc-foot"><a href="../setup/">Set up Proofbook</a></p>
+</main>
+<script>try{if(localStorage.getItem("proofbook-theme")==="dark")document.documentElement.dataset.theme="dark"}catch(e){}</script>
+</body>
+</html>
+`;
+}
+
 export function renderSetup(i: SetupInput): string {
   const lo = Math.max(0.001, i.minCost), hi = i.maxCost;
   const tasks = i.tasks ?? [];
@@ -67,27 +131,21 @@ export function renderSetup(i: SetupInput): string {
     ? `${cmd(`git clone ${i.repoUrl}`)}${cmd("cd proofbook")}<p>There is no install step: Proofbook has no runtime dependencies. Check it works:</p>${cmd("npx proofbook --help")}`
     : `<p class="callout">The public repo link will be added here soon. Once you have the code, open its folder:</p>${cmd("cd proofbook")}<p>There is no install step: Proofbook has no runtime dependencies. Check it works:</p>${cmd("npx proofbook --help")}`;
 
-  return `<!DOCTYPE html>
-<html lang="en" data-theme="light">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Set up Proofbook</title>
-<meta name="description" content="Test whether a playbook helps your AI coding agent: what you need, the commands to run, and how to read the result.">
-<meta name="theme-color" content="#F9F8F4">
-<link rel="icon" href="data:image/svg+xml,${encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="7" fill="#141413"/><path d="M9 17l5 5 9-12" fill="none" stroke="#F9F8F4" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg>')}">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,500;6..72,600&family=IBM+Plex+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap">
-<style>${CSS}${DOCS_CSS}</style>
-</head>
+  return `${head("Set up Proofbook", "Test whether a playbook helps your AI coding agent: what you need, the commands to run, and how to read the result.")}
 <body>
 <a class="skip" href="#doc">Skip to content</a>
-<header class="docs-top"><a class="brand" href="../">Proofbook</a><nav class="top-links" aria-label="Site"><a href="../#/verdicts">Results</a><a href="#doc" aria-current="page">Setup</a></nav></header>
+<header class="docs-top"><a class="brand" href="../">Proofbook</a><nav class="top-links" aria-label="Site">${navLinks("setup")}</nav></header>
 <div class="docs">
   <nav class="toc" aria-label="On this page"><p>On this page</p>${SECTIONS.map(([id, t]) => `<a href="#${id}">${t}</a>`).join("")}</nav>
   <main class="doc-body" id="doc">
     <h1>Set up Proofbook</h1>
     <p class="intro">Find out whether a playbook helps your AI coding agent. Proofbook runs on your own machine with your own Claude Code login, and a first test takes a few commands.</p>
+
+    <section id="how" aria-labelledby="h-how"><h2 id="h-how">How it works</h2>
+      <p>The same task runs with your playbook and without it. Hidden tests grade every run, and fixed rules decide the verdict.</p>
+      ${i.arch ? `<figure class="arch"><a href="../architecture/"><img src="../architecture/architecture.png" width="${i.arch.width}" height="${i.arch.height}" alt="${h(ARCH_ALT)}" loading="lazy"></a>
+        <figcaption>Select it to open the <a href="../architecture/">full architecture page</a>.</figcaption></figure>` : `<p><a href="../architecture/">See the architecture</a></p>`}
+    </section>
 
     <section id="need" aria-labelledby="h-need"><h2 id="h-need">What you need</h2>
       <ul>

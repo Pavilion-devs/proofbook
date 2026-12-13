@@ -5,7 +5,7 @@ import { existsSync, readFileSync, mkdtempSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { renderReport, luck } from "../src/report/html.ts";
-import { renderSetup } from "../src/report/setup.ts";
+import { renderSetup, renderArchitecture } from "../src/report/setup.ts";
 import { writeReport } from "../src/report/build.ts";
 import { assertPrivacySafe } from "../src/report/scrub.ts";
 import { buildReportData, type ReportInputs } from "../src/report/data.ts";
@@ -63,6 +63,28 @@ test("real data: writeReport also writes setup/index.html, both privacy-safe", {
   const setup = readFileSync(join(dir, "setup", "index.html"), "utf8");
   assertPrivacySafe(setup);
   assert.match(setup, /Task: resp2/);
+});
+
+test("architecture: own page with the diagram, downloads and a way back; setup shows it too", () => {
+  const arch = renderArchitecture({ width: 3620, height: 2860 });
+  assert.match(arch, /<h1>[^<]*architecture/i);
+  // Served at /architecture and /architecture/: links must resolve the same either way.
+  assert.match(arch, /<img [^>]*src="\.\.\/architecture\/architecture\.png"[^>]*width="3620"[^>]*height="2860"[^>]*alt="[^"]{40,}"/);
+  assert.match(arch, /href="\.\.\/architecture\/architecture\.excalidraw"[^>]*download/);
+  assert.ok(!/(src|href)="architecture\./.test(arch), "no folder-relative links");
+  assert.match(arch, /href="\.\.\/setup\/"/);
+  assert.match(arch, /href="#doc" aria-current="page">Architecture/);
+  const setup = renderSetup({ repoUrl: null, sampleSummary: "x", minCost: 0.01, maxCost: 0.3, arch: { width: 3620, height: 2860 } });
+  assert.match(setup, /<section id="how"[\s\S]*<img [^>]*src="\.\.\/architecture\/architecture\.png"[^>]*width="3620"/);
+  assert.match(setup, /href="\.\.\/architecture\/"/);
+  assert.match(renderReport(tinyData()), /href="architecture\/">Architecture/);
+});
+
+test("real data: writeReport writes the architecture page next to its diagram files", { skip: !existsSync("runs") && "no local transcripts" }, async () => {
+  const dir = mkdtempSync(join(tmpdir(), "pb-arch-"));
+  await writeReport(process.cwd(), join(dir, "index.html"));
+  for (const f of ["index.html", "architecture.png", "architecture.excalidraw"]) assert.ok(existsSync(join(dir, "architecture", f)), f);
+  assertPrivacySafe(readFileSync(join(dir, "architecture", "index.html"), "utf8"));
 });
 
 test("sidebar spend line shows money with a dollar sign", () => {
