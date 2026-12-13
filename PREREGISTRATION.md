@@ -55,3 +55,35 @@ Runs with an infrastructure error (API error, no result, failed setup) are exclu
   enough to see at n=5", not "no effect".
 - Each task is reported on its own. No pooling across tasks, and no
   correction for five comparisons: read each per-task p-value with that in mind.
+
+## Amendment 1 (2026-12-13, before the re-run)
+
+**What broke.** The first main run reached RESP2 (10 runs) before it was stopped. Two of the
+five `newtv` runs rewrote `package.json` to `"type": "commonjs"` and exported with
+`module.exports`. The hidden tests were ES-module `.js` files, so they took on that setting,
+failed to parse and never tested the server (`hidden 0/1`). The task statement never asked
+for ES modules, so this was a trap in the instrument, not an agent failure.
+
+**Cause in the playbook.** Step 1 of NewTv.Dev playbook `pe07c476799769c01` (text hash
+`32d6f6632c9b`, the same text the runs received) tells the agent to "set package.json to
+commonjs", which overrode the starter's `"type": "module"`.
+
+**What changed** (commit `e336bdb`, made from the task statements before the playbook text was
+read for this amendment):
+- Hidden tests for the four JS tasks are now `.mjs`, and they load the agent's module whether it
+  uses ES modules or CommonJS.
+- A new meta-test requires a CommonJS port of each reference solution to pass. All four failed
+  before the fix and pass after it.
+- An audit for other unstated checks found one. RESP2 required the INCR-on-a-non-integer error
+  to start with `ERR`, but the statement asks only for "an error reply", so any error now counts.
+
+**What did not change:** the tasks, arms, runs per arm, model, budget and both verdict rules.
+
+**Data.** The 10 RESP2 runs are archived, not deleted, in `results-resp2-esm-incident.json`
+and are used for no verdict. All 50 main runs are re-run with the fixed tests.
+
+**A finding to report alongside the results, not a verdict.** In those 10 runs, all 5 `newtv`
+runs built a `glob.js` for a `KEYS` command the task doesn't ask for, plus an `index.js` start
+script, as the playbook's steps describe. No `none` run built either. Their mean cost was
+$0.271 against $0.046 for `none`. The re-run tests whether that cost gap holds under the
+pre-registered rule.
