@@ -1,0 +1,122 @@
+import { cp, mkdir, mkdtemp, readFile, rename, rm, writeFile } from "node:fs/promises";
+import { tmpdir } from "node:os";
+import { join, resolve } from "node:path";
+import { randomUUID } from "node:crypto";
+import type { AgentAdapter } from "../adapters/types.ts";
+import type { KnowledgeArm } from "../knowledge/resolve.ts";
+import type { TaskPack } from "../tasks/pack.ts";
+import { grade, type GradeResult } from "../grader/grade.ts";
+import { runPool } from "./pool.ts";
+
+export interface RunRecord {
+  runId: string;
+  task: string;
+  arm: string;
+  rep: number;
+  adapter: string;
+  startedAt: string;
+  agent: {
+    ok: boolean; subtype: string; timedOut: boolean; costUsd: number;
+    numTurns: number; durationMs: number; testRuns: number;
+  };
+  grade: Omit<GradeResult, "outputTail"> & { outputTail: string };
+  transcript: string;
+  error?: string;
+}
+
+export interface ResultsFile {
+  version: 1;
+  runs: RunRecord[];
+}
+
+export interface ExperimentOptions {
+  pack: TaskPack;
+  arms: KnowledgeArm[];
+  reps: number;
+  adapter: AgentAdapter;
+  concurrency?: number;
+  resultsPath: string;
+  runsDir: string;
+  /** Called as each run finishes, for live progress. */
+  onRun?: (run: RunRecord, done: number, total: number) => void;
+}
+
+/** Order runs rep by rep across arms, so drift (rate limits, load) hits every arm alike. */
+export function interleave<A>(arms: A[], reps: number): Array<{ arm: A; rep: number }> {
+  const out: Array<{ arm: A; rep: number }> = [];
+  for (let rep = 1; rep <= reps; rep++) for (const arm of arms) out.push({ arm, rep });
+  return out;
+}
+
+async function readResults(path: string): Promise<ResultsFile> {
+  try {
+    const saved = JSON.parse(await readFile(path, "utf8"));
+    if (saved?.version === 1 && Array.isArray(saved.runs)) return saved;
+  } catch { /* first batch */ }
+  return { version: 1, runs: [] };
+}
+
+/** Write via a temp file and rename, so a crash never leaves half a file. */
+async function writeResults(path: string, data: ResultsFile): Promise<void> {
+  const tmp = `${path}.${process.pid}.tmp`;
+  await writeFile(tmp, JSON.stringify(data, null, 2) + "\n");
+  await rename(tmp, path);
+}
+
+const failedGrade = (outputTail: string): RunRecord["grade"] => ({
+  passed: false, total: 0, passedTests: 0, failedTests: 0, exitCode: null, timedOut: false, elapsedMs: 0, outputTail,
+});
+
+async function runOne(o: ExperimentOptions, arm: KnowledgeArm, rep: number): Promise<RunRecord> {
+  const runId = `${o.pack.id}-${arm.label}-${rep}-${randomUUID().slice(0, 8)}`;
+  const transcript = resolve(o.runsDir, `${runId}.jsonl`);
+  const startedAt = new Date().toISOString();
+  const workdir = await mkdtemp(join(tmpdir(), `proofbook-${o.pack.id}-`));
+  const record: RunRecord = {
+    runId, task: o.pack.id, arm: arm.label, rep, adapter: o.adapter.name, startedAt,
+    agent: { ok: false, subtype: "not_started", timedOut: false, costUsd: 0, numTurns: 0, durationMs: 0, testRuns: 0 },
+    grade: failedGrade(""), transcript,
+  };
+  try {
+    await cp(o.pack.starterDir, workdir, { recursive: true });
+    if (arm.text !== null) await writeFile(join(workdir, o.adapter.knowledgeFile), arm.text);
+
+    const a = await o.adapter.run({
+      cwd: workdir, prompt: o.pack.prompt, maxTurns: o.pack.maxTurns,
+      timeoutSec: o.pack.timeoutSec, transcriptPath: transcript,
+    });
+    record.agent = {
+      ok: a.ok, subtype: a.subtype, timedOut: a.timedOut, costUsd: a.costUsd,
+      numTurns: a.numTurns, durationMs: a.durationMs, testRuns: a.testRuns,
+    };
+    // Only now, with the agent stopped, do the hidden tests enter the workdir.
+    record.grade = await grade(o.pack, workdir);
+  } catch (err) {
+    record.error = err instanceof Error ? err.message : String(err);
+  } finally {
+    await rm(workdir, { recursive: true, force: true });
+  }
+  return record;
+}
+
+/** Run every arm `reps` times, `concurrency` at a time, saving results as each run finishes. */
+export async function runExperiment(o: ExperimentOptions): Promise<RunRecord[]> {
+  await mkdir(o.runsDir, { recursive: true });
+  const plan = interleave(o.arms, o.reps);
+  let done = 0;
+  let saving = Promise.resolve();
+
+  return runPool(plan, o.concurrency ?? 4, async ({ arm, rep }) => {
+    const record = await runOne(o, arm, rep);
+    // One writer at a time: append to whatever is on disk, then replace it.
+    // (.catch: one failed write must not block every later save.)
+    saving = saving.catch(() => {}).then(async () => {
+      const results = await readResults(o.resultsPath);
+      results.runs.push(record);
+      await writeResults(o.resultsPath, results);
+    });
+    await saving;
+    o.onRun?.(record, ++done, plan.length);
+    return record;
+  });
+}
