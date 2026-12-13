@@ -106,3 +106,9 @@ test("scrubs the child's scratchpad and bare run directories too", () => {
   );
   assert.equal(scrubPaths("dirs for this session ('/private/var/folders/8k/5jn/T/proofbook-mcp-server-urrE5b')"), "dirs for this session ('.')");
 });
+
+test("the chain's command is path-scrubbed too", () => {
+  const u = use("Bash", { command: "npm test > /private/tmp/claude-501/-x-proofbook-resp2-AbC123/da77fdb3-a008-4051-bf5f-a387b198c53b/scratchpad/out.txt" });
+  const chains = mineTranscript(stream(u.event, result(u.toolId, "# fail 1", true), ...testRun("# fail 0", false)));
+  assert.equal(chains[0].command, "npm test > <agent-scratchpad>/out.txt");
+});

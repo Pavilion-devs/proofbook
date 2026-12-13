@@ -85,7 +85,7 @@ export function mineTranscript(text: string): Chain[] {
             open.lastError = excerpt(out);
           } else {
             const e = excerpt(out);
-            open = { command: use.input.command, error: e, lastError: e, attempts: 1, filesEdited: [], resolved: false, failedAtCall: use.call, resolvedAtCall: null };
+            open = { command: scrubPaths(use.input.command), error: e, lastError: e, attempts: 1, filesEdited: [], resolved: false, failedAtCall: use.call, resolvedAtCall: null };
           }
         } else if (open) {
           open.resolved = true;
