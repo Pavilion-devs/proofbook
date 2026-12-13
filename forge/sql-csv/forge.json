@@ -1,0 +1,36 @@
+{
+  "task": "sql-csv",
+  "playbookId": "pb2a2b4a73917a4d0",
+  "model": "sonnet",
+  "createdAt": "2026-12-13T13:31:28.701Z",
+  "costUsd": 0.09366740000000001,
+  "sourceSha": "0d4559acfc2b",
+  "forgedSha": "a9c4899a05fe",
+  "evidence": {
+    "chains": 4,
+    "leakedFiles": [
+      "tests/__init__.py",
+      "tests/data/people.csv",
+      "tests/test_executor.py",
+      "tests/test_tokenizer.py"
+    ],
+    "arms": [
+      {
+        "arm": "none",
+        "runs": 5,
+        "passed": 5,
+        "meanCostUsd": 0.035661846,
+        "meanTurns": 7.8,
+        "failedTestRuns": 1
+      },
+      {
+        "arm": "newtv",
+        "runs": 5,
+        "passed": 5,
+        "meanCostUsd": 0.046804374,
+        "meanTurns": 18.4,
+        "failedTestRuns": 5
+      }
+    ]
+  }
+}

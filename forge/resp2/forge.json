@@ -1,0 +1,38 @@
+{
+  "task": "resp2",
+  "playbookId": "pe07c476799769c01",
+  "model": "sonnet",
+  "createdAt": "2026-12-13T13:31:11.035Z",
+  "costUsd": 0.186346,
+  "sourceSha": "32d6f6632c9b",
+  "forgedSha": "240dc8957430",
+  "evidence": {
+    "chains": 13,
+    "leakedFiles": [
+      "index.js",
+      "src/glob.js",
+      "src/resp.js",
+      "test/glob.test.js",
+      "package.json",
+      "test/resp.test.js"
+    ],
+    "arms": [
+      {
+        "arm": "none",
+        "runs": 5,
+        "passed": 5,
+        "meanCostUsd": 0.038012778,
+        "meanTurns": 17.4,
+        "failedTestRuns": 3
+      },
+      {
+        "arm": "newtv",
+        "runs": 5,
+        "passed": 5,
+        "meanCostUsd": 0.24856066400000004,
+        "meanTurns": 36.6,
+        "failedTestRuns": 19
+      }
+    ]
+  }
+}
