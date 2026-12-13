@@ -1070,6 +1070,316 @@
       "knowledgeSha": "0d4559acfc2b",
       "maxTurns": 40,
       "timeoutSec": 900
+    },
+    {
+      "runId": "job-queue-newtv-1-84fda91f",
+      "task": "job-queue",
+      "arm": "newtv",
+      "rep": 1,
+      "adapter": "claude-haiku",
+      "startedAt": "2026-12-13T13:05:01.504Z",
+      "agent": {
+        "ok": true,
+        "subtype": "success",
+        "timedOut": false,
+        "costUsd": 0.02279275,
+        "numTurns": 9,
+        "durationMs": 99062,
+        "testRuns": 3
+      },
+      "grade": {
+        "passed": true,
+        "total": 13,
+        "passedTests": 13,
+        "failedTests": 0,
+        "exitCode": 0,
+        "timedOut": false,
+        "elapsedMs": 122,
+        "outputTail": "TAP version 13\n# (node:59911) ExperimentalWarning: The MockTimers API is an experimental feature and might change at any time\n# (Use `node --trace-warnings ...` to show where the warning was created)\n# Subtest: resolves with the job's result and calls fn with attempt 1\nok 1 - resolves with the job's result and calls fn with attempt 1\n  ---\n  duration_ms: 2.660833\n  type: 'test'\n  ...\n# Subtest: never runs more than `concurrency` attempts at once, first in first out\nok 2 - never runs more than `concurrency` attempts at once, first in first out\n  ---\n  duration_ms: 1.012042\n  type: 'test'\n  ...\n# Subtest: a delayed job starts after delayMs and is not counted in size meanwhile\nok 3 - a delayed job starts after delayMs and is not counted in size meanwhile\n  ---\n  duration_ms: 2.423959\n  type: 'test'\n  ...\n# Subtest: a delayed job joins the line when it becomes ready, not when it was added\nok 4 - a delayed job joins the line when it becomes ready, not when it was added\n  ---\n  duration_ms: 1.555958\n  type: 'test'\n  ...\n# Subtest: retries with exponential backoff: backoffMs, then 2x, then 4x\nok 5 - retries with exponential backoff: backoffMs, then 2x, then 4x\n  ---\n  duration_ms: 13.62675\n  type: 'test'\n  ...\n# Subtest: rejects with the last error after retries + 1 attempts\nok 6 - rejects with the last error after retries + 1 attempts\n  ---\n  duration_ms: 4.992125\n  type: 'test'\n  ...\n# Subtest: a synchronous throw counts as a failed attempt\nok 7 - a synchronous throw counts as a failed attempt\n  ---\n  duration_ms: 0.759667\n  type: 'test'\n  ...\n# Subtest: a timed-out attempt fails with 'timed out' and frees its slot at once\nok 8 - a timed-out attempt fails with 'timed out' and frees its slot at once\n  ---\n  duration_ms: 2.377333\n  type: 'test'\n  ...\n# Subtest: a timed-out attempt can be retried\nok 9 - a timed-out attempt can be retried\n  ---\n  duration_ms: 1.65625\n  type: 'test'\n  ...\n# Subtest: a job backing off holds no slot, and rejoins at the back of the line\nok 10 - a job backing off holds no slot, and rejoins at the back of the line\n  ---\n  duration_ms: 0.778209\n  type: 'test'\n  ...\n# Subtest: per-job options override the queue's\nok 11 - per-job options override the queue's\n  ---\n  duration_ms: 10.131667\n  type: 'test'\n  ...\n# Subtest: onIdle resolves at once when idle, and waits for delayed and backing-off jobs\nok 12 - onIdle resolves at once when idle, and waits for delayed and backing-off jobs\n  ---\n  duration_ms: 4.59225\n  type: 'test'\n  ...\n# Subtest: size counts only jobs waiting to start\nok 13 - size counts only jobs waiting to start\n  ---\n  duration_ms: 0.257625\n  type: 'test'\n  ...\n1..13\n# tests 13\n# suites 0\n# pass 13\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 83.383167\n"
+      },
+      "transcript": "/Users/olathepavilion/Desktop/proofbook/runs/job-queue-newtv-1-84fda91f.jsonl",
+      "knowledgeSha": "cccdbd5b7587",
+      "maxTurns": 40,
+      "timeoutSec": 900
+    },
+    {
+      "runId": "job-queue-newtv-2-7c2e7cf5",
+      "task": "job-queue",
+      "arm": "newtv",
+      "rep": 2,
+      "adapter": "claude-haiku",
+      "startedAt": "2026-12-13T13:05:01.504Z",
+      "agent": {
+        "ok": true,
+        "subtype": "success",
+        "timedOut": false,
+        "costUsd": 0.028908690000000008,
+        "numTurns": 11,
+        "durationMs": 119379,
+        "testRuns": 3
+      },
+      "grade": {
+        "passed": true,
+        "total": 13,
+        "passedTests": 13,
+        "failedTests": 0,
+        "exitCode": 0,
+        "timedOut": false,
+        "elapsedMs": 110,
+        "outputTail": "TAP version 13\n# (node:60469) ExperimentalWarning: The MockTimers API is an experimental feature and might change at any time\n# (Use `node --trace-warnings ...` to show where the warning was created)\n# Subtest: resolves with the job's result and calls fn with attempt 1\nok 1 - resolves with the job's result and calls fn with attempt 1\n  ---\n  duration_ms: 2.497125\n  type: 'test'\n  ...\n# Subtest: never runs more than `concurrency` attempts at once, first in first out\nok 2 - never runs more than `concurrency` attempts at once, first in first out\n  ---\n  duration_ms: 1.021167\n  type: 'test'\n  ...\n# Subtest: a delayed job starts after delayMs and is not counted in size meanwhile\nok 3 - a delayed job starts after delayMs and is not counted in size meanwhile\n  ---\n  duration_ms: 2.465083\n  type: 'test'\n  ...\n# Subtest: a delayed job joins the line when it becomes ready, not when it was added\nok 4 - a delayed job joins the line when it becomes ready, not when it was added\n  ---\n  duration_ms: 1.533458\n  type: 'test'\n  ...\n# Subtest: retries with exponential backoff: backoffMs, then 2x, then 4x\nok 5 - retries with exponential backoff: backoffMs, then 2x, then 4x\n  ---\n  duration_ms: 12.0875\n  type: 'test'\n  ...\n# Subtest: rejects with the last error after retries + 1 attempts\nok 6 - rejects with the last error after retries + 1 attempts\n  ---\n  duration_ms: 4.071\n  type: 'test'\n  ...\n# Subtest: a synchronous throw counts as a failed attempt\nok 7 - a synchronous throw counts as a failed attempt\n  ---\n  duration_ms: 0.577167\n  type: 'test'\n  ...\n# Subtest: a timed-out attempt fails with 'timed out' and frees its slot at once\nok 8 - a timed-out attempt fails with 'timed out' and frees its slot at once\n  ---\n  duration_ms: 2.195791\n  type: 'test'\n  ...\n# Subtest: a timed-out attempt can be retried\nok 9 - a timed-out attempt can be retried\n  ---\n  duration_ms: 1.331167\n  type: 'test'\n  ...\n# Subtest: a job backing off holds no slot, and rejoins at the back of the line\nok 10 - a job backing off holds no slot, and rejoins at the back of the line\n  ---\n  duration_ms: 0.65025\n  type: 'test'\n  ...\n# Subtest: per-job options override the queue's\nok 11 - per-job options override the queue's\n  ---\n  duration_ms: 8.201542\n  type: 'test'\n  ...\n# Subtest: onIdle resolves at once when idle, and waits for delayed and backing-off jobs\nok 12 - onIdle resolves at once when idle, and waits for delayed and backing-off jobs\n  ---\n  duration_ms: 4.682\n  type: 'test'\n  ...\n# Subtest: size counts only jobs waiting to start\nok 13 - size counts only jobs waiting to start\n  ---\n  duration_ms: 0.186417\n  type: 'test'\n  ...\n1..13\n# tests 13\n# suites 0\n# pass 13\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 75.513791\n"
+      },
+      "transcript": "/Users/olathepavilion/Desktop/proofbook/runs/job-queue-newtv-2-7c2e7cf5.jsonl",
+      "knowledgeSha": "cccdbd5b7587",
+      "maxTurns": 40,
+      "timeoutSec": 900
+    },
+    {
+      "runId": "job-queue-none-1-2d5fbdc3",
+      "task": "job-queue",
+      "arm": "none",
+      "rep": 1,
+      "adapter": "claude-haiku",
+      "startedAt": "2026-12-13T13:05:01.503Z",
+      "agent": {
+        "ok": true,
+        "subtype": "success",
+        "timedOut": false,
+        "costUsd": 0.02729881,
+        "numTurns": 7,
+        "durationMs": 120263,
+        "testRuns": 1
+      },
+      "grade": {
+        "passed": true,
+        "total": 13,
+        "passedTests": 13,
+        "failedTests": 0,
+        "exitCode": 0,
+        "timedOut": false,
+        "elapsedMs": 110,
+        "outputTail": "TAP version 13\n# (node:60493) ExperimentalWarning: The MockTimers API is an experimental feature and might change at any time\n# (Use `node --trace-warnings ...` to show where the warning was created)\n# Subtest: resolves with the job's result and calls fn with attempt 1\nok 1 - resolves with the job's result and calls fn with attempt 1\n  ---\n  duration_ms: 2.872417\n  type: 'test'\n  ...\n# Subtest: never runs more than `concurrency` attempts at once, first in first out\nok 2 - never runs more than `concurrency` attempts at once, first in first out\n  ---\n  duration_ms: 1.003917\n  type: 'test'\n  ...\n# Subtest: a delayed job starts after delayMs and is not counted in size meanwhile\nok 3 - a delayed job starts after delayMs and is not counted in size meanwhile\n  ---\n  duration_ms: 2.402042\n  type: 'test'\n  ...\n# Subtest: a delayed job joins the line when it becomes ready, not when it was added\nok 4 - a delayed job joins the line when it becomes ready, not when it was added\n  ---\n  duration_ms: 1.603583\n  type: 'test'\n  ...\n# Subtest: retries with exponential backoff: backoffMs, then 2x, then 4x\nok 5 - retries with exponential backoff: backoffMs, then 2x, then 4x\n  ---\n  duration_ms: 11.611375\n  type: 'test'\n  ...\n# Subtest: rejects with the last error after retries + 1 attempts\nok 6 - rejects with the last error after retries + 1 attempts\n  ---\n  duration_ms: 3.565209\n  type: 'test'\n  ...\n# Subtest: a synchronous throw counts as a failed attempt\nok 7 - a synchronous throw counts as a failed attempt\n  ---\n  duration_ms: 0.464917\n  type: 'test'\n  ...\n# Subtest: a timed-out attempt fails with 'timed out' and frees its slot at once\nok 8 - a timed-out attempt fails with 'timed out' and frees its slot at once\n  ---\n  duration_ms: 1.983042\n  type: 'test'\n  ...\n# Subtest: a timed-out attempt can be retried\nok 9 - a timed-out attempt can be retried\n  ---\n  duration_ms: 1.279667\n  type: 'test'\n  ...\n# Subtest: a job backing off holds no slot, and rejoins at the back of the line\nok 10 - a job backing off holds no slot, and rejoins at the back of the line\n  ---\n  duration_ms: 0.640083\n  type: 'test'\n  ...\n# Subtest: per-job options override the queue's\nok 11 - per-job options override the queue's\n  ---\n  duration_ms: 8.286416\n  type: 'test'\n  ...\n# Subtest: onIdle resolves at once when idle, and waits for delayed and backing-off jobs\nok 12 - onIdle resolves at once when idle, and waits for delayed and backing-off jobs\n  ---\n  duration_ms: 4.712292\n  type: 'test'\n  ...\n# Subtest: size counts only jobs waiting to start\nok 13 - size counts only jobs waiting to start\n  ---\n  duration_ms: 0.193583\n  type: 'test'\n  ...\n1..13\n# tests 13\n# suites 0\n# pass 13\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 75.0265\n"
+      },
+      "transcript": "/Users/olathepavilion/Desktop/proofbook/runs/job-queue-none-1-2d5fbdc3.jsonl",
+      "knowledgeSha": null,
+      "maxTurns": 40,
+      "timeoutSec": 900
+    },
+    {
+      "runId": "job-queue-none-2-0d63bf60",
+      "task": "job-queue",
+      "arm": "none",
+      "rep": 2,
+      "adapter": "claude-haiku",
+      "startedAt": "2026-12-13T13:05:01.504Z",
+      "agent": {
+        "ok": true,
+        "subtype": "success",
+        "timedOut": false,
+        "costUsd": 0.033727850000000004,
+        "numTurns": 18,
+        "durationMs": 136510,
+        "testRuns": 8
+      },
+      "grade": {
+        "passed": true,
+        "total": 13,
+        "passedTests": 13,
+        "failedTests": 0,
+        "exitCode": 0,
+        "timedOut": false,
+        "elapsedMs": 114,
+        "outputTail": "TAP version 13\n# (node:61471) ExperimentalWarning: The MockTimers API is an experimental feature and might change at any time\n# (Use `node --trace-warnings ...` to show where the warning was created)\n# Subtest: resolves with the job's result and calls fn with attempt 1\nok 1 - resolves with the job's result and calls fn with attempt 1\n  ---\n  duration_ms: 3.064125\n  type: 'test'\n  ...\n# Subtest: never runs more than `concurrency` attempts at once, first in first out\nok 2 - never runs more than `concurrency` attempts at once, first in first out\n  ---\n  duration_ms: 1.204375\n  type: 'test'\n  ...\n# Subtest: a delayed job starts after delayMs and is not counted in size meanwhile\nok 3 - a delayed job starts after delayMs and is not counted in size meanwhile\n  ---\n  duration_ms: 2.352542\n  type: 'test'\n  ...\n# Subtest: a delayed job joins the line when it becomes ready, not when it was added\nok 4 - a delayed job joins the line when it becomes ready, not when it was added\n  ---\n  duration_ms: 1.806333\n  type: 'test'\n  ...\n# Subtest: retries with exponential backoff: backoffMs, then 2x, then 4x\nok 5 - retries with exponential backoff: backoffMs, then 2x, then 4x\n  ---\n  duration_ms: 12.467916\n  type: 'test'\n  ...\n# Subtest: rejects with the last error after retries + 1 attempts\nok 6 - rejects with the last error after retries + 1 attempts\n  ---\n  duration_ms: 3.978333\n  type: 'test'\n  ...\n# Subtest: a synchronous throw counts as a failed attempt\nok 7 - a synchronous throw counts as a failed attempt\n  ---\n  duration_ms: 0.553917\n  type: 'test'\n  ...\n# Subtest: a timed-out attempt fails with 'timed out' and frees its slot at once\nok 8 - a timed-out attempt fails with 'timed out' and frees its slot at once\n  ---\n  duration_ms: 2.04325\n  type: 'test'\n  ...\n# Subtest: a timed-out attempt can be retried\nok 9 - a timed-out attempt can be retried\n  ---\n  duration_ms: 1.317125\n  type: 'test'\n  ...\n# Subtest: a job backing off holds no slot, and rejoins at the back of the line\nok 10 - a job backing off holds no slot, and rejoins at the back of the line\n  ---\n  duration_ms: 0.586792\n  type: 'test'\n  ...\n# Subtest: per-job options override the queue's\nok 11 - per-job options override the queue's\n  ---\n  duration_ms: 8.238292\n  type: 'test'\n  ...\n# Subtest: onIdle resolves at once when idle, and waits for delayed and backing-off jobs\nok 12 - onIdle resolves at once when idle, and waits for delayed and backing-off jobs\n  ---\n  duration_ms: 4.704666\n  type: 'test'\n  ...\n# Subtest: size counts only jobs waiting to start\nok 13 - size counts only jobs waiting to start\n  ---\n  duration_ms: 0.233791\n  type: 'test'\n  ...\n1..13\n# tests 13\n# suites 0\n# pass 13\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 78.351542\n"
+      },
+      "transcript": "/Users/olathepavilion/Desktop/proofbook/runs/job-queue-none-2-0d63bf60.jsonl",
+      "knowledgeSha": null,
+      "maxTurns": 40,
+      "timeoutSec": 900
+    },
+    {
+      "runId": "job-queue-none-3-ffcfebce",
+      "task": "job-queue",
+      "arm": "none",
+      "rep": 3,
+      "adapter": "claude-haiku",
+      "startedAt": "2026-12-13T13:06:41.389Z",
+      "agent": {
+        "ok": true,
+        "subtype": "success",
+        "timedOut": false,
+        "costUsd": 0.030463370000000004,
+        "numTurns": 12,
+        "durationMs": 126986,
+        "testRuns": 1
+      },
+      "grade": {
+        "passed": true,
+        "total": 13,
+        "passedTests": 13,
+        "failedTests": 0,
+        "exitCode": 0,
+        "timedOut": false,
+        "elapsedMs": 110,
+        "outputTail": "TAP version 13\n# (node:62026) ExperimentalWarning: The MockTimers API is an experimental feature and might change at any time\n# (Use `node --trace-warnings ...` to show where the warning was created)\n# Subtest: resolves with the job's result and calls fn with attempt 1\nok 1 - resolves with the job's result and calls fn with attempt 1\n  ---\n  duration_ms: 2.787292\n  type: 'test'\n  ...\n# Subtest: never runs more than `concurrency` attempts at once, first in first out\nok 2 - never runs more than `concurrency` attempts at once, first in first out\n  ---\n  duration_ms: 1.039791\n  type: 'test'\n  ...\n# Subtest: a delayed job starts after delayMs and is not counted in size meanwhile\nok 3 - a delayed job starts after delayMs and is not counted in size meanwhile\n  ---\n  duration_ms: 2.360167\n  type: 'test'\n  ...\n# Subtest: a delayed job joins the line when it becomes ready, not when it was added\nok 4 - a delayed job joins the line when it becomes ready, not when it was added\n  ---\n  duration_ms: 1.497\n  type: 'test'\n  ...\n# Subtest: retries with exponential backoff: backoffMs, then 2x, then 4x\nok 5 - retries with exponential backoff: backoffMs, then 2x, then 4x\n  ---\n  duration_ms: 11.473208\n  type: 'test'\n  ...\n# Subtest: rejects with the last error after retries + 1 attempts\nok 6 - rejects with the last error after retries + 1 attempts\n  ---\n  duration_ms: 3.818666\n  type: 'test'\n  ...\n# Subtest: a synchronous throw counts as a failed attempt\nok 7 - a synchronous throw counts as a failed attempt\n  ---\n  duration_ms: 0.520708\n  type: 'test'\n  ...\n# Subtest: a timed-out attempt fails with 'timed out' and frees its slot at once\nok 8 - a timed-out attempt fails with 'timed out' and frees its slot at once\n  ---\n  duration_ms: 2.190208\n  type: 'test'\n  ...\n# Subtest: a timed-out attempt can be retried\nok 9 - a timed-out attempt can be retried\n  ---\n  duration_ms: 1.292458\n  type: 'test'\n  ...\n# Subtest: a job backing off holds no slot, and rejoins at the back of the line\nok 10 - a job backing off holds no slot, and rejoins at the back of the line\n  ---\n  duration_ms: 0.610584\n  type: 'test'\n  ...\n# Subtest: per-job options override the queue's\nok 11 - per-job options override the queue's\n  ---\n  duration_ms: 8.108084\n  type: 'test'\n  ...\n# Subtest: onIdle resolves at once when idle, and waits for delayed and backing-off jobs\nok 12 - onIdle resolves at once when idle, and waits for delayed and backing-off jobs\n  ---\n  duration_ms: 4.557875\n  type: 'test'\n  ...\n# Subtest: size counts only jobs waiting to start\nok 13 - size counts only jobs waiting to start\n  ---\n  duration_ms: 0.225\n  type: 'test'\n  ...\n1..13\n# tests 13\n# suites 0\n# pass 13\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 75.442375\n"
+      },
+      "transcript": "/Users/olathepavilion/Desktop/proofbook/runs/job-queue-none-3-ffcfebce.jsonl",
+      "knowledgeSha": null,
+      "maxTurns": 40,
+      "timeoutSec": 900
+    },
+    {
+      "runId": "job-queue-newtv-3-4ba528f2",
+      "task": "job-queue",
+      "arm": "newtv",
+      "rep": 3,
+      "adapter": "claude-haiku",
+      "startedAt": "2026-12-13T13:07:01.707Z",
+      "agent": {
+        "ok": true,
+        "subtype": "success",
+        "timedOut": false,
+        "costUsd": 0.03181784,
+        "numTurns": 23,
+        "durationMs": 132704,
+        "testRuns": 6
+      },
+      "grade": {
+        "passed": true,
+        "total": 13,
+        "passedTests": 13,
+        "failedTests": 0,
+        "exitCode": 0,
+        "timedOut": false,
+        "elapsedMs": 112,
+        "outputTail": "TAP version 13\n# (node:62649) ExperimentalWarning: The MockTimers API is an experimental feature and might change at any time\n# (Use `node --trace-warnings ...` to show where the warning was created)\n# Subtest: resolves with the job's result and calls fn with attempt 1\nok 1 - resolves with the job's result and calls fn with attempt 1\n  ---\n  duration_ms: 2.87075\n  type: 'test'\n  ...\n# Subtest: never runs more than `concurrency` attempts at once, first in first out\nok 2 - never runs more than `concurrency` attempts at once, first in first out\n  ---\n  duration_ms: 1.094208\n  type: 'test'\n  ...\n# Subtest: a delayed job starts after delayMs and is not counted in size meanwhile\nok 3 - a delayed job starts after delayMs and is not counted in size meanwhile\n  ---\n  duration_ms: 2.727333\n  type: 'test'\n  ...\n# Subtest: a delayed job joins the line when it becomes ready, not when it was added\nok 4 - a delayed job joins the line when it becomes ready, not when it was added\n  ---\n  duration_ms: 1.570542\n  type: 'test'\n  ...\n# Subtest: retries with exponential backoff: backoffMs, then 2x, then 4x\nok 5 - retries with exponential backoff: backoffMs, then 2x, then 4x\n  ---\n  duration_ms: 12.010375\n  type: 'test'\n  ...\n# Subtest: rejects with the last error after retries + 1 attempts\nok 6 - rejects with the last error after retries + 1 attempts\n  ---\n  duration_ms: 3.852125\n  type: 'test'\n  ...\n# Subtest: a synchronous throw counts as a failed attempt\nok 7 - a synchronous throw counts as a failed attempt\n  ---\n  duration_ms: 0.735583\n  type: 'test'\n  ...\n# Subtest: a timed-out attempt fails with 'timed out' and frees its slot at once\nok 8 - a timed-out attempt fails with 'timed out' and frees its slot at once\n  ---\n  duration_ms: 2.318333\n  type: 'test'\n  ...\n# Subtest: a timed-out attempt can be retried\nok 9 - a timed-out attempt can be retried\n  ---\n  duration_ms: 1.316625\n  type: 'test'\n  ...\n# Subtest: a job backing off holds no slot, and rejoins at the back of the line\nok 10 - a job backing off holds no slot, and rejoins at the back of the line\n  ---\n  duration_ms: 0.625208\n  type: 'test'\n  ...\n# Subtest: per-job options override the queue's\nok 11 - per-job options override the queue's\n  ---\n  duration_ms: 8.34375\n  type: 'test'\n  ...\n# Subtest: onIdle resolves at once when idle, and waits for delayed and backing-off jobs\nok 12 - onIdle resolves at once when idle, and waits for delayed and backing-off jobs\n  ---\n  duration_ms: 4.735791\n  type: 'test'\n  ...\n# Subtest: size counts only jobs waiting to start\nok 13 - size counts only jobs waiting to start\n  ---\n  duration_ms: 0.198166\n  type: 'test'\n  ...\n1..13\n# tests 13\n# suites 0\n# pass 13\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 75.379792\n"
+      },
+      "transcript": "/Users/olathepavilion/Desktop/proofbook/runs/job-queue-newtv-3-4ba528f2.jsonl",
+      "knowledgeSha": "cccdbd5b7587",
+      "maxTurns": 40,
+      "timeoutSec": 900
+    },
+    {
+      "runId": "job-queue-none-4-b78fa880",
+      "task": "job-queue",
+      "arm": "none",
+      "rep": 4,
+      "adapter": "claude-haiku",
+      "startedAt": "2026-12-13T13:07:02.608Z",
+      "agent": {
+        "ok": true,
+        "subtype": "success",
+        "timedOut": false,
+        "costUsd": 0.045450199999999996,
+        "numTurns": 18,
+        "durationMs": 170115,
+        "testRuns": 5
+      },
+      "grade": {
+        "passed": true,
+        "total": 13,
+        "passedTests": 13,
+        "failedTests": 0,
+        "exitCode": 0,
+        "timedOut": false,
+        "elapsedMs": 114,
+        "outputTail": "TAP version 13\n# (node:63298) ExperimentalWarning: The MockTimers API is an experimental feature and might change at any time\n# (Use `node --trace-warnings ...` to show where the warning was created)\n# Subtest: resolves with the job's result and calls fn with attempt 1\nok 1 - resolves with the job's result and calls fn with attempt 1\n  ---\n  duration_ms: 2.772084\n  type: 'test'\n  ...\n# Subtest: never runs more than `concurrency` attempts at once, first in first out\nok 2 - never runs more than `concurrency` attempts at once, first in first out\n  ---\n  duration_ms: 1.081375\n  type: 'test'\n  ...\n# Subtest: a delayed job starts after delayMs and is not counted in size meanwhile\nok 3 - a delayed job starts after delayMs and is not counted in size meanwhile\n  ---\n  duration_ms: 2.320041\n  type: 'test'\n  ...\n# Subtest: a delayed job joins the line when it becomes ready, not when it was added\nok 4 - a delayed job joins the line when it becomes ready, not when it was added\n  ---\n  duration_ms: 1.50175\n  type: 'test'\n  ...\n# Subtest: retries with exponential backoff: backoffMs, then 2x, then 4x\nok 5 - retries with exponential backoff: backoffMs, then 2x, then 4x\n  ---\n  duration_ms: 11.288459\n  type: 'test'\n  ...\n# Subtest: rejects with the last error after retries + 1 attempts\nok 6 - rejects with the last error after retries + 1 attempts\n  ---\n  duration_ms: 3.627875\n  type: 'test'\n  ...\n# Subtest: a synchronous throw counts as a failed attempt\nok 7 - a synchronous throw counts as a failed attempt\n  ---\n  duration_ms: 0.50175\n  type: 'test'\n  ...\n# Subtest: a timed-out attempt fails with 'timed out' and frees its slot at once\nok 8 - a timed-out attempt fails with 'timed out' and frees its slot at once\n  ---\n  duration_ms: 1.992417\n  type: 'test'\n  ...\n# Subtest: a timed-out attempt can be retried\nok 9 - a timed-out attempt can be retried\n  ---\n  duration_ms: 1.259959\n  type: 'test'\n  ...\n# Subtest: a job backing off holds no slot, and rejoins at the back of the line\nok 10 - a job backing off holds no slot, and rejoins at the back of the line\n  ---\n  duration_ms: 0.60075\n  type: 'test'\n  ...\n# Subtest: per-job options override the queue's\nok 11 - per-job options override the queue's\n  ---\n  duration_ms: 8.043209\n  type: 'test'\n  ...\n# Subtest: onIdle resolves at once when idle, and waits for delayed and backing-off jobs\nok 12 - onIdle resolves at once when idle, and waits for delayed and backing-off jobs\n  ---\n  duration_ms: 4.471958\n  type: 'test'\n  ...\n# Subtest: size counts only jobs waiting to start\nok 13 - size counts only jobs waiting to start\n  ---\n  duration_ms: 0.229875\n  type: 'test'\n  ...\n1..13\n# tests 13\n# suites 0\n# pass 13\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 76.583417\n"
+      },
+      "transcript": "/Users/olathepavilion/Desktop/proofbook/runs/job-queue-none-4-b78fa880.jsonl",
+      "knowledgeSha": null,
+      "maxTurns": 40,
+      "timeoutSec": 900
+    },
+    {
+      "runId": "job-queue-newtv-4-e797140d",
+      "task": "job-queue",
+      "arm": "newtv",
+      "rep": 4,
+      "adapter": "claude-haiku",
+      "startedAt": "2026-12-13T13:07:18.809Z",
+      "agent": {
+        "ok": true,
+        "subtype": "success",
+        "timedOut": false,
+        "costUsd": 0.046191899999999994,
+        "numTurns": 25,
+        "durationMs": 164214,
+        "testRuns": 13
+      },
+      "grade": {
+        "passed": true,
+        "total": 13,
+        "passedTests": 13,
+        "failedTests": 0,
+        "exitCode": 0,
+        "timedOut": false,
+        "elapsedMs": 115,
+        "outputTail": "TAP version 13\n# (node:63372) ExperimentalWarning: The MockTimers API is an experimental feature and might change at any time\n# (Use `node --trace-warnings ...` to show where the warning was created)\n# Subtest: resolves with the job's result and calls fn with attempt 1\nok 1 - resolves with the job's result and calls fn with attempt 1\n  ---\n  duration_ms: 2.722583\n  type: 'test'\n  ...\n# Subtest: never runs more than `concurrency` attempts at once, first in first out\nok 2 - never runs more than `concurrency` attempts at once, first in first out\n  ---\n  duration_ms: 1.007708\n  type: 'test'\n  ...\n# Subtest: a delayed job starts after delayMs and is not counted in size meanwhile\nok 3 - a delayed job starts after delayMs and is not counted in size meanwhile\n  ---\n  duration_ms: 2.427625\n  type: 'test'\n  ...\n# Subtest: a delayed job joins the line when it becomes ready, not when it was added\nok 4 - a delayed job joins the line when it becomes ready, not when it was added\n  ---\n  duration_ms: 1.674792\n  type: 'test'\n  ...\n# Subtest: retries with exponential backoff: backoffMs, then 2x, then 4x\nok 5 - retries with exponential backoff: backoffMs, then 2x, then 4x\n  ---\n  duration_ms: 12.311042\n  type: 'test'\n  ...\n# Subtest: rejects with the last error after retries + 1 attempts\nok 6 - rejects with the last error after retries + 1 attempts\n  ---\n  duration_ms: 3.8435\n  type: 'test'\n  ...\n# Subtest: a synchronous throw counts as a failed attempt\nok 7 - a synchronous throw counts as a failed attempt\n  ---\n  duration_ms: 0.470042\n  type: 'test'\n  ...\n# Subtest: a timed-out attempt fails with 'timed out' and frees its slot at once\nok 8 - a timed-out attempt fails with 'timed out' and frees its slot at once\n  ---\n  duration_ms: 2.836916\n  type: 'test'\n  ...\n# Subtest: a timed-out attempt can be retried\nok 9 - a timed-out attempt can be retried\n  ---\n  duration_ms: 1.282583\n  type: 'test'\n  ...\n# Subtest: a job backing off holds no slot, and rejoins at the back of the line\nok 10 - a job backing off holds no slot, and rejoins at the back of the line\n  ---\n  duration_ms: 0.6375\n  type: 'test'\n  ...\n# Subtest: per-job options override the queue's\nok 11 - per-job options override the queue's\n  ---\n  duration_ms: 8.591417\n  type: 'test'\n  ...\n# Subtest: onIdle resolves at once when idle, and waits for delayed and backing-off jobs\nok 12 - onIdle resolves at once when idle, and waits for delayed and backing-off jobs\n  ---\n  duration_ms: 4.785708\n  type: 'test'\n  ...\n# Subtest: size counts only jobs waiting to start\nok 13 - size counts only jobs waiting to start\n  ---\n  duration_ms: 0.205666\n  type: 'test'\n  ...\n1..13\n# tests 13\n# suites 0\n# pass 13\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 77.920208\n"
+      },
+      "transcript": "/Users/olathepavilion/Desktop/proofbook/runs/job-queue-newtv-4-e797140d.jsonl",
+      "knowledgeSha": "cccdbd5b7587",
+      "maxTurns": 40,
+      "timeoutSec": 900
+    },
+    {
+      "runId": "job-queue-none-5-f785a855",
+      "task": "job-queue",
+      "arm": "none",
+      "rep": 5,
+      "adapter": "claude-haiku",
+      "startedAt": "2026-12-13T13:08:49.239Z",
+      "agent": {
+        "ok": true,
+        "subtype": "success",
+        "timedOut": false,
+        "costUsd": 0.028406729999999998,
+        "numTurns": 15,
+        "durationMs": 104130,
+        "testRuns": 6
+      },
+      "grade": {
+        "passed": true,
+        "total": 13,
+        "passedTests": 13,
+        "failedTests": 0,
+        "exitCode": 0,
+        "timedOut": false,
+        "elapsedMs": 106,
+        "outputTail": "TAP version 13\n# (node:63489) ExperimentalWarning: The MockTimers API is an experimental feature and might change at any time\n# (Use `node --trace-warnings ...` to show where the warning was created)\n# Subtest: resolves with the job's result and calls fn with attempt 1\nok 1 - resolves with the job's result and calls fn with attempt 1\n  ---\n  duration_ms: 2.531542\n  type: 'test'\n  ...\n# Subtest: never runs more than `concurrency` attempts at once, first in first out\nok 2 - never runs more than `concurrency` attempts at once, first in first out\n  ---\n  duration_ms: 1.184875\n  type: 'test'\n  ...\n# Subtest: a delayed job starts after delayMs and is not counted in size meanwhile\nok 3 - a delayed job starts after delayMs and is not counted in size meanwhile\n  ---\n  duration_ms: 2.536334\n  type: 'test'\n  ...\n# Subtest: a delayed job joins the line when it becomes ready, not when it was added\nok 4 - a delayed job joins the line when it becomes ready, not when it was added\n  ---\n  duration_ms: 1.482458\n  type: 'test'\n  ...\n# Subtest: retries with exponential backoff: backoffMs, then 2x, then 4x\nok 5 - retries with exponential backoff: backoffMs, then 2x, then 4x\n  ---\n  duration_ms: 11.409875\n  type: 'test'\n  ...\n# Subtest: rejects with the last error after retries + 1 attempts\nok 6 - rejects with the last error after retries + 1 attempts\n  ---\n  duration_ms: 3.683958\n  type: 'test'\n  ...\n# Subtest: a synchronous throw counts as a failed attempt\nok 7 - a synchronous throw counts as a failed attempt\n  ---\n  duration_ms: 0.5895\n  type: 'test'\n  ...\n# Subtest: a timed-out attempt fails with 'timed out' and frees its slot at once\nok 8 - a timed-out attempt fails with 'timed out' and frees its slot at once\n  ---\n  duration_ms: 2.113875\n  type: 'test'\n  ...\n# Subtest: a timed-out attempt can be retried\nok 9 - a timed-out attempt can be retried\n  ---\n  duration_ms: 1.468792\n  type: 'test'\n  ...\n# Subtest: a job backing off holds no slot, and rejoins at the back of the line\nok 10 - a job backing off holds no slot, and rejoins at the back of the line\n  ---\n  duration_ms: 0.689292\n  type: 'test'\n  ...\n# Subtest: per-job options override the queue's\nok 11 - per-job options override the queue's\n  ---\n  duration_ms: 8.571209\n  type: 'test'\n  ...\n# Subtest: onIdle resolves at once when idle, and waits for delayed and backing-off jobs\nok 12 - onIdle resolves at once when idle, and waits for delayed and backing-off jobs\n  ---\n  duration_ms: 4.806875\n  type: 'test'\n  ...\n# Subtest: size counts only jobs waiting to start\nok 13 - size counts only jobs waiting to start\n  ---\n  duration_ms: 0.191209\n  type: 'test'\n  ...\n1..13\n# tests 13\n# suites 0\n# pass 13\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 76.366583\n"
+      },
+      "transcript": "/Users/olathepavilion/Desktop/proofbook/runs/job-queue-none-5-f785a855.jsonl",
+      "knowledgeSha": null,
+      "maxTurns": 40,
+      "timeoutSec": 900
+    },
+    {
+      "runId": "job-queue-newtv-5-3ef111f2",
+      "task": "job-queue",
+      "arm": "newtv",
+      "rep": 5,
+      "adapter": "claude-haiku",
+      "startedAt": "2026-12-13T13:09:15.074Z",
+      "agent": {
+        "ok": true,
+        "subtype": "success",
+        "timedOut": false,
+        "costUsd": 0.037494730000000004,
+        "numTurns": 22,
+        "durationMs": 146351,
+        "testRuns": 9
+      },
+      "grade": {
+        "passed": true,
+        "total": 13,
+        "passedTests": 13,
+        "failedTests": 0,
+        "exitCode": 0,
+        "timedOut": false,
+        "elapsedMs": 113,
+        "outputTail": "TAP version 13\n# (node:63727) ExperimentalWarning: The MockTimers API is an experimental feature and might change at any time\n# (Use `node --trace-warnings ...` to show where the warning was created)\n# Subtest: resolves with the job's result and calls fn with attempt 1\nok 1 - resolves with the job's result and calls fn with attempt 1\n  ---\n  duration_ms: 2.7455\n  type: 'test'\n  ...\n# Subtest: never runs more than `concurrency` attempts at once, first in first out\nok 2 - never runs more than `concurrency` attempts at once, first in first out\n  ---\n  duration_ms: 1.010292\n  type: 'test'\n  ...\n# Subtest: a delayed job starts after delayMs and is not counted in size meanwhile\nok 3 - a delayed job starts after delayMs and is not counted in size meanwhile\n  ---\n  duration_ms: 2.519459\n  type: 'test'\n  ...\n# Subtest: a delayed job joins the line when it becomes ready, not when it was added\nok 4 - a delayed job joins the line when it becomes ready, not when it was added\n  ---\n  duration_ms: 1.652875\n  type: 'test'\n  ...\n# Subtest: retries with exponential backoff: backoffMs, then 2x, then 4x\nok 5 - retries with exponential backoff: backoffMs, then 2x, then 4x\n  ---\n  duration_ms: 12.037375\n  type: 'test'\n  ...\n# Subtest: rejects with the last error after retries + 1 attempts\nok 6 - rejects with the last error after retries + 1 attempts\n  ---\n  duration_ms: 3.780041\n  type: 'test'\n  ...\n# Subtest: a synchronous throw counts as a failed attempt\nok 7 - a synchronous throw counts as a failed attempt\n  ---\n  duration_ms: 0.681791\n  type: 'test'\n  ...\n# Subtest: a timed-out attempt fails with 'timed out' and frees its slot at once\nok 8 - a timed-out attempt fails with 'timed out' and frees its slot at once\n  ---\n  duration_ms: 2.156375\n  type: 'test'\n  ...\n# Subtest: a timed-out attempt can be retried\nok 9 - a timed-out attempt can be retried\n  ---\n  duration_ms: 1.3495\n  type: 'test'\n  ...\n# Subtest: a job backing off holds no slot, and rejoins at the back of the line\nok 10 - a job backing off holds no slot, and rejoins at the back of the line\n  ---\n  duration_ms: 0.635542\n  type: 'test'\n  ...\n# Subtest: per-job options override the queue's\nok 11 - per-job options override the queue's\n  ---\n  duration_ms: 8.182042\n  type: 'test'\n  ...\n# Subtest: onIdle resolves at once when idle, and waits for delayed and backing-off jobs\nok 12 - onIdle resolves at once when idle, and waits for delayed and backing-off jobs\n  ---\n  duration_ms: 4.728459\n  type: 'test'\n  ...\n# Subtest: size counts only jobs waiting to start\nok 13 - size counts only jobs waiting to start\n  ---\n  duration_ms: 0.197416\n  type: 'test'\n  ...\n1..13\n# tests 13\n# suites 0\n# pass 13\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 75.574083\n"
+      },
+      "transcript": "/Users/olathepavilion/Desktop/proofbook/runs/job-queue-newtv-5-3ef111f2.jsonl",
+      "knowledgeSha": "cccdbd5b7587",
+      "maxTurns": 40,
+      "timeoutSec": 900
     }
   ]
 }
