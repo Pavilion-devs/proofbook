@@ -19,6 +19,17 @@ Build and harden the engine first: task packs, adapter, runner, grader, stats an
 - **Explain design choices.** Give viewers one line saying why for each design choice.
 - **Honest numbers.** Report raw counts next to every verdict. Never fake a result or tune hidden tests to a playbook. Write hidden tests from the task statement only, before reading the playbook.
 
+## Adding a task pack (in this order)
+
+1. Take only the NewTv.Dev playbook's id and title. Don't read its steps or pitfalls yet.
+2. Write the task statement (`prompt`) from the title. Spell out every behaviour the hidden tests check; if a test checks something the prompt doesn't state, it's a trap, not a fair test.
+3. Write the hidden tests, plus a reference solution in `test/fixtures/<id>/` (never inside the pack).
+4. Prove the instrument with `test/real-packs.test.ts`: the starter fails and the reference passes. Then mutation-check a few plausible bugs; each must be caught or explained.
+5. Commit, so git shows the hidden tests landed before the playbook was read. Only then fetch the playbook.
+6. Pilot (3 `none` runs into `pilot.json`, never `results.json`). Keep tasks that pass 1 or 2 of 3.
+
+Packs that need npm dependencies ship a `package-lock.json` and use `"setup": "npm ci ..."`, so every run gets identical versions.
+
 ## Stack
 
 - TypeScript on **Node 22+** (we need built-ins such as `node:test` and `node:sqlite`). Use minimal dependencies.
