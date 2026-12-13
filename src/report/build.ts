@@ -1,0 +1,94 @@
+// Report I/O: read the committed result files, forge outputs and local
+// transcripts, build the data, check privacy, and write one HTML file.
+import { readFile, writeFile, mkdir, readdir } from "node:fs/promises";
+import { existsSync, readFileSync } from "node:fs";
+import { basename, dirname, join } from "node:path";
+import { homedir, userInfo } from "node:os";
+import { buildReportData, assertPrivacySafe, type ReportInputs } from "./data.ts";
+import { renderReport } from "./html.ts";
+
+/** The original playbook is quoted in the forge prompt, between its heading and "## Measured runs". */
+export function extractOriginalPlaybook(prompt: string): string {
+  const m = /^## The original playbook[^\n]*\n([\s\S]*?)\n## Measured runs/m.exec(prompt);
+  if (!m) throw new Error("forge prompt has no original playbook section");
+  return m[1].trim();
+}
+
+/** The RESULTS.md bullet that explains the forged arm's tokens, as plain text. */
+function tokenNote(results: string): string {
+  const m = /^- \*\*Why forged RESP2 runs cost more[\s\S]*?(?=\n- \*\*|\n\n)/m.exec(results);
+  return m ? m[0].replace(/^- /, "").replace(/\*\*/g, "").replace(/\s*\n\s*/g, " ").trim() : "";
+}
+
+const readJson = async (p: string) => JSON.parse(await readFile(p, "utf8"));
+
+export async function loadReportInputs(root: string): Promise<ReportInputs> {
+  const main = (await readJson(join(root, "results.json"))).runs;
+  const forgeFile = join(root, "forge-results.json");
+  const incidentFile = join(root, "results-resp2-esm-incident.json");
+  const publishedFile = join(root, "published.json");
+
+  const taskIds = [...new Set<string>(main.map((r: any) => r.task))];
+  const tasks = [];
+  for (const id of taskIds) {
+    const p = join(root, "tasks", id, "task.json");
+    if (!existsSync(p)) continue;
+    const t = await readJson(p);
+    tasks.push({ id: t.id, title: t.title, newtvPlaybook: t.newtvPlaybook });
+  }
+  // Main tasks first in the order of RESULTS.md (first run first), calibration kept for its own view.
+  tasks.sort((a, b) => taskIds.indexOf(a.id) - taskIds.indexOf(b.id));
+
+  const forged = [];
+  const forgeDir = join(root, "forge");
+  for (const task of existsSync(forgeDir) ? await readdir(forgeDir) : []) {
+    const dir = join(forgeDir, task);
+    if (!existsSync(join(dir, "forge.json"))) continue;
+    const meta = await readJson(join(dir, "forge.json"));
+    forged.push({
+      task,
+      meta: { costUsd: meta.costUsd, sourceSha: meta.sourceSha, forgedSha: meta.forgedSha, model: meta.model, createdAt: meta.createdAt },
+      original: extractOriginalPlaybook(await readFile(join(dir, "prompt.md"), "utf8")),
+      forged: (await readFile(join(dir, "forged.md"), "utf8")).trim(),
+    });
+  }
+
+  const knowledgeDir = join(root, "tasks", "calibration", "knowledge");
+  const calibrationKnowledge: Record<string, string> = {};
+  for (const f of existsSync(knowledgeDir) ? await readdir(knowledgeDir) : []) {
+    if (f.endsWith(".md")) calibrationKnowledge[f.replace(/\.md$/, "")] = (await readFile(join(knowledgeDir, f), "utf8")).trim();
+  }
+
+  // Transcripts are gitignored; look where the record says, then in this checkout's runs/.
+  const readTranscript = (p: string) => {
+    for (const c of [p, join(root, "runs", basename(p)), join(root, "runs", basename(dirname(p)), basename(p))]) {
+      if (c && existsSync(c)) return readFileSync(c, "utf8");
+    }
+    return null;
+  };
+
+  const user = userInfo().username;
+  return {
+    main,
+    forge: existsSync(forgeFile) ? (await readJson(forgeFile)).runs : [],
+    incident: existsSync(incidentFile) ? await readJson(incidentFile) : null,
+    tasks, forged, calibrationKnowledge,
+    published: existsSync(publishedFile) ? await readJson(publishedFile) : null,
+    preregistration: await readFile(join(root, "PREREGISTRATION.md"), "utf8"),
+    tokenNote: tokenNote(await readFile(join(root, "RESULTS.md"), "utf8")),
+    readTranscript,
+    generatedAt: new Date().toISOString(),
+    privateNeedles: [user, basename(homedir())].filter((s) => s.length >= 3),
+  };
+}
+
+/** Build the report and write it; refuses to write if anything private is left. */
+export async function writeReport(root: string, out: string): Promise<{ bytes: number; replaySteps: number }> {
+  const inputs = await loadReportInputs(root);
+  const data = buildReportData(inputs);
+  const html = renderReport(data);
+  assertPrivacySafe(html, inputs.privateNeedles);
+  await mkdir(dirname(out), { recursive: true });
+  await writeFile(out, html);
+  return { bytes: Buffer.byteLength(html), replaySteps: [...data.replays.resp2, ...data.replays.calibration].reduce((s, r) => s + r.steps.length, 0) };
+}

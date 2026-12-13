@@ -8,3 +8,4 @@ runs/
 __pycache__/
 *.pyc
 forge/*/transcript.jsonl
+.vercel

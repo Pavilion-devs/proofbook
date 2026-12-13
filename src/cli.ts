@@ -9,6 +9,7 @@ import { summarizeTask, VERDICT_RULES, EFFICIENCY_RULES, type TaskSummary } from
 import { collectEvidence } from "./forge/evidence.ts";
 import { runForge } from "./forge/forge.ts";
 import { buildFeedback } from "./newtv/feedback.ts";
+import { writeReport } from "./report/build.ts";
 
 export const USAGE = `proofbook: unit tests for agent knowledge
 
@@ -17,6 +18,7 @@ Usage:
   proofbook summary [task] [--results results.json] [--baseline none]
   proofbook forge <task> [--arm newtv] [--model sonnet] [--out forge/<task>]
   proofbook publish <task> [--note "..."]   print NewTv.Dev feedback for a measured playbook
+  proofbook report [--out docs/index.html]  build the static HTML report (privacy-checked)
 
 <task>      a folder under tasks/ (e.g. calibration) or a path to a task pack
 <source>    none | newtv (the pack's NewTv.Dev playbook) | newtv:<playbook id>
@@ -34,6 +36,7 @@ Options:
   --arm SOURCE      (forge) the measured NewTv playbook arm to rewrite (default newtv)
   --out DIR         (forge) where the forged playbook and its audit go
   --note TEXT       (publish) an observation to append to the measured numbers
+  --out FILE        (report) where the single-file report goes (default docs/index.html)
 `;
 
 export type Cli =
@@ -41,6 +44,7 @@ export type Cli =
   | { command: "summary"; results: string; task: string | undefined; baseline: string }
   | { command: "forge"; task: string; results: string; model: string; arm: string; out: string | undefined }
   | { command: "publish"; task: string; results: string; note: string | undefined }
+  | { command: "report"; out: string }
   | {
       command: "run"; task: string; playbooks: string[]; reps: number;
       concurrency: number; model: string; results: string; runsDir: string;
@@ -76,6 +80,7 @@ export function parseCli(argv: string[]): Cli {
   if (values.help || command === undefined || command === "help") return { command: "help" };
   const results = values.results ?? "results.json";
 
+  if (command === "report") return { command: "report", out: values.out ?? "docs/index.html" };
   if (command === "summary") return { command: "summary", results, task, baseline: values.baseline ?? "none" };
   if (command === "publish") {
     if (!task) throw new Error("publish needs a task, e.g. proofbook publish resp2");
@@ -155,6 +160,13 @@ export async function main(argv: string[], root = process.cwd()): Promise<number
     const { runs } = await readResultsFile(resolve(root, cli.results));
     const tasks = cli.task ? [cli.task] : [...new Set(runs.map((r) => r.task))];
     console.log(tasks.map((t) => formatSummary(summarizeTask(t, runs, cli.baseline))).join("\n\n"));
+    return 0;
+  }
+
+  if (cli.command === "report") {
+    const out = resolve(root, cli.out);
+    const r = await writeReport(root, out);
+    console.log(`Report: ${cli.out} (${Math.round(r.bytes / 1024)} KB, ${r.replaySteps} replay steps, privacy check passed)`);
     return 0;
   }
 
