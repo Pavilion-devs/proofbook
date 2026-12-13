@@ -1,0 +1,6 @@
+{
+  "name": "resp2-server",
+  "private": true,
+  "type": "module",
+  "scripts": { "test": "node --test \"test/**/*.test.js\"" }
+}
