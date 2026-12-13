@@ -146,3 +146,29 @@ test("an API error status in the result is surfaced", () => {
   assert.equal(s.apiError, "529");
   assert.equal(parseStreamJson(JSON.stringify({ type: "result", subtype: "success", is_error: false, api_error_status: null })).apiError, undefined);
 });
+
+test("a follow-up turn after a background task: turns and time add up, cost is cumulative", () => {
+  // Seen in a real run: the agent's background test command stopped after its
+  // answer, Claude Code woke it for one more turn, and a second result followed.
+  const stream = [
+    { type: "result", subtype: "success", is_error: false, num_turns: 20, duration_ms: 232_660, total_cost_usd: 0.0271, result: "Done: npm test passes." },
+    { type: "system", subtype: "task_notification", status: "stopped" },
+    { type: "result", subtype: "success", is_error: false, num_turns: 1, duration_ms: 4_142, total_cost_usd: 0.0282, result: "That background run was stopped." },
+  ].map((e) => JSON.stringify(e)).join("\n");
+  const s = parseStreamJson(stream);
+  assert.equal(s.numTurns, 21);
+  assert.equal(s.durationMs, 236_802);
+  assert.equal(s.costUsd, 0.0282);
+  assert.equal(s.ok, true);
+  assert.equal(s.resultText, "Done: npm test passes.");
+});
+
+test("with several results, any failed one makes the run not ok", () => {
+  const stream = [
+    { type: "result", subtype: "error_max_turns", is_error: true, num_turns: 40, duration_ms: 10, total_cost_usd: 0.2 },
+    { type: "result", subtype: "success", is_error: false, num_turns: 1, duration_ms: 5, total_cost_usd: 0.21 },
+  ].map((e) => JSON.stringify(e)).join("\n");
+  const s = parseStreamJson(stream);
+  assert.equal(s.ok, false);
+  assert.equal(s.subtype, "error_max_turns");
+});

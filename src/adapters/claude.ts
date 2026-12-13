@@ -50,14 +50,14 @@ export type StreamSummary = Omit<AgentResult, "timedOut" | "exitCode" | "stderr"
 /** Summarise a stream-json transcript. Unparseable lines are skipped. */
 export function parseStreamJson(text: string): StreamSummary {
   const toolCalls: ToolCall[] = [];
-  let result: Record<string, unknown> | undefined;
+  const results: Array<Record<string, any>> = [];
 
   for (const line of text.split("\n")) {
     if (!line.trim()) continue;
     let event: any;
     try { event = JSON.parse(line); } catch { continue; }
     // The result event is not always last (a task_summary can follow it).
-    if (event?.type === "result") result = event;
+    if (event?.type === "result") results.push(event);
     const content = event?.type === "assistant" ? event.message?.content : undefined;
     if (Array.isArray(content)) {
       for (const block of content) {
@@ -70,20 +70,29 @@ export function parseStreamJson(text: string): StreamSummary {
     (c) => c.name === "Bash" && typeof (c.input as any)?.command === "string" && isTestCommand((c.input as any).command),
   ).length;
 
-  if (!result) {
+  if (results.length === 0) {
     return { ok: false, subtype: "no_result", costUsd: 0, numTurns: 0, durationMs: 0, testRuns, toolCalls, resultText: "" };
   }
+  // A run can emit several results: when a background task the agent started
+  // ends after its answer, Claude Code wakes it for a follow-up turn. Cost is
+  // cumulative (take the last); turns and time are per result (add them up);
+  // the answer to the task is the first; any failed result fails the run.
   const num = (v: unknown) => (typeof v === "number" && Number.isFinite(v) ? v : 0);
+  const failed = results.find((r) => r.subtype !== "success" || r.is_error === true);
+  const apiError = results.find((r) => r.api_error_status != null)?.api_error_status;
+  const first = results[0];
+  const last = results[results.length - 1];
+  const subtype = (failed ?? last).subtype;
   return {
-    ok: result.subtype === "success" && result.is_error !== true,
-    subtype: typeof result.subtype === "string" ? result.subtype : "unknown",
-    costUsd: num(result.total_cost_usd),
-    numTurns: num(result.num_turns),
-    durationMs: num(result.duration_ms),
+    ok: !failed,
+    subtype: typeof subtype === "string" ? subtype : "unknown",
+    costUsd: num(last.total_cost_usd),
+    numTurns: results.reduce((n, r) => n + num(r.num_turns), 0),
+    durationMs: results.reduce((n, r) => n + num(r.duration_ms), 0),
     testRuns,
     toolCalls,
-    resultText: typeof result.result === "string" ? result.result : "",
-    ...(result.api_error_status != null ? { apiError: String(result.api_error_status) } : {}),
+    resultText: typeof first.result === "string" ? first.result : "",
+    ...(apiError != null ? { apiError: String(apiError) } : {}),
   };
 }
 

@@ -71,12 +71,12 @@
       "adapter": "claude-haiku",
       "startedAt": "2026-12-13T11:32:51.896Z",
       "agent": {
-        "ok": true,
-        "subtype": "success",
+        "ok": false,
+        "subtype": "error_max_turns",
         "timedOut": false,
         "costUsd": 0.05009193999999999,
-        "numTurns": 13,
-        "durationMs": 46682,
+        "numTurns": 26,
+        "durationMs": 319698,
         "testRuns": 7
       },
       "grade": {
@@ -92,7 +92,8 @@
       "transcript": "/Users/olathepavilion/Desktop/proofbook/runs/pilot-tight/resp2-none-2-d7951033.jsonl",
       "knowledgeSha": null,
       "maxTurns": 12,
-      "timeoutSec": 900
+      "timeoutSec": 900,
+      "correction": "2026-12-13: re-parsed from transcript after the multi-result fix (two result events; turns and time were from the follow-up turn only)"
     },
     {
       "runId": "sql-csv-none-3-dfaf2cb0",
