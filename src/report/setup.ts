@@ -82,7 +82,7 @@ export function renderSetup(i: SetupInput): string {
 </head>
 <body>
 <a class="skip" href="#doc">Skip to content</a>
-<header class="docs-top"><a class="brand" href="../">Proofbook</a><nav class="top-links" aria-label="Site"><a href="../#/verdicts">Results</a><a href="./" aria-current="page">Setup</a></nav></header>
+<header class="docs-top"><a class="brand" href="../">Proofbook</a><nav class="top-links" aria-label="Site"><a href="../#/verdicts">Results</a><a href="#doc" aria-current="page">Setup</a></nav></header>
 <div class="docs">
   <nav class="toc" aria-label="On this page"><p>On this page</p>${SECTIONS.map(([id, t]) => `<a href="#${id}">${t}</a>`).join("")}</nav>
   <main class="doc-body" id="doc">
