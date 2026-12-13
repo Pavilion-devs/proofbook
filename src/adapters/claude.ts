@@ -1,5 +1,5 @@
-import { spawn } from "node:child_process";
 import { writeFile } from "node:fs/promises";
+import { execGroup, childEnv } from "../util/exec.ts";
 import type { AgentAdapter, AgentResult, AgentRunOptions, ToolCall } from "./types.ts";
 
 /**
@@ -95,8 +95,6 @@ export interface ClaudeAdapterOptions {
   env?: Record<string, string>;
 }
 
-const KILL_GRACE_MS = 3000;
-
 export function createClaudeAdapter(options: ClaudeAdapterOptions = {}): AgentAdapter {
   const model = options.model ?? "haiku";
   const command = options.command ?? "claude";
@@ -105,55 +103,23 @@ export function createClaudeAdapter(options: ClaudeAdapterOptions = {}): AgentAd
     name: `claude-${model}`,
     knowledgeFile: "CLAUDE.md",
 
-    run(run: AgentRunOptions): Promise<AgentResult> {
+    async run(run: AgentRunOptions): Promise<AgentResult> {
       const args = [
         ...(options.commandArgs ?? []),
         ...buildClaudeArgs({ prompt: run.prompt, model, maxTurns: run.maxTurns, allowedTools: options.allowedTools }),
       ];
-      // Inherit auth and PATH, but never node:test's context marker.
-      const { NODE_TEST_CONTEXT: _ctx, ...baseEnv } = process.env;
-      const env = { ...baseEnv, ...options.env };
-
-      return new Promise((resolve) => {
-        const started = Date.now();
-        // Own process group, so a timeout also kills servers the agent started.
-        const child = spawn(command, args, { cwd: run.cwd, env, stdio: ["ignore", "pipe", "pipe"], detached: true });
-        let stdout = "";
-        let stderr = "";
-        let timedOut = false;
-        child.stdout.setEncoding("utf8").on("data", (d: string) => { stdout += d; });
-        child.stderr.setEncoding("utf8").on("data", (d: string) => { stderr += d; });
-
-        const killGroup = (signal: NodeJS.Signals) => {
-          try { process.kill(-child.pid!, signal); } catch { /* already gone */ }
-        };
-        const timer = setTimeout(() => {
-          timedOut = true;
-          killGroup("SIGTERM");
-          setTimeout(() => killGroup("SIGKILL"), KILL_GRACE_MS).unref();
-        }, run.timeoutSec * 1000);
-
-        let finished = false;
-        // 'error' and 'close' can both fire; settle once.
-        const finish = async (exitCode: number | null) => {
-          if (finished) return;
-          finished = true;
-          clearTimeout(timer);
-          if (run.transcriptPath) await writeFile(run.transcriptPath, stdout);
-          const summary = parseStreamJson(stdout);
-          resolve({
-            ...summary,
-            ok: summary.ok && !timedOut && exitCode === 0,
-            subtype: timedOut ? "timeout" : summary.subtype,
-            durationMs: summary.durationMs || Date.now() - started,
-            timedOut,
-            exitCode,
-            stderr: stderr.slice(-4000),
-          });
-        };
-        child.on("error", (err) => { stderr += String(err); void finish(null); });
-        child.on("close", (code) => { void finish(code); });
-      });
+      const r = await execGroup(command, args, { cwd: run.cwd, env: childEnv(options.env), timeoutMs: run.timeoutSec * 1000 });
+      if (run.transcriptPath) await writeFile(run.transcriptPath, r.stdout);
+      const summary = parseStreamJson(r.stdout);
+      return {
+        ...summary,
+        ok: summary.ok && !r.timedOut && r.exitCode === 0,
+        subtype: r.timedOut ? "timeout" : summary.subtype,
+        durationMs: summary.durationMs || r.elapsedMs,
+        timedOut: r.timedOut,
+        exitCode: r.exitCode,
+        stderr: r.stderr.slice(-4000),
+      };
     },
   };
 }
