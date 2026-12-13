@@ -1380,6 +1380,317 @@
       "knowledgeSha": "cccdbd5b7587",
       "maxTurns": 40,
       "timeoutSec": 900
+    },
+    {
+      "runId": "url-shortener-none-2-68669bbf",
+      "task": "url-shortener",
+      "arm": "none",
+      "rep": 2,
+      "adapter": "claude-haiku",
+      "startedAt": "2026-12-13T13:11:56.552Z",
+      "agent": {
+        "ok": true,
+        "subtype": "success",
+        "timedOut": false,
+        "costUsd": 0.02120538,
+        "numTurns": 13,
+        "durationMs": 73366,
+        "testRuns": 2
+      },
+      "grade": {
+        "passed": true,
+        "total": 11,
+        "passedTests": 11,
+        "failedTests": 0,
+        "exitCode": 0,
+        "timedOut": false,
+        "elapsedMs": 188,
+        "outputTail": "TAP version 13\n# (node:65899) ExperimentalWarning: SQLite is an experimental feature and might change at any time\n# (Use `node --trace-warnings ...` to show where the warning was created)\n# Subtest: creates a link with a custom slug and reads it back\nok 1 - creates a link with a custom slug and reads it back\n  ---\n  duration_ms: 35.293125\n  type: 'test'\n  ...\n# Subtest: generates a 7-character alphanumeric slug when none is given\nok 2 - generates a 7-character alphanumeric slug when none is given\n  ---\n  duration_ms: 11.231792\n  type: 'test'\n  ...\n# Subtest: redirects with 302 and counts visits\nok 3 - redirects with 302 and counts visits\n  ---\n  duration_ms: 10.829375\n  type: 'test'\n  ...\n# Subtest: unknown slugs are 404 with a JSON error\nok 4 - unknown slugs are 404 with a JSON error\n  ---\n  duration_ms: 3.774708\n  type: 'test'\n  ...\n# Subtest: rejects invalid urls with 400\nok 5 - rejects invalid urls with 400\n  ---\n  duration_ms: 6.121125\n  type: 'test'\n  ...\n# Subtest: rejects invalid slugs with 400\nok 6 - rejects invalid slugs with 400\n  ---\n  duration_ms: 6.59925\n  type: 'test'\n  ...\n# Subtest: a body that is not valid JSON gets a 400 JSON error\nok 7 - a body that is not valid JSON gets a 400 JSON error\n  ---\n  duration_ms: 1.768833\n  type: 'test'\n  ...\n# Subtest: a slug already in use is 409\nok 8 - a slug already in use is 409\n  ---\n  duration_ms: 2.857416\n  type: 'test'\n  ...\n# Subtest: deletes a link with 204 and no body\nok 9 - deletes a link with 204 and no body\n  ---\n  duration_ms: 3.846375\n  type: 'test'\n  ...\n# Subtest: links and visit counts persist in the SQLite file across apps\nok 10 - links and visit counts persist in the SQLite file across apps\n  ---\n  duration_ms: 5.817417\n  type: 'test'\n  ...\n# Subtest: separate database files are separate\nok 11 - separate database files are separate\n  ---\n  duration_ms: 2.972875\n  type: 'test'\n  ...\n1..11\n# tests 11\n# suites 0\n# pass 11\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 161.060792\n"
+      },
+      "transcript": "/Users/olathepavilion/Desktop/proofbook/runs/url-shortener-none-2-68669bbf.jsonl",
+      "knowledgeSha": null,
+      "maxTurns": 40,
+      "timeoutSec": 900
+    },
+    {
+      "runId": "url-shortener-none-1-79dde07a",
+      "task": "url-shortener",
+      "arm": "none",
+      "rep": 1,
+      "adapter": "claude-haiku",
+      "startedAt": "2026-12-13T13:11:56.551Z",
+      "agent": {
+        "ok": true,
+        "subtype": "success",
+        "timedOut": false,
+        "costUsd": 0.021899329999999995,
+        "numTurns": 13,
+        "durationMs": 78889,
+        "testRuns": 4
+      },
+      "grade": {
+        "passed": true,
+        "total": 11,
+        "passedTests": 11,
+        "failedTests": 0,
+        "exitCode": 0,
+        "timedOut": false,
+        "elapsedMs": 184,
+        "outputTail": "TAP version 13\n# (node:66418) ExperimentalWarning: SQLite is an experimental feature and might change at any time\n# (Use `node --trace-warnings ...` to show where the warning was created)\n# Subtest: creates a link with a custom slug and reads it back\nok 1 - creates a link with a custom slug and reads it back\n  ---\n  duration_ms: 27.319458\n  type: 'test'\n  ...\n# Subtest: generates a 7-character alphanumeric slug when none is given\nok 2 - generates a 7-character alphanumeric slug when none is given\n  ---\n  duration_ms: 12.230833\n  type: 'test'\n  ...\n# Subtest: redirects with 302 and counts visits\nok 3 - redirects with 302 and counts visits\n  ---\n  duration_ms: 9.758584\n  type: 'test'\n  ...\n# Subtest: unknown slugs are 404 with a JSON error\nok 4 - unknown slugs are 404 with a JSON error\n  ---\n  duration_ms: 3.768792\n  type: 'test'\n  ...\n# Subtest: rejects invalid urls with 400\nok 5 - rejects invalid urls with 400\n  ---\n  duration_ms: 6.446791\n  type: 'test'\n  ...\n# Subtest: rejects invalid slugs with 400\nok 6 - rejects invalid slugs with 400\n  ---\n  duration_ms: 6.269375\n  type: 'test'\n  ...\n# Subtest: a body that is not valid JSON gets a 400 JSON error\nok 7 - a body that is not valid JSON gets a 400 JSON error\n  ---\n  duration_ms: 1.869459\n  type: 'test'\n  ...\n# Subtest: a slug already in use is 409\nok 8 - a slug already in use is 409\n  ---\n  duration_ms: 2.784708\n  type: 'test'\n  ...\n# Subtest: deletes a link with 204 and no body\nok 9 - deletes a link with 204 and no body\n  ---\n  duration_ms: 3.739542\n  type: 'test'\n  ...\n# Subtest: links and visit counts persist in the SQLite file across apps\nok 10 - links and visit counts persist in the SQLite file across apps\n  ---\n  duration_ms: 5.948583\n  type: 'test'\n  ...\n# Subtest: separate database files are separate\nok 11 - separate database files are separate\n  ---\n  duration_ms: 2.830542\n  type: 'test'\n  ...\n1..11\n# tests 11\n# suites 0\n# pass 11\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 156.267\n"
+      },
+      "transcript": "/Users/olathepavilion/Desktop/proofbook/runs/url-shortener-none-1-79dde07a.jsonl",
+      "knowledgeSha": null,
+      "maxTurns": 40,
+      "timeoutSec": 900
+    },
+    {
+      "runId": "url-shortener-newtv-1-a6627ec9",
+      "task": "url-shortener",
+      "arm": "newtv",
+      "rep": 1,
+      "adapter": "claude-haiku",
+      "startedAt": "2026-12-13T13:11:56.552Z",
+      "agent": {
+        "ok": true,
+        "subtype": "success",
+        "timedOut": false,
+        "costUsd": 0.023987930000000008,
+        "numTurns": 15,
+        "durationMs": 89042,
+        "testRuns": 5
+      },
+      "grade": {
+        "passed": true,
+        "total": 11,
+        "passedTests": 11,
+        "failedTests": 0,
+        "exitCode": 0,
+        "timedOut": false,
+        "elapsedMs": 176,
+        "outputTail": "TAP version 13\n# (node:66934) ExperimentalWarning: SQLite is an experimental feature and might change at any time\n# (Use `node --trace-warnings ...` to show where the warning was created)\n# Subtest: creates a link with a custom slug and reads it back\nok 1 - creates a link with a custom slug and reads it back\n  ---\n  duration_ms: 26.365333\n  type: 'test'\n  ...\n# Subtest: generates a 7-character alphanumeric slug when none is given\nok 2 - generates a 7-character alphanumeric slug when none is given\n  ---\n  duration_ms: 9.281708\n  type: 'test'\n  ...\n# Subtest: redirects with 302 and counts visits\nok 3 - redirects with 302 and counts visits\n  ---\n  duration_ms: 9.616834\n  type: 'test'\n  ...\n# Subtest: unknown slugs are 404 with a JSON error\nok 4 - unknown slugs are 404 with a JSON error\n  ---\n  duration_ms: 3.244084\n  type: 'test'\n  ...\n# Subtest: rejects invalid urls with 400\nok 5 - rejects invalid urls with 400\n  ---\n  duration_ms: 5.509417\n  type: 'test'\n  ...\n# Subtest: rejects invalid slugs with 400\nok 6 - rejects invalid slugs with 400\n  ---\n  duration_ms: 5.680333\n  type: 'test'\n  ...\n# Subtest: a body that is not valid JSON gets a 400 JSON error\nok 7 - a body that is not valid JSON gets a 400 JSON error\n  ---\n  duration_ms: 1.6125\n  type: 'test'\n  ...\n# Subtest: a slug already in use is 409\nok 8 - a slug already in use is 409\n  ---\n  duration_ms: 2.398416\n  type: 'test'\n  ...\n# Subtest: deletes a link with 204 and no body\nok 9 - deletes a link with 204 and no body\n  ---\n  duration_ms: 3.448791\n  type: 'test'\n  ...\n# Subtest: links and visit counts persist in the SQLite file across apps\nok 10 - links and visit counts persist in the SQLite file across apps\n  ---\n  duration_ms: 5.285625\n  type: 'test'\n  ...\n# Subtest: separate database files are separate\nok 11 - separate database files are separate\n  ---\n  duration_ms: 2.774084\n  type: 'test'\n  ...\n1..11\n# tests 11\n# suites 0\n# pass 11\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 140.526166\n"
+      },
+      "transcript": "/Users/olathepavilion/Desktop/proofbook/runs/url-shortener-newtv-1-a6627ec9.jsonl",
+      "knowledgeSha": "b63fd6358190",
+      "maxTurns": 40,
+      "timeoutSec": 900
+    },
+    {
+      "runId": "url-shortener-newtv-2-162479b8",
+      "task": "url-shortener",
+      "arm": "newtv",
+      "rep": 2,
+      "adapter": "claude-haiku",
+      "startedAt": "2026-12-13T13:11:56.552Z",
+      "agent": {
+        "ok": true,
+        "subtype": "success",
+        "timedOut": false,
+        "costUsd": 0.02759186999999999,
+        "numTurns": 17,
+        "durationMs": 104455,
+        "testRuns": 6
+      },
+      "grade": {
+        "passed": true,
+        "total": 11,
+        "passedTests": 11,
+        "failedTests": 0,
+        "exitCode": 0,
+        "timedOut": false,
+        "elapsedMs": 199,
+        "outputTail": "TAP version 13\n# (node:67433) ExperimentalWarning: SQLite is an experimental feature and might change at any time\n# (Use `node --trace-warnings ...` to show where the warning was created)\n# Subtest: creates a link with a custom slug and reads it back\nok 1 - creates a link with a custom slug and reads it back\n  ---\n  duration_ms: 27.448208\n  type: 'test'\n  ...\n# Subtest: generates a 7-character alphanumeric slug when none is given\nok 2 - generates a 7-character alphanumeric slug when none is given\n  ---\n  duration_ms: 9.249416\n  type: 'test'\n  ...\n# Subtest: redirects with 302 and counts visits\nok 3 - redirects with 302 and counts visits\n  ---\n  duration_ms: 9.555584\n  type: 'test'\n  ...\n# Subtest: unknown slugs are 404 with a JSON error\nok 4 - unknown slugs are 404 with a JSON error\n  ---\n  duration_ms: 2.994\n  type: 'test'\n  ...\n# Subtest: rejects invalid urls with 400\nok 5 - rejects invalid urls with 400\n  ---\n  duration_ms: 5.376333\n  type: 'test'\n  ...\n# Subtest: rejects invalid slugs with 400\nok 6 - rejects invalid slugs with 400\n  ---\n  duration_ms: 5.774708\n  type: 'test'\n  ...\n# Subtest: a body that is not valid JSON gets a 400 JSON error\nok 7 - a body that is not valid JSON gets a 400 JSON error\n  ---\n  duration_ms: 1.656292\n  type: 'test'\n  ...\n# Subtest: a slug already in use is 409\nok 8 - a slug already in use is 409\n  ---\n  duration_ms: 2.315333\n  type: 'test'\n  ...\n# Subtest: deletes a link with 204 and no body\nok 9 - deletes a link with 204 and no body\n  ---\n  duration_ms: 3.248083\n  type: 'test'\n  ...\n# Subtest: links and visit counts persist in the SQLite file across apps\nok 10 - links and visit counts persist in the SQLite file across apps\n  ---\n  duration_ms: 4.928208\n  type: 'test'\n  ...\n# Subtest: separate database files are separate\nok 11 - separate database files are separate\n  ---\n  duration_ms: 2.303917\n  type: 'test'\n  ...\n1..11\n# tests 11\n# suites 0\n# pass 11\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 161.556833\n"
+      },
+      "transcript": "/Users/olathepavilion/Desktop/proofbook/runs/url-shortener-newtv-2-162479b8.jsonl",
+      "knowledgeSha": "b63fd6358190",
+      "maxTurns": 40,
+      "timeoutSec": 900
+    },
+    {
+      "runId": "url-shortener-none-3-29ba20d4",
+      "task": "url-shortener",
+      "arm": "none",
+      "rep": 3,
+      "adapter": "claude-haiku",
+      "startedAt": "2026-12-13T13:13:11.250Z",
+      "agent": {
+        "ok": true,
+        "subtype": "success",
+        "timedOut": false,
+        "costUsd": 0.021093980000000002,
+        "numTurns": 13,
+        "durationMs": 68570,
+        "testRuns": 4
+      },
+      "grade": {
+        "passed": true,
+        "total": 11,
+        "passedTests": 11,
+        "failedTests": 0,
+        "exitCode": 0,
+        "timedOut": false,
+        "elapsedMs": 180,
+        "outputTail": "TAP version 13\n# (node:67972) ExperimentalWarning: SQLite is an experimental feature and might change at any time\n# (Use `node --trace-warnings ...` to show where the warning was created)\n# Subtest: creates a link with a custom slug and reads it back\nok 1 - creates a link with a custom slug and reads it back\n  ---\n  duration_ms: 26.306\n  type: 'test'\n  ...\n# Subtest: generates a 7-character alphanumeric slug when none is given\nok 2 - generates a 7-character alphanumeric slug when none is given\n  ---\n  duration_ms: 9.0805\n  type: 'test'\n  ...\n# Subtest: redirects with 302 and counts visits\nok 3 - redirects with 302 and counts visits\n  ---\n  duration_ms: 10.005625\n  type: 'test'\n  ...\n# Subtest: unknown slugs are 404 with a JSON error\nok 4 - unknown slugs are 404 with a JSON error\n  ---\n  duration_ms: 3.273792\n  type: 'test'\n  ...\n# Subtest: rejects invalid urls with 400\nok 5 - rejects invalid urls with 400\n  ---\n  duration_ms: 5.438291\n  type: 'test'\n  ...\n# Subtest: rejects invalid slugs with 400\nok 6 - rejects invalid slugs with 400\n  ---\n  duration_ms: 5.94725\n  type: 'test'\n  ...\n# Subtest: a body that is not valid JSON gets a 400 JSON error\nok 7 - a body that is not valid JSON gets a 400 JSON error\n  ---\n  duration_ms: 1.77475\n  type: 'test'\n  ...\n# Subtest: a slug already in use is 409\nok 8 - a slug already in use is 409\n  ---\n  duration_ms: 2.577833\n  type: 'test'\n  ...\n# Subtest: deletes a link with 204 and no body\nok 9 - deletes a link with 204 and no body\n  ---\n  duration_ms: 3.686209\n  type: 'test'\n  ...\n# Subtest: links and visit counts persist in the SQLite file across apps\nok 10 - links and visit counts persist in the SQLite file across apps\n  ---\n  duration_ms: 5.143833\n  type: 'test'\n  ...\n# Subtest: separate database files are separate\nok 11 - separate database files are separate\n  ---\n  duration_ms: 3.261292\n  type: 'test'\n  ...\n1..11\n# tests 11\n# suites 0\n# pass 11\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 142.307125\n"
+      },
+      "transcript": "/Users/olathepavilion/Desktop/proofbook/runs/url-shortener-none-3-29ba20d4.jsonl",
+      "knowledgeSha": null,
+      "maxTurns": 40,
+      "timeoutSec": 900
+    },
+    {
+      "runId": "url-shortener-newtv-3-9ffaca66",
+      "task": "url-shortener",
+      "arm": "newtv",
+      "rep": 3,
+      "adapter": "claude-haiku",
+      "startedAt": "2026-12-13T13:13:16.880Z",
+      "agent": {
+        "ok": true,
+        "subtype": "success",
+        "timedOut": false,
+        "costUsd": 0.02854,
+        "numTurns": 21,
+        "durationMs": 102150,
+        "testRuns": 2
+      },
+      "grade": {
+        "passed": true,
+        "total": 11,
+        "passedTests": 11,
+        "failedTests": 0,
+        "exitCode": 0,
+        "timedOut": false,
+        "elapsedMs": 202,
+        "outputTail": "TAP version 13\n# (node:68591) ExperimentalWarning: SQLite is an experimental feature and might change at any time\n# (Use `node --trace-warnings ...` to show where the warning was created)\n# Subtest: creates a link with a custom slug and reads it back\nok 1 - creates a link with a custom slug and reads it back\n  ---\n  duration_ms: 23.361\n  type: 'test'\n  ...\n# Subtest: generates a 7-character alphanumeric slug when none is given\nok 2 - generates a 7-character alphanumeric slug when none is given\n  ---\n  duration_ms: 9.867042\n  type: 'test'\n  ...\n# Subtest: redirects with 302 and counts visits\nok 3 - redirects with 302 and counts visits\n  ---\n  duration_ms: 6.703208\n  type: 'test'\n  ...\n# Subtest: unknown slugs are 404 with a JSON error\nok 4 - unknown slugs are 404 with a JSON error\n  ---\n  duration_ms: 4.9695\n  type: 'test'\n  ...\n# Subtest: rejects invalid urls with 400\nok 5 - rejects invalid urls with 400\n  ---\n  duration_ms: 5.63025\n  type: 'test'\n  ...\n# Subtest: rejects invalid slugs with 400\nok 6 - rejects invalid slugs with 400\n  ---\n  duration_ms: 5.745541\n  type: 'test'\n  ...\n# Subtest: a body that is not valid JSON gets a 400 JSON error\nok 7 - a body that is not valid JSON gets a 400 JSON error\n  ---\n  duration_ms: 1.965209\n  type: 'test'\n  ...\n# Subtest: a slug already in use is 409\nok 8 - a slug already in use is 409\n  ---\n  duration_ms: 3.239542\n  type: 'test'\n  ...\n# Subtest: deletes a link with 204 and no body\nok 9 - deletes a link with 204 and no body\n  ---\n  duration_ms: 3.367125\n  type: 'test'\n  ...\n# Subtest: links and visit counts persist in the SQLite file across apps\nok 10 - links and visit counts persist in the SQLite file across apps\n  ---\n  duration_ms: 4.920375\n  type: 'test'\n  ...\n# Subtest: separate database files are separate\nok 11 - separate database files are separate\n  ---\n  duration_ms: 3.045334\n  type: 'test'\n  ...\n1..11\n# tests 11\n# suites 0\n# pass 11\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 167.051833\n"
+      },
+      "transcript": "/Users/olathepavilion/Desktop/proofbook/runs/url-shortener-newtv-3-9ffaca66.jsonl",
+      "knowledgeSha": "b63fd6358190",
+      "maxTurns": 40,
+      "timeoutSec": 900
+    },
+    {
+      "runId": "url-shortener-none-4-80c3d00c",
+      "task": "url-shortener",
+      "arm": "none",
+      "rep": 4,
+      "adapter": "claude-haiku",
+      "startedAt": "2026-12-13T13:13:26.931Z",
+      "agent": {
+        "ok": true,
+        "subtype": "success",
+        "timedOut": false,
+        "costUsd": 0.028861930000000004,
+        "numTurns": 18,
+        "durationMs": 97848,
+        "testRuns": 6
+      },
+      "grade": {
+        "passed": true,
+        "total": 11,
+        "passedTests": 11,
+        "failedTests": 0,
+        "exitCode": 0,
+        "timedOut": false,
+        "elapsedMs": 173,
+        "outputTail": "TAP version 13\n# (node:69075) ExperimentalWarning: SQLite is an experimental feature and might change at any time\n# (Use `node --trace-warnings ...` to show where the warning was created)\n# Subtest: creates a link with a custom slug and reads it back\nok 1 - creates a link with a custom slug and reads it back\n  ---\n  duration_ms: 27.98725\n  type: 'test'\n  ...\n# Subtest: generates a 7-character alphanumeric slug when none is given\nok 2 - generates a 7-character alphanumeric slug when none is given\n  ---\n  duration_ms: 9.192125\n  type: 'test'\n  ...\n# Subtest: redirects with 302 and counts visits\nok 3 - redirects with 302 and counts visits\n  ---\n  duration_ms: 10.193334\n  type: 'test'\n  ...\n# Subtest: unknown slugs are 404 with a JSON error\nok 4 - unknown slugs are 404 with a JSON error\n  ---\n  duration_ms: 3.103083\n  type: 'test'\n  ...\n# Subtest: rejects invalid urls with 400\nok 5 - rejects invalid urls with 400\n  ---\n  duration_ms: 6.770708\n  type: 'test'\n  ...\n# Subtest: rejects invalid slugs with 400\nok 6 - rejects invalid slugs with 400\n  ---\n  duration_ms: 5.854833\n  type: 'test'\n  ...\n# Subtest: a body that is not valid JSON gets a 400 JSON error\nok 7 - a body that is not valid JSON gets a 400 JSON error\n  ---\n  duration_ms: 1.967833\n  type: 'test'\n  ...\n# Subtest: a slug already in use is 409\nok 8 - a slug already in use is 409\n  ---\n  duration_ms: 3.433042\n  type: 'test'\n  ...\n# Subtest: deletes a link with 204 and no body\nok 9 - deletes a link with 204 and no body\n  ---\n  duration_ms: 4.363208\n  type: 'test'\n  ...\n# Subtest: links and visit counts persist in the SQLite file across apps\nok 10 - links and visit counts persist in the SQLite file across apps\n  ---\n  duration_ms: 6.027791\n  type: 'test'\n  ...\n# Subtest: separate database files are separate\nok 11 - separate database files are separate\n  ---\n  duration_ms: 2.779083\n  type: 'test'\n  ...\n1..11\n# tests 11\n# suites 0\n# pass 11\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 146.644583\n"
+      },
+      "transcript": "/Users/olathepavilion/Desktop/proofbook/runs/url-shortener-none-4-80c3d00c.jsonl",
+      "knowledgeSha": null,
+      "maxTurns": 40,
+      "timeoutSec": 900
+    },
+    {
+      "runId": "url-shortener-newtv-4-9fc622a9",
+      "task": "url-shortener",
+      "arm": "newtv",
+      "rep": 4,
+      "adapter": "claude-haiku",
+      "startedAt": "2026-12-13T13:13:42.339Z",
+      "agent": {
+        "ok": true,
+        "subtype": "success",
+        "timedOut": false,
+        "costUsd": 0.02712407,
+        "numTurns": 19,
+        "durationMs": 112187,
+        "testRuns": 4
+      },
+      "grade": {
+        "passed": true,
+        "total": 11,
+        "passedTests": 11,
+        "failedTests": 0,
+        "exitCode": 0,
+        "timedOut": false,
+        "elapsedMs": 175,
+        "outputTail": "TAP version 13\n# (node:69163) ExperimentalWarning: SQLite is an experimental feature and might change at any time\n# (Use `node --trace-warnings ...` to show where the warning was created)\n# Subtest: creates a link with a custom slug and reads it back\nok 1 - creates a link with a custom slug and reads it back\n  ---\n  duration_ms: 26.203833\n  type: 'test'\n  ...\n# Subtest: generates a 7-character alphanumeric slug when none is given\nok 2 - generates a 7-character alphanumeric slug when none is given\n  ---\n  duration_ms: 9.680083\n  type: 'test'\n  ...\n# Subtest: redirects with 302 and counts visits\nok 3 - redirects with 302 and counts visits\n  ---\n  duration_ms: 9.872208\n  type: 'test'\n  ...\n# Subtest: unknown slugs are 404 with a JSON error\nok 4 - unknown slugs are 404 with a JSON error\n  ---\n  duration_ms: 2.827584\n  type: 'test'\n  ...\n# Subtest: rejects invalid urls with 400\nok 5 - rejects invalid urls with 400\n  ---\n  duration_ms: 5.431584\n  type: 'test'\n  ...\n# Subtest: rejects invalid slugs with 400\nok 6 - rejects invalid slugs with 400\n  ---\n  duration_ms: 5.602791\n  type: 'test'\n  ...\n# Subtest: a body that is not valid JSON gets a 400 JSON error\nok 7 - a body that is not valid JSON gets a 400 JSON error\n  ---\n  duration_ms: 1.54975\n  type: 'test'\n  ...\n# Subtest: a slug already in use is 409\nok 8 - a slug already in use is 409\n  ---\n  duration_ms: 2.330167\n  type: 'test'\n  ...\n# Subtest: deletes a link with 204 and no body\nok 9 - deletes a link with 204 and no body\n  ---\n  duration_ms: 2.958458\n  type: 'test'\n  ...\n# Subtest: links and visit counts persist in the SQLite file across apps\nok 10 - links and visit counts persist in the SQLite file across apps\n  ---\n  duration_ms: 4.859375\n  type: 'test'\n  ...\n# Subtest: separate database files are separate\nok 11 - separate database files are separate\n  ---\n  duration_ms: 2.473041\n  type: 'test'\n  ...\n1..11\n# tests 11\n# suites 0\n# pass 11\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 138.546583\n"
+      },
+      "transcript": "/Users/olathepavilion/Desktop/proofbook/runs/url-shortener-newtv-4-9fc622a9.jsonl",
+      "knowledgeSha": "b63fd6358190",
+      "maxTurns": 40,
+      "timeoutSec": 900
+    },
+    {
+      "runId": "url-shortener-newtv-5-25212e7c",
+      "task": "url-shortener",
+      "arm": "newtv",
+      "rep": 5,
+      "adapter": "claude-haiku",
+      "startedAt": "2026-12-13T13:15:00.146Z",
+      "agent": {
+        "ok": true,
+        "subtype": "success",
+        "timedOut": false,
+        "costUsd": 0.029424560000000002,
+        "numTurns": 24,
+        "durationMs": 102041,
+        "testRuns": 5
+      },
+      "grade": {
+        "passed": true,
+        "total": 11,
+        "passedTests": 11,
+        "failedTests": 0,
+        "exitCode": 0,
+        "timedOut": false,
+        "elapsedMs": 207,
+        "outputTail": "TAP version 13\n# (node:69298) ExperimentalWarning: SQLite is an experimental feature and might change at any time\n# (Use `node --trace-warnings ...` to show where the warning was created)\n# Subtest: creates a link with a custom slug and reads it back\nok 1 - creates a link with a custom slug and reads it back\n  ---\n  duration_ms: 26.762125\n  type: 'test'\n  ...\n# Subtest: generates a 7-character alphanumeric slug when none is given\nok 2 - generates a 7-character alphanumeric slug when none is given\n  ---\n  duration_ms: 9.050334\n  type: 'test'\n  ...\n# Subtest: redirects with 302 and counts visits\nok 3 - redirects with 302 and counts visits\n  ---\n  duration_ms: 9.523625\n  type: 'test'\n  ...\n# Subtest: unknown slugs are 404 with a JSON error\nok 4 - unknown slugs are 404 with a JSON error\n  ---\n  duration_ms: 2.839958\n  type: 'test'\n  ...\n# Subtest: rejects invalid urls with 400\nok 5 - rejects invalid urls with 400\n  ---\n  duration_ms: 5.674334\n  type: 'test'\n  ...\n# Subtest: rejects invalid slugs with 400\nok 6 - rejects invalid slugs with 400\n  ---\n  duration_ms: 6.373875\n  type: 'test'\n  ...\n# Subtest: a body that is not valid JSON gets a 400 JSON error\nok 7 - a body that is not valid JSON gets a 400 JSON error\n  ---\n  duration_ms: 1.8025\n  type: 'test'\n  ...\n# Subtest: a slug already in use is 409\nok 8 - a slug already in use is 409\n  ---\n  duration_ms: 3.027834\n  type: 'test'\n  ...\n# Subtest: deletes a link with 204 and no body\nok 9 - deletes a link with 204 and no body\n  ---\n  duration_ms: 6.451625\n  type: 'test'\n  ...\n# Subtest: links and visit counts persist in the SQLite file across apps\nok 10 - links and visit counts persist in the SQLite file across apps\n  ---\n  duration_ms: 13.509458\n  type: 'test'\n  ...\n# Subtest: separate database files are separate\nok 11 - separate database files are separate\n  ---\n  duration_ms: 6.029459\n  type: 'test'\n  ...\n1..11\n# tests 11\n# suites 0\n# pass 11\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 170.32525\n"
+      },
+      "transcript": "/Users/olathepavilion/Desktop/proofbook/runs/url-shortener-newtv-5-25212e7c.jsonl",
+      "knowledgeSha": "b63fd6358190",
+      "maxTurns": 40,
+      "timeoutSec": 900
+    },
+    {
+      "runId": "url-shortener-none-5-c60107ab",
+      "task": "url-shortener",
+      "arm": "none",
+      "rep": 5,
+      "adapter": "claude-haiku",
+      "startedAt": "2026-12-13T13:14:21.004Z",
+      "agent": {
+        "ok": true,
+        "subtype": "success",
+        "timedOut": false,
+        "costUsd": 0.02820462,
+        "numTurns": 21,
+        "durationMs": 236802,
+        "testRuns": 6
+      },
+      "grade": {
+        "passed": true,
+        "total": 11,
+        "passedTests": 11,
+        "failedTests": 0,
+        "exitCode": 0,
+        "timedOut": false,
+        "elapsedMs": 180,
+        "outputTail": "TAP version 13\n# (node:69395) ExperimentalWarning: SQLite is an experimental feature and might change at any time\n# (Use `node --trace-warnings ...` to show where the warning was created)\n# Subtest: creates a link with a custom slug and reads it back\nok 1 - creates a link with a custom slug and reads it back\n  ---\n  duration_ms: 27.297916\n  type: 'test'\n  ...\n# Subtest: generates a 7-character alphanumeric slug when none is given\nok 2 - generates a 7-character alphanumeric slug when none is given\n  ---\n  duration_ms: 9.414\n  type: 'test'\n  ...\n# Subtest: redirects with 302 and counts visits\nok 3 - redirects with 302 and counts visits\n  ---\n  duration_ms: 9.247167\n  type: 'test'\n  ...\n# Subtest: unknown slugs are 404 with a JSON error\nok 4 - unknown slugs are 404 with a JSON error\n  ---\n  duration_ms: 2.935916\n  type: 'test'\n  ...\n# Subtest: rejects invalid urls with 400\nok 5 - rejects invalid urls with 400\n  ---\n  duration_ms: 5.387333\n  type: 'test'\n  ...\n# Subtest: rejects invalid slugs with 400\nok 6 - rejects invalid slugs with 400\n  ---\n  duration_ms: 5.653208\n  type: 'test'\n  ...\n# Subtest: a body that is not valid JSON gets a 400 JSON error\nok 7 - a body that is not valid JSON gets a 400 JSON error\n  ---\n  duration_ms: 1.895375\n  type: 'test'\n  ...\n# Subtest: a slug already in use is 409\nok 8 - a slug already in use is 409\n  ---\n  duration_ms: 2.623\n  type: 'test'\n  ...\n# Subtest: deletes a link with 204 and no body\nok 9 - deletes a link with 204 and no body\n  ---\n  duration_ms: 3.123709\n  type: 'test'\n  ...\n# Subtest: links and visit counts persist in the SQLite file across apps\nok 10 - links and visit counts persist in the SQLite file across apps\n  ---\n  duration_ms: 5.106833\n  type: 'test'\n  ...\n# Subtest: separate database files are separate\nok 11 - separate database files are separate\n  ---\n  duration_ms: 2.351334\n  type: 'test'\n  ...\n1..11\n# tests 11\n# suites 0\n# pass 11\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 143.21625\n"
+      },
+      "transcript": "/Users/olathepavilion/Desktop/proofbook/runs/url-shortener-none-5-c60107ab.jsonl",
+      "knowledgeSha": null,
+      "maxTurns": 40,
+      "timeoutSec": 900,
+      "correction": "2026-12-13: re-parsed from transcript after the multi-result fix (two result events; turns and time were from the follow-up turn only)"
     }
   ]
 }
