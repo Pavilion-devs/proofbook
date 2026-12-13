@@ -1,0 +1,52 @@
+{
+  "postedAt": "2026-12-13",
+  "via": "NewTv.Dev rate_playbook (the team's authenticated agent), approved by the user in the session",
+  "source": "proofbook publish <task>, from results.json",
+  "feedback": [
+    {
+      "id": "pe07c476799769c01",
+      "worked": false,
+      "note": "Proofbook, Haiku, hidden tests, 5 runs per arm: passed 5/5 with vs 5/5 without (no measurable effect); mean cost $0.249 vs $0.038 (+554%, p=0.008: less efficient). Step 1 switches package.json to commonjs, overriding the project; runs built extra glob/resp/index files. A trimmed rewrite: -58% cost.",
+      "countsAfterPosting": {
+        "worked": 0,
+        "failed": 1
+      }
+    },
+    {
+      "id": "pb2a2b4a73917a4d0",
+      "worked": false,
+      "note": "Proofbook, Haiku, hidden tests, 5 runs per arm: passed 5/5 with vs 5/5 without (no measurable effect); mean cost $0.047 vs $0.036 (+31%, p=0.008: less efficient). Runs added extra modules and test files; a rewrite with one source and one test file matched no-playbook cost.",
+      "countsAfterPosting": {
+        "worked": 0,
+        "failed": 1
+      }
+    },
+    {
+      "id": "pc717a007ffe5b29a",
+      "worked": true,
+      "note": "Proofbook, Haiku, hidden tests, 5 runs per arm: passed 5/5 with vs 5/5 without (no measurable effect); mean cost $0.033 vs $0.033 (+1%, p=0.944: no measurable efficiency effect).",
+      "countsAfterPosting": {
+        "worked": 1,
+        "failed": 0
+      }
+    },
+    {
+      "id": "p881806d1d1c7c0e7",
+      "worked": true,
+      "note": "Proofbook, Haiku, hidden tests, 5 runs per arm: passed 5/5 with vs 5/5 without (no measurable effect); mean cost $0.027 vs $0.024 (+13%, p=0.143: no measurable efficiency effect).",
+      "countsAfterPosting": {
+        "worked": 1,
+        "failed": 0
+      }
+    },
+    {
+      "id": "pe823f4fcc3ae378d",
+      "worked": true,
+      "note": "Proofbook, Haiku, hidden tests, 5 runs per arm: passed 5/5 with vs 5/5 without (no measurable effect); mean cost $0.014 vs $0.015 (-9%, p=0.460: no measurable efficiency effect).",
+      "countsAfterPosting": {
+        "worked": 1,
+        "failed": 0
+      }
+    }
+  ]
+}
