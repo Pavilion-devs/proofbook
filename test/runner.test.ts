@@ -5,7 +5,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { runPool } from "../src/runner/pool.ts";
 import { runExperiment, interleave } from "../src/runner/run.ts";
-import { resolveKnowledge } from "../src/knowledge/resolve.ts";
+import { resolveKnowledge, knowledgeSha } from "../src/knowledge/resolve.ts";
 import { loadTaskPack } from "../src/tasks/pack.ts";
 import type { AgentAdapter, AgentResult } from "../src/adapters/types.ts";
 import { makeTree, removeTree, packFiles } from "./helpers.ts";
@@ -77,11 +77,11 @@ async function withExperiment(fn: (ctx: { pack: Awaited<ReturnType<typeof setupP
 
 test("knowledge resolves from none, a pack name, or a file path", async () => {
   await withExperiment(async ({ pack, out }) => {
-    assert.deepEqual(await resolveKnowledge("none", pack), { label: "none", text: null });
-    assert.deepEqual(await resolveKnowledge("rule", pack), { label: "rule", text: "Use the SECRET technique." });
+    assert.deepEqual(await resolveKnowledge("none", pack), { label: "none", text: null, sha: null });
+    assert.deepEqual(await resolveKnowledge("rule", pack), { label: "rule", text: "Use the SECRET technique.", sha: knowledgeSha("Use the SECRET technique.") });
     const file = join(out, "MY.md");
     await writeFile(file, "hello");
-    assert.deepEqual(await resolveKnowledge(file, pack), { label: "MY.md", text: "hello" });
+    assert.deepEqual(await resolveKnowledge(file, pack), { label: "MY.md", text: "hello", sha: knowledgeSha("hello") });
     await assert.rejects(resolveKnowledge("nope", pack), /Unknown knowledge source "nope"/);
   });
 });
@@ -131,5 +131,17 @@ test("an adapter error is recorded as a failed run, not thrown", async () => {
       assert.equal(r.grade.passed, false);
       assert.match(r.error ?? "", /rate limited/);
     }
+  });
+});
+
+test("each run records the hash of the knowledge it was given", async () => {
+  await withExperiment(async ({ pack, out }) => {
+    const arms = [await resolveKnowledge("none", pack), await resolveKnowledge("rule", pack)];
+    const runs = await runExperiment({
+      pack, adapter: fakeAdapter([]), reps: 1, concurrency: 2, arms,
+      resultsPath: join(out, "results.json"), runsDir: join(out, "runs"),
+    });
+    assert.equal(runs.find((r) => r.arm === "none")!.knowledgeSha, null);
+    assert.equal(runs.find((r) => r.arm === "rule")!.knowledgeSha, arms[1].sha);
   });
 });

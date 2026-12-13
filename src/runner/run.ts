@@ -21,6 +21,8 @@ export interface RunRecord {
   };
   grade: Omit<GradeResult, "outputTail"> & { outputTail: string };
   transcript: string;
+  /** Hash of the knowledge text this run got (null = no knowledge file). */
+  knowledgeSha: string | null;
   error?: string;
 }
 
@@ -75,7 +77,7 @@ async function runOne(o: ExperimentOptions, arm: KnowledgeArm, rep: number): Pro
   const record: RunRecord = {
     runId, task: o.pack.id, arm: arm.label, rep, adapter: o.adapter.name, startedAt,
     agent: { ok: false, subtype: "not_started", timedOut: false, costUsd: 0, numTurns: 0, durationMs: 0, testRuns: 0 },
-    grade: failedGrade(""), transcript,
+    grade: failedGrade(""), transcript, knowledgeSha: arm.sha,
   };
   try {
     await cp(o.pack.starterDir, workdir, { recursive: true });

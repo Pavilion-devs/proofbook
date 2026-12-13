@@ -25,6 +25,8 @@ export interface ArmSummary {
   meanTestRuns: number;
   meanDurationMs: number;
   meanTestsPassed: number;
+  /** Distinct knowledge texts seen in this arm (should be 0 for none, 1 otherwise). */
+  versions: number;
 }
 
 export interface Comparison {
@@ -95,6 +97,7 @@ export function summarizeArm(arm: string, runs: RunRecord[]): ArmSummary {
     meanTestRuns: mean(valid.map((r) => r.agent.testRuns)),
     meanDurationMs: mean(valid.map((r) => r.agent.durationMs)),
     meanTestsPassed: mean(valid.map((r) => r.grade.passedTests)),
+    versions: new Set(mine.map((r) => r.knowledgeSha).filter(Boolean)).size,
   };
 }
 
@@ -119,6 +122,9 @@ export function compareArms(baseline: ArmSummary, treatment: ArmSummary): Compar
     verdict = "hurts";
   } else {
     verdict = "no measurable effect";
+  }
+  for (const a of [baseline, treatment]) {
+    if (a.versions > 1) notes.push(`arm ${a.arm} mixes ${a.versions} versions of its knowledge text; compare like with like`);
   }
   if (baseline.excluded || treatment.excluded) {
     notes.push(`${baseline.excluded + treatment.excluded} run(s) excluded for infrastructure errors`);

@@ -28,8 +28,9 @@ function run(arm: string, passed: boolean, extra: Partial<RunRecord> & { cost?: 
     agent: { ok: true, subtype: "success", timedOut: false, costUsd: cost, numTurns: 5, durationMs: 1000, testRuns },
     grade: { passed, total: 5, passedTests: passed ? 5 : 3, failedTests: passed ? 0 : 2, exitCode: passed ? 0 : 1, timedOut: false, elapsedMs: 10, outputTail: "" },
     transcript: "x.jsonl",
+    knowledgeSha: null,
     ...rest,
-  };
+  } as RunRecord;
 }
 const arm = (label: string, passes: number, n: number, extra = {}) =>
   Array.from({ length: n }, (_, i) => run(label, i < passes, extra));
@@ -85,4 +86,14 @@ test("summarises a task against the none arm", () => {
   const s = summarizeTask("t", runs);
   assert.deepEqual(s.arms.map((a) => a.arm), ["none", "placebo", "rule"]);
   assert.deepEqual(s.comparisons.map((c) => [c.treatment.arm, c.verdict]), [["placebo", "no measurable effect"], ["rule", "helps"]]);
+});
+
+test("an arm that mixes knowledge versions gets a note", () => {
+  const runs = [
+    ...arm("none", 0, 5),
+    ...arm("newtv", 3, 5).map((r, i) => ({ ...r, knowledgeSha: i < 2 ? "aaaaaaaaaaaa" : "bbbbbbbbbbbb" })),
+  ];
+  const s = summarizeTask("t", runs);
+  assert.equal(s.arms.find((a) => a.arm === "newtv")!.versions, 2);
+  assert.ok(s.comparisons[0].notes.some((n) => /2 versions/.test(n)));
 });

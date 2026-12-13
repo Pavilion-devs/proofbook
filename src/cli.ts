@@ -14,7 +14,8 @@ Usage:
   proofbook summary [task] [--results results.json]
 
 <task>      a folder under tasks/ (e.g. calibration) or a path to a task pack
-<source>    none | a name from the pack's knowledge/ folder | a file path
+<source>    none | newtv (the pack's NewTv.Dev playbook) | newtv:<playbook id>
+            | a name from the pack's knowledge/ folder | a file path
             (a "none" baseline arm is always added unless --no-baseline)
 
 Options:
