@@ -1691,6 +1691,316 @@
       "maxTurns": 40,
       "timeoutSec": 900,
       "correction": "2026-12-13: re-parsed from transcript after the multi-result fix (two result events; turns and time were from the follow-up turn only)"
+    },
+    {
+      "runId": "mcp-server-none-2-d832cfaa",
+      "task": "mcp-server",
+      "arm": "none",
+      "rep": 2,
+      "adapter": "claude-haiku",
+      "startedAt": "2026-12-13T13:21:06.412Z",
+      "agent": {
+        "ok": true,
+        "subtype": "success",
+        "timedOut": false,
+        "costUsd": 0.011789670000000002,
+        "numTurns": 7,
+        "durationMs": 31994,
+        "testRuns": 1
+      },
+      "grade": {
+        "passed": true,
+        "total": 8,
+        "passedTests": 8,
+        "failedTests": 0,
+        "exitCode": 0,
+        "timedOut": false,
+        "elapsedMs": 154,
+        "outputTail": "TAP version 13\n# Subtest: initializes as the 'notes' server with tools\nok 1 - initializes as the 'notes' server with tools\n  ---\n  duration_ms: 72.80575\n  type: 'test'\n  ...\n# Subtest: lists exactly the three tools with schemas from zod\nok 2 - lists exactly the three tools with schemas from zod\n  ---\n  duration_ms: 2.402291\n  type: 'test'\n  ...\n# Subtest: adds notes with sequential ids and reads them back\nok 3 - adds notes with sequential ids and reads them back\n  ---\n  duration_ms: 2.463917\n  type: 'test'\n  ...\n# Subtest: lists notes in id order, optionally by tag\nok 4 - lists notes in id order, optionally by tag\n  ---\n  duration_ms: 1.177542\n  type: 'test'\n  ...\n# Subtest: a missing note is a tool result with isError\nok 5 - a missing note is a tool result with isError\n  ---\n  duration_ms: 0.304458\n  type: 'test'\n  ...\n# Subtest: arguments that fail validation make the call fail\nok 6 - arguments that fail validation make the call fail\n  ---\n  duration_ms: 1.435625\n  type: 'test'\n  ...\n# Subtest: an unknown tool fails\nok 7 - an unknown tool fails\n  ---\n  duration_ms: 0.230166\n  type: 'test'\n  ...\n# Subtest: stdout carries only JSON-RPC messages\nok 8 - stdout carries only JSON-RPC messages\n  ---\n  duration_ms: 0.267375\n  type: 'test'\n  ...\n1..8\n# tests 8\n# suites 0\n# pass 8\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 120.392833\n"
+      },
+      "transcript": "/Users/olathepavilion/Desktop/proofbook/runs/mcp-server-none-2-d832cfaa.jsonl",
+      "knowledgeSha": null,
+      "maxTurns": 40,
+      "timeoutSec": 900
+    },
+    {
+      "runId": "mcp-server-none-1-ee4cf201",
+      "task": "mcp-server",
+      "arm": "none",
+      "rep": 1,
+      "adapter": "claude-haiku",
+      "startedAt": "2026-12-13T13:21:06.412Z",
+      "agent": {
+        "ok": true,
+        "subtype": "success",
+        "timedOut": false,
+        "costUsd": 0.01286678,
+        "numTurns": 10,
+        "durationMs": 36509,
+        "testRuns": 1
+      },
+      "grade": {
+        "passed": true,
+        "total": 8,
+        "passedTests": 8,
+        "failedTests": 0,
+        "exitCode": 0,
+        "timedOut": false,
+        "elapsedMs": 156,
+        "outputTail": "TAP version 13\n# Subtest: initializes as the 'notes' server with tools\nok 1 - initializes as the 'notes' server with tools\n  ---\n  duration_ms: 73.821667\n  type: 'test'\n  ...\n# Subtest: lists exactly the three tools with schemas from zod\nok 2 - lists exactly the three tools with schemas from zod\n  ---\n  duration_ms: 2.071375\n  type: 'test'\n  ...\n# Subtest: adds notes with sequential ids and reads them back\nok 3 - adds notes with sequential ids and reads them back\n  ---\n  duration_ms: 2.731792\n  type: 'test'\n  ...\n# Subtest: lists notes in id order, optionally by tag\nok 4 - lists notes in id order, optionally by tag\n  ---\n  duration_ms: 1.323042\n  type: 'test'\n  ...\n# Subtest: a missing note is a tool result with isError\nok 5 - a missing note is a tool result with isError\n  ---\n  duration_ms: 0.3235\n  type: 'test'\n  ...\n# Subtest: arguments that fail validation make the call fail\nok 6 - arguments that fail validation make the call fail\n  ---\n  duration_ms: 1.394042\n  type: 'test'\n  ...\n# Subtest: an unknown tool fails\nok 7 - an unknown tool fails\n  ---\n  duration_ms: 0.234667\n  type: 'test'\n  ...\n# Subtest: stdout carries only JSON-RPC messages\nok 8 - stdout carries only JSON-RPC messages\n  ---\n  duration_ms: 0.299375\n  type: 'test'\n  ...\n1..8\n# tests 8\n# suites 0\n# pass 8\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 123.178584\n"
+      },
+      "transcript": "/Users/olathepavilion/Desktop/proofbook/runs/mcp-server-none-1-ee4cf201.jsonl",
+      "knowledgeSha": null,
+      "maxTurns": 40,
+      "timeoutSec": 900
+    },
+    {
+      "runId": "mcp-server-newtv-1-72a7f9c0",
+      "task": "mcp-server",
+      "arm": "newtv",
+      "rep": 1,
+      "adapter": "claude-haiku",
+      "startedAt": "2026-12-13T13:21:06.412Z",
+      "agent": {
+        "ok": true,
+        "subtype": "success",
+        "timedOut": false,
+        "costUsd": 0.014451750000000001,
+        "numTurns": 10,
+        "durationMs": 42993,
+        "testRuns": 2
+      },
+      "grade": {
+        "passed": true,
+        "total": 8,
+        "passedTests": 8,
+        "failedTests": 0,
+        "exitCode": 0,
+        "timedOut": false,
+        "elapsedMs": 152,
+        "outputTail": "TAP version 13\n# Subtest: initializes as the 'notes' server with tools\nok 1 - initializes as the 'notes' server with tools\n  ---\n  duration_ms: 69.561416\n  type: 'test'\n  ...\n# Subtest: lists exactly the three tools with schemas from zod\nok 2 - lists exactly the three tools with schemas from zod\n  ---\n  duration_ms: 1.927125\n  type: 'test'\n  ...\n# Subtest: adds notes with sequential ids and reads them back\nok 3 - adds notes with sequential ids and reads them back\n  ---\n  duration_ms: 2.9415\n  type: 'test'\n  ...\n# Subtest: lists notes in id order, optionally by tag\nok 4 - lists notes in id order, optionally by tag\n  ---\n  duration_ms: 1.203917\n  type: 'test'\n  ...\n# Subtest: a missing note is a tool result with isError\nok 5 - a missing note is a tool result with isError\n  ---\n  duration_ms: 0.309667\n  type: 'test'\n  ...\n# Subtest: arguments that fail validation make the call fail\nok 6 - arguments that fail validation make the call fail\n  ---\n  duration_ms: 1.38175\n  type: 'test'\n  ...\n# Subtest: an unknown tool fails\nok 7 - an unknown tool fails\n  ---\n  duration_ms: 0.233459\n  type: 'test'\n  ...\n# Subtest: stdout carries only JSON-RPC messages\nok 8 - stdout carries only JSON-RPC messages\n  ---\n  duration_ms: 0.271667\n  type: 'test'\n  ...\n1..8\n# tests 8\n# suites 0\n# pass 8\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 115.100375\n"
+      },
+      "transcript": "/Users/olathepavilion/Desktop/proofbook/runs/mcp-server-newtv-1-72a7f9c0.jsonl",
+      "knowledgeSha": "45026b01984e",
+      "maxTurns": 40,
+      "timeoutSec": 900
+    },
+    {
+      "runId": "mcp-server-newtv-2-b4c7cd2d",
+      "task": "mcp-server",
+      "arm": "newtv",
+      "rep": 2,
+      "adapter": "claude-haiku",
+      "startedAt": "2026-12-13T13:21:06.412Z",
+      "agent": {
+        "ok": true,
+        "subtype": "success",
+        "timedOut": false,
+        "costUsd": 0.013922590000000002,
+        "numTurns": 9,
+        "durationMs": 46376,
+        "testRuns": 2
+      },
+      "grade": {
+        "passed": true,
+        "total": 8,
+        "passedTests": 8,
+        "failedTests": 0,
+        "exitCode": 0,
+        "timedOut": false,
+        "elapsedMs": 158,
+        "outputTail": "TAP version 13\n# Subtest: initializes as the 'notes' server with tools\nok 1 - initializes as the 'notes' server with tools\n  ---\n  duration_ms: 73.535333\n  type: 'test'\n  ...\n# Subtest: lists exactly the three tools with schemas from zod\nok 2 - lists exactly the three tools with schemas from zod\n  ---\n  duration_ms: 2.097417\n  type: 'test'\n  ...\n# Subtest: adds notes with sequential ids and reads them back\nok 3 - adds notes with sequential ids and reads them back\n  ---\n  duration_ms: 2.915875\n  type: 'test'\n  ...\n# Subtest: lists notes in id order, optionally by tag\nok 4 - lists notes in id order, optionally by tag\n  ---\n  duration_ms: 1.503208\n  type: 'test'\n  ...\n# Subtest: a missing note is a tool result with isError\nok 5 - a missing note is a tool result with isError\n  ---\n  duration_ms: 0.46875\n  type: 'test'\n  ...\n# Subtest: arguments that fail validation make the call fail\nok 6 - arguments that fail validation make the call fail\n  ---\n  duration_ms: 1.621167\n  type: 'test'\n  ...\n# Subtest: an unknown tool fails\nok 7 - an unknown tool fails\n  ---\n  duration_ms: 0.249375\n  type: 'test'\n  ...\n# Subtest: stdout carries only JSON-RPC messages\nok 8 - stdout carries only JSON-RPC messages\n  ---\n  duration_ms: 0.284583\n  type: 'test'\n  ...\n1..8\n# tests 8\n# suites 0\n# pass 8\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 122.56425\n"
+      },
+      "transcript": "/Users/olathepavilion/Desktop/proofbook/runs/mcp-server-newtv-2-b4c7cd2d.jsonl",
+      "knowledgeSha": "45026b01984e",
+      "maxTurns": 40,
+      "timeoutSec": 900
+    },
+    {
+      "runId": "mcp-server-none-3-4004d67c",
+      "task": "mcp-server",
+      "arm": "none",
+      "rep": 3,
+      "adapter": "claude-haiku",
+      "startedAt": "2026-12-13T13:21:41.239Z",
+      "agent": {
+        "ok": true,
+        "subtype": "success",
+        "timedOut": false,
+        "costUsd": 0.011681360000000002,
+        "numTurns": 7,
+        "durationMs": 36039,
+        "testRuns": 1
+      },
+      "grade": {
+        "passed": true,
+        "total": 8,
+        "passedTests": 8,
+        "failedTests": 0,
+        "exitCode": 0,
+        "timedOut": false,
+        "elapsedMs": 149,
+        "outputTail": "TAP version 13\n# Subtest: initializes as the 'notes' server with tools\nok 1 - initializes as the 'notes' server with tools\n  ---\n  duration_ms: 68.552958\n  type: 'test'\n  ...\n# Subtest: lists exactly the three tools with schemas from zod\nok 2 - lists exactly the three tools with schemas from zod\n  ---\n  duration_ms: 1.991291\n  type: 'test'\n  ...\n# Subtest: adds notes with sequential ids and reads them back\nok 3 - adds notes with sequential ids and reads them back\n  ---\n  duration_ms: 2.738791\n  type: 'test'\n  ...\n# Subtest: lists notes in id order, optionally by tag\nok 4 - lists notes in id order, optionally by tag\n  ---\n  duration_ms: 1.25425\n  type: 'test'\n  ...\n# Subtest: a missing note is a tool result with isError\nok 5 - a missing note is a tool result with isError\n  ---\n  duration_ms: 0.302584\n  type: 'test'\n  ...\n# Subtest: arguments that fail validation make the call fail\nok 6 - arguments that fail validation make the call fail\n  ---\n  duration_ms: 1.408\n  type: 'test'\n  ...\n# Subtest: an unknown tool fails\nok 7 - an unknown tool fails\n  ---\n  duration_ms: 0.220416\n  type: 'test'\n  ...\n# Subtest: stdout carries only JSON-RPC messages\nok 8 - stdout carries only JSON-RPC messages\n  ---\n  duration_ms: 0.237583\n  type: 'test'\n  ...\n1..8\n# tests 8\n# suites 0\n# pass 8\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 114.05925\n"
+      },
+      "transcript": "/Users/olathepavilion/Desktop/proofbook/runs/mcp-server-none-3-4004d67c.jsonl",
+      "knowledgeSha": null,
+      "maxTurns": 40,
+      "timeoutSec": 900
+    },
+    {
+      "runId": "mcp-server-newtv-3-4b1ce051",
+      "task": "mcp-server",
+      "arm": "newtv",
+      "rep": 3,
+      "adapter": "claude-haiku",
+      "startedAt": "2026-12-13T13:21:45.786Z",
+      "agent": {
+        "ok": true,
+        "subtype": "success",
+        "timedOut": false,
+        "costUsd": 0.0127301,
+        "numTurns": 9,
+        "durationMs": 36858,
+        "testRuns": 1
+      },
+      "grade": {
+        "passed": true,
+        "total": 8,
+        "passedTests": 8,
+        "failedTests": 0,
+        "exitCode": 0,
+        "timedOut": false,
+        "elapsedMs": 154,
+        "outputTail": "TAP version 13\n# Subtest: initializes as the 'notes' server with tools\nok 1 - initializes as the 'notes' server with tools\n  ---\n  duration_ms: 69.952916\n  type: 'test'\n  ...\n# Subtest: lists exactly the three tools with schemas from zod\nok 2 - lists exactly the three tools with schemas from zod\n  ---\n  duration_ms: 2.137875\n  type: 'test'\n  ...\n# Subtest: adds notes with sequential ids and reads them back\nok 3 - adds notes with sequential ids and reads them back\n  ---\n  duration_ms: 3.198958\n  type: 'test'\n  ...\n# Subtest: lists notes in id order, optionally by tag\nok 4 - lists notes in id order, optionally by tag\n  ---\n  duration_ms: 1.909667\n  type: 'test'\n  ...\n# Subtest: a missing note is a tool result with isError\nok 5 - a missing note is a tool result with isError\n  ---\n  duration_ms: 0.39075\n  type: 'test'\n  ...\n# Subtest: arguments that fail validation make the call fail\nok 6 - arguments that fail validation make the call fail\n  ---\n  duration_ms: 1.803917\n  type: 'test'\n  ...\n# Subtest: an unknown tool fails\nok 7 - an unknown tool fails\n  ---\n  duration_ms: 0.28425\n  type: 'test'\n  ...\n# Subtest: stdout carries only JSON-RPC messages\nok 8 - stdout carries only JSON-RPC messages\n  ---\n  duration_ms: 0.283709\n  type: 'test'\n  ...\n1..8\n# tests 8\n# suites 0\n# pass 8\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 118.262917\n"
+      },
+      "transcript": "/Users/olathepavilion/Desktop/proofbook/runs/mcp-server-newtv-3-4b1ce051.jsonl",
+      "knowledgeSha": "45026b01984e",
+      "maxTurns": 40,
+      "timeoutSec": 900
+    },
+    {
+      "runId": "mcp-server-newtv-4-849907a3",
+      "task": "mcp-server",
+      "arm": "newtv",
+      "rep": 4,
+      "adapter": "claude-haiku",
+      "startedAt": "2026-12-13T13:21:55.633Z",
+      "agent": {
+        "ok": true,
+        "subtype": "success",
+        "timedOut": false,
+        "costUsd": 0.013926969999999999,
+        "numTurns": 8,
+        "durationMs": 40909,
+        "testRuns": 2
+      },
+      "grade": {
+        "passed": true,
+        "total": 8,
+        "passedTests": 8,
+        "failedTests": 0,
+        "exitCode": 0,
+        "timedOut": false,
+        "elapsedMs": 165,
+        "outputTail": "TAP version 13\n# Subtest: initializes as the 'notes' server with tools\nok 1 - initializes as the 'notes' server with tools\n  ---\n  duration_ms: 74.263333\n  type: 'test'\n  ...\n# Subtest: lists exactly the three tools with schemas from zod\nok 2 - lists exactly the three tools with schemas from zod\n  ---\n  duration_ms: 3.571417\n  type: 'test'\n  ...\n# Subtest: adds notes with sequential ids and reads them back\nok 3 - adds notes with sequential ids and reads them back\n  ---\n  duration_ms: 3.107625\n  type: 'test'\n  ...\n# Subtest: lists notes in id order, optionally by tag\nok 4 - lists notes in id order, optionally by tag\n  ---\n  duration_ms: 1.326375\n  type: 'test'\n  ...\n# Subtest: a missing note is a tool result with isError\nok 5 - a missing note is a tool result with isError\n  ---\n  duration_ms: 0.405666\n  type: 'test'\n  ...\n# Subtest: arguments that fail validation make the call fail\nok 6 - arguments that fail validation make the call fail\n  ---\n  duration_ms: 1.661791\n  type: 'test'\n  ...\n# Subtest: an unknown tool fails\nok 7 - an unknown tool fails\n  ---\n  duration_ms: 0.230875\n  type: 'test'\n  ...\n# Subtest: stdout carries only JSON-RPC messages\nok 8 - stdout carries only JSON-RPC messages\n  ---\n  duration_ms: 0.269\n  type: 'test'\n  ...\n1..8\n# tests 8\n# suites 0\n# pass 8\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 126.7005\n"
+      },
+      "transcript": "/Users/olathepavilion/Desktop/proofbook/runs/mcp-server-newtv-4-849907a3.jsonl",
+      "knowledgeSha": "45026b01984e",
+      "maxTurns": 40,
+      "timeoutSec": 900
+    },
+    {
+      "runId": "mcp-server-none-4-5685f310",
+      "task": "mcp-server",
+      "arm": "none",
+      "rep": 4,
+      "adapter": "claude-haiku",
+      "startedAt": "2026-12-13T13:21:52.317Z",
+      "agent": {
+        "ok": true,
+        "subtype": "success",
+        "timedOut": false,
+        "costUsd": 0.020123240000000004,
+        "numTurns": 17,
+        "durationMs": 60827,
+        "testRuns": 2
+      },
+      "grade": {
+        "passed": true,
+        "total": 8,
+        "passedTests": 8,
+        "failedTests": 0,
+        "exitCode": 0,
+        "timedOut": false,
+        "elapsedMs": 151,
+        "outputTail": "TAP version 13\n# Subtest: initializes as the 'notes' server with tools\nok 1 - initializes as the 'notes' server with tools\n  ---\n  duration_ms: 67.948666\n  type: 'test'\n  ...\n# Subtest: lists exactly the three tools with schemas from zod\nok 2 - lists exactly the three tools with schemas from zod\n  ---\n  duration_ms: 2.15525\n  type: 'test'\n  ...\n# Subtest: adds notes with sequential ids and reads them back\nok 3 - adds notes with sequential ids and reads them back\n  ---\n  duration_ms: 2.857791\n  type: 'test'\n  ...\n# Subtest: lists notes in id order, optionally by tag\nok 4 - lists notes in id order, optionally by tag\n  ---\n  duration_ms: 1.23725\n  type: 'test'\n  ...\n# Subtest: a missing note is a tool result with isError\nok 5 - a missing note is a tool result with isError\n  ---\n  duration_ms: 0.306709\n  type: 'test'\n  ...\n# Subtest: arguments that fail validation make the call fail\nok 6 - arguments that fail validation make the call fail\n  ---\n  duration_ms: 1.42275\n  type: 'test'\n  ...\n# Subtest: an unknown tool fails\nok 7 - an unknown tool fails\n  ---\n  duration_ms: 0.216959\n  type: 'test'\n  ...\n# Subtest: stdout carries only JSON-RPC messages\nok 8 - stdout carries only JSON-RPC messages\n  ---\n  duration_ms: 0.271666\n  type: 'test'\n  ...\n1..8\n# tests 8\n# suites 0\n# pass 8\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 115.111666\n"
+      },
+      "transcript": "/Users/olathepavilion/Desktop/proofbook/runs/mcp-server-none-4-5685f310.jsonl",
+      "knowledgeSha": null,
+      "maxTurns": 40,
+      "timeoutSec": 900
+    },
+    {
+      "runId": "mcp-server-newtv-5-42d3018b",
+      "task": "mcp-server",
+      "arm": "newtv",
+      "rep": 5,
+      "adapter": "claude-haiku",
+      "startedAt": "2026-12-13T13:22:24.059Z",
+      "agent": {
+        "ok": true,
+        "subtype": "success",
+        "timedOut": false,
+        "costUsd": 0.012662689999999999,
+        "numTurns": 7,
+        "durationMs": 38016,
+        "testRuns": 1
+      },
+      "grade": {
+        "passed": true,
+        "total": 8,
+        "passedTests": 8,
+        "failedTests": 0,
+        "exitCode": 0,
+        "timedOut": false,
+        "elapsedMs": 152,
+        "outputTail": "TAP version 13\n# Subtest: initializes as the 'notes' server with tools\nok 1 - initializes as the 'notes' server with tools\n  ---\n  duration_ms: 69.39875\n  type: 'test'\n  ...\n# Subtest: lists exactly the three tools with schemas from zod\nok 2 - lists exactly the three tools with schemas from zod\n  ---\n  duration_ms: 2.296708\n  type: 'test'\n  ...\n# Subtest: adds notes with sequential ids and reads them back\nok 3 - adds notes with sequential ids and reads them back\n  ---\n  duration_ms: 2.499667\n  type: 'test'\n  ...\n# Subtest: lists notes in id order, optionally by tag\nok 4 - lists notes in id order, optionally by tag\n  ---\n  duration_ms: 1.085459\n  type: 'test'\n  ...\n# Subtest: a missing note is a tool result with isError\nok 5 - a missing note is a tool result with isError\n  ---\n  duration_ms: 0.287\n  type: 'test'\n  ...\n# Subtest: arguments that fail validation make the call fail\nok 6 - arguments that fail validation make the call fail\n  ---\n  duration_ms: 1.368583\n  type: 'test'\n  ...\n# Subtest: an unknown tool fails\nok 7 - an unknown tool fails\n  ---\n  duration_ms: 0.244166\n  type: 'test'\n  ...\n# Subtest: stdout carries only JSON-RPC messages\nok 8 - stdout carries only JSON-RPC messages\n  ---\n  duration_ms: 0.273125\n  type: 'test'\n  ...\n1..8\n# tests 8\n# suites 0\n# pass 8\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 115.664375\n"
+      },
+      "transcript": "/Users/olathepavilion/Desktop/proofbook/runs/mcp-server-newtv-5-42d3018b.jsonl",
+      "knowledgeSha": "45026b01984e",
+      "maxTurns": 40,
+      "timeoutSec": 900
+    },
+    {
+      "runId": "mcp-server-none-5-8367fe1f",
+      "task": "mcp-server",
+      "arm": "none",
+      "rep": 5,
+      "adapter": "claude-haiku",
+      "startedAt": "2026-12-13T13:22:18.611Z",
+      "agent": {
+        "ok": true,
+        "subtype": "success",
+        "timedOut": false,
+        "costUsd": 0.01773817,
+        "numTurns": 15,
+        "durationMs": 56515,
+        "testRuns": 4
+      },
+      "grade": {
+        "passed": true,
+        "total": 8,
+        "passedTests": 8,
+        "failedTests": 0,
+        "exitCode": 0,
+        "timedOut": false,
+        "elapsedMs": 156,
+        "outputTail": "TAP version 13\n# Subtest: initializes as the 'notes' server with tools\nok 1 - initializes as the 'notes' server with tools\n  ---\n  duration_ms: 69.486125\n  type: 'test'\n  ...\n# Subtest: lists exactly the three tools with schemas from zod\nok 2 - lists exactly the three tools with schemas from zod\n  ---\n  duration_ms: 2.188125\n  type: 'test'\n  ...\n# Subtest: adds notes with sequential ids and reads them back\nok 3 - adds notes with sequential ids and reads them back\n  ---\n  duration_ms: 2.9065\n  type: 'test'\n  ...\n# Subtest: lists notes in id order, optionally by tag\nok 4 - lists notes in id order, optionally by tag\n  ---\n  duration_ms: 1.189583\n  type: 'test'\n  ...\n# Subtest: a missing note is a tool result with isError\nok 5 - a missing note is a tool result with isError\n  ---\n  duration_ms: 0.299625\n  type: 'test'\n  ...\n# Subtest: arguments that fail validation make the call fail\nok 6 - arguments that fail validation make the call fail\n  ---\n  duration_ms: 1.368583\n  type: 'test'\n  ...\n# Subtest: an unknown tool fails\nok 7 - an unknown tool fails\n  ---\n  duration_ms: 0.206417\n  type: 'test'\n  ...\n# Subtest: stdout carries only JSON-RPC messages\nok 8 - stdout carries only JSON-RPC messages\n  ---\n  duration_ms: 0.269333\n  type: 'test'\n  ...\n1..8\n# tests 8\n# suites 0\n# pass 8\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 118.491167\n"
+      },
+      "transcript": "/Users/olathepavilion/Desktop/proofbook/runs/mcp-server-none-5-8367fe1f.jsonl",
+      "knowledgeSha": null,
+      "maxTurns": 40,
+      "timeoutSec": 900
     }
   ]
 }
