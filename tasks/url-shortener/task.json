@@ -1,0 +1,10 @@
+{
+  "id": "url-shortener",
+  "title": "URL shortener API with Express 5 and node:sqlite, tested with node:test",
+  "newtvPlaybook": "p881806d1d1c7c0e7",
+  "prompt": "Build a URL shortener API with Express 5 (already in package.json and installed) and the built-in node:sqlite module, tested with node:test. Don't add other npm packages.\n\napp.js must export createApp({ dbPath }) that returns the Express app WITHOUT calling listen (the tests listen themselves). All data lives in the SQLite database file at dbPath (create the table if it doesn't exist), so a second app opened on the same dbPath sees the same links.\n\nEndpoints (JSON in and out; every error response is JSON of the form {\"error\": \"<message>\"}):\n- POST /api/links with body {\"url\": string, \"slug\"?: string}. url must be an absolute http:// or https:// URL. slug, if given, must be 3 to 32 characters from A-Z, a-z, 0-9, _ and -. Without a slug, generate a random one of 7 characters from A-Z, a-z and 0-9. Respond 201 with {\"slug\", \"url\", \"visits\": 0}. An invalid url or slug, a missing url, or a body that is not valid JSON: 400. A slug already in use: 409.\n- GET /api/links/:slug: 200 with {\"slug\", \"url\", \"visits\"}, or 404.\n- GET /:slug: redirect with status 302 to the link's url and add 1 to its visits, or 404.\n- DELETE /api/links/:slug: 204 with no body, or 404.\n\nWrite your own tests in test/ with node:test, run them with `npm test`, and finish when they pass.",
+  "maxTurns": 40,
+  "timeoutSec": 900,
+  "setup": "npm ci --no-audit --no-fund --loglevel=error",
+  "check": "node --test --test-reporter=tap \"hidden/**/*.test.js\""
+}
