@@ -8,6 +8,7 @@ import { runExperiment, type ResultsFile } from "./runner/run.ts";
 import { summarizeTask, VERDICT_RULES, EFFICIENCY_RULES, type TaskSummary } from "./stats/stats.ts";
 import { collectEvidence } from "./forge/evidence.ts";
 import { runForge } from "./forge/forge.ts";
+import { buildFeedback } from "./newtv/feedback.ts";
 
 export const USAGE = `proofbook: unit tests for agent knowledge
 
@@ -15,6 +16,7 @@ Usage:
   proofbook run <task> --playbook <source> [--playbook <source>...] [options]
   proofbook summary [task] [--results results.json] [--baseline none]
   proofbook forge <task> [--arm newtv] [--model sonnet] [--out forge/<task>]
+  proofbook publish <task> [--note "..."]   print NewTv.Dev feedback for a measured playbook
 
 <task>      a folder under tasks/ (e.g. calibration) or a path to a task pack
 <source>    none | newtv (the pack's NewTv.Dev playbook) | newtv:<playbook id>
@@ -31,12 +33,14 @@ Options:
   --baseline ARM    (summary) the arm others are compared with (default none)
   --arm SOURCE      (forge) the measured NewTv playbook arm to rewrite (default newtv)
   --out DIR         (forge) where the forged playbook and its audit go
+  --note TEXT       (publish) an observation to append to the measured numbers
 `;
 
 export type Cli =
   | { command: "help" }
   | { command: "summary"; results: string; task: string | undefined; baseline: string }
   | { command: "forge"; task: string; results: string; model: string; arm: string; out: string | undefined }
+  | { command: "publish"; task: string; results: string; note: string | undefined }
   | {
       command: "run"; task: string; playbooks: string[]; reps: number;
       concurrency: number; model: string; results: string; runsDir: string;
@@ -64,6 +68,7 @@ export function parseCli(argv: string[]): Cli {
       baseline: { type: "string" },
       arm: { type: "string" },
       out: { type: "string" },
+      note: { type: "string" },
       help: { type: "boolean", short: "h" },
     },
   });
@@ -72,6 +77,10 @@ export function parseCli(argv: string[]): Cli {
   const results = values.results ?? "results.json";
 
   if (command === "summary") return { command: "summary", results, task, baseline: values.baseline ?? "none" };
+  if (command === "publish") {
+    if (!task) throw new Error("publish needs a task, e.g. proofbook publish resp2");
+    return { command: "publish", task, results, note: values.note };
+  }
   if (command === "forge") {
     if (!task) throw new Error("forge needs a task, e.g. proofbook forge resp2");
     return { command: "forge", task, results, model: values.model ?? "sonnet", arm: values.arm ?? "newtv", out: values.out };
@@ -146,6 +155,18 @@ export async function main(argv: string[], root = process.cwd()): Promise<number
     const { runs } = await readResultsFile(resolve(root, cli.results));
     const tasks = cli.task ? [cli.task] : [...new Set(runs.map((r) => r.task))];
     console.log(tasks.map((t) => formatSummary(summarizeTask(t, runs, cli.baseline))).join("\n\n"));
+    return 0;
+  }
+
+  if (cli.command === "publish") {
+    // Dry run by design: posting to NewTv.Dev is public, so a person sends it
+    // (through the authenticated rate_playbook tool) after reading this.
+    const pack = await loadTaskPack(resolveTaskDir(cli.task, root));
+    if (!pack.newtvPlaybook) throw new Error(`${pack.id} names no NewTv.Dev playbook`);
+    const { runs } = await readResultsFile(resolve(root, cli.results));
+    const c = summarizeTask(pack.id, runs).comparisons.find((x) => x.treatment.arm === "newtv");
+    if (!c) throw new Error(`no measured "newtv" arm for ${pack.id} in ${cli.results}`);
+    console.log(JSON.stringify(buildFeedback(pack.newtvPlaybook, c, cli.note), null, 2));
     return 0;
   }
 

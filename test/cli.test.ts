@@ -83,3 +83,8 @@ test("parses forge and summary --baseline", () => {
   assert.throws(() => parseCli(["forge"]), /forge needs a task/);
   assert.deepEqual(parseCli(["summary", "resp2", "--baseline", "newtv"]), { command: "summary", results: "results.json", task: "resp2", baseline: "newtv" });
 });
+
+test("parses publish (dry run: it only prints the feedback)", () => {
+  assert.deepEqual(parseCli(["publish", "resp2", "--note", "Step 1 is wrong."]), { command: "publish", task: "resp2", results: "results.json", note: "Step 1 is wrong." });
+  assert.throws(() => parseCli(["publish"]), /publish needs a task/);
+});
