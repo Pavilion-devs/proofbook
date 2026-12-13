@@ -87,3 +87,32 @@ runs built a `glob.js` for a `KEYS` command the task doesn't ask for, plus an `i
 script, as the playbook's steps describe. No `none` run built either. Their mean cost was
 $0.271 against $0.046 for `none`. The re-run tests whether that cost gap holds under the
 pre-registered rule.
+
+## Amendment 2: Forge (2026-12-13, before any forged playbook exists)
+
+**Which playbooks get forged.** Every playbook whose main-run efficiency verdict was
+*less efficient*: RESP2 (`pe07c476799769c01`) and SQL-over-CSV (`pb2a2b4a73917a4d0`). This
+rule was fixed before any rewrite. No playbook was picked by hand.
+
+**How each rewrite is made.**
+- One run of `proofbook forge <task>` (one isolated `claude -p` call, Sonnet), with no reruns
+  and no hand edits.
+- Its evidence is the original playbook text and what the main runs did (per-arm outcomes,
+  failure-to-fix chains, and files that playbook runs wrote and unbriefed runs never did).
+- It never sees the hidden tests or the task statement.
+- The prompt, output, cost and hashes are committed in `forge/<task>/` before any re-measure
+  run.
+
+**How each rewrite is judged: on fresh runs only.**
+- **Runs:** for each task, three arms run fresh and interleaved, 5 runs each: `none`, `newtv`
+  (the original) and `forged.md`. That's 30 runs in all, written to `forge-results.json`, so
+  `results.json` stays the main measurement. No run that Forge learned from is used to judge
+  it.
+- **Kept** if, against the original on those fresh runs, its pass rate is not lower *and*
+  either the pass-rate verdict is *helps* or the efficiency verdict is *more efficient*. Both
+  use the rules above, unchanged.
+- **Otherwise it's a loss, and reported as one.** The comparison against `none` is reported
+  too.
+- **Change from PLAN.md.** The plan's tie-breaker was "30%+ fewer test runs". It's replaced by
+  the cost rule already pre-registered for the main runs, so that one efficiency measure is
+  used throughout. Test runs are still reported.
