@@ -80,7 +80,7 @@ function cover(d: ReportData, hiCost: number): string {
     </ol>
     <div class="ctas">
       <a class="btn primary" href="setup/">Test your own playbook ${ICON.arrow}</a>
-      <a class="btn" href="#/replay?play">${ICON.play} Watch RESP2 Replay</a>
+      <a class="btn" href="#/verdicts">Open Lab Workbench ${ICON.arrow}</a>
     </div>
   </section>
   <section class="result" aria-labelledby="h-result">
@@ -95,7 +95,7 @@ function cover(d: ReportData, hiCost: number): string {
       ${dotPlot(teaserRows, hiCost, { width: 460, labelW: 128, caption: caption(teaserRows.map((r) => ({ name: r.label, costs: r.costs }))) })}
     </div>` : ""}
     ${none && rule && placebo && ruleCmp ? `<p class="lede small">Can Proofbook tell when a playbook does help? We checked on a task with a known answer first. A note telling the agent the rule the hidden tests check took it from <span class="num">${none.passes}/${none.n}</span> passes to <span class="num">${rule.passes}/${rule.n}</span>. A note of the same length with nothing useful in it stayed at <span class="num">${placebo.passes}/${placebo.n}</span>.</p>` : ""}
-    <div class="ctas"><a class="btn" href="#/verdicts">Open Lab Workbench ${ICON.arrow}</a></div>
+    <div class="ctas"><a class="btn" href="#/replay?play">${ICON.play} Watch RESP2 Replay</a></div>
   </section>
   </main>
   <footer class="cover-foot">Team Pavilion, NewTv.Dev Agent Online Hackathon. Built ${h(d.generatedAt.slice(0, 10))} from the committed result files. The workbench shows every run behind these numbers.</footer>
@@ -104,7 +104,6 @@ function cover(d: ReportData, hiCost: number): string {
 
 const sidebar = (d: ReportData) => `<aside class="side" id="side">
   <div class="side-head"><a class="brand" href="#/">Proofbook</a><button class="chip-btn menu-btn" type="button" id="menuBtn" aria-expanded="false" aria-controls="sideNav">Menu</button></div>
-  <a class="back" href="#/">← Cover</a>
   <nav id="sideNav" aria-label="Workbench">
     <a href="#/verdicts" data-nav="verdicts">Overview and verdicts</a>
     <a href="#/replay" data-nav="replay">Side-by-side replay</a>

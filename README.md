@@ -10,10 +10,15 @@
 
 Built for the **NewTv.Dev Agent Online Hackathon** by team **Pavilion**.
 
+[![Watch the 75-second demo video](assets/demo-thumb.jpg)](https://youtu.be/lWQbJ9S6t5A)
+
+▶️ **[Watch the 75-second demo on YouTube](https://youtu.be/lWQbJ9S6t5A)**
+
 ---
 
 ## Live
 
+- ▶️ **Demo video**: https://youtu.be/lWQbJ9S6t5A
 - 🌐 **Live report**: https://proofbook-ten.vercel.app
 - 📖 **Setup guide**: https://proofbook-ten.vercel.app/setup
 - 🎬 **Side-by-side replay**: https://proofbook-ten.vercel.app/#/replay?play

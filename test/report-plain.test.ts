@@ -36,6 +36,26 @@ test("cover: says what Proofbook does in plain words before any number", () => {
   assert.match(cover, /href="setup\/"/, "the cover links to the setup page");
 });
 
+test("cover: the hero's buttons are the setup page and the lab workbench; the replay link sits under the results", () => {
+  const html = renderReport(tinyData());
+  const hero = html.slice(html.indexOf('class="hero"'), html.indexOf('class="result"'));
+  const r0 = html.indexOf('class="result"');
+  const result = html.slice(r0, html.indexOf('class="cover-foot"', r0));
+  assert.match(hero, /href="setup\/"[^>]*>Test your own playbook/);
+  assert.match(hero, /href="#\/verdicts"[^>]*>Open Lab Workbench/);
+  assert.doesNotMatch(hero, /Watch RESP2 Replay/);
+  assert.match(result, /href="#\/replay\?play"[^>]*>.*Watch RESP2 Replay/);
+  assert.doesNotMatch(result, /Open Lab Workbench/);
+});
+
+test("workbench sidebar has no separate Cover link (the brand still goes home)", () => {
+  const html = renderReport(tinyData());
+  const side = html.slice(html.indexOf('class="side"'), html.indexOf("</aside>"));
+  assert.doesNotMatch(side, /← Cover/);
+  assert.doesNotMatch(side, /class="back"/);
+  assert.match(side, /class="brand" href="#\/"/);
+});
+
 test("luck(): p-values in plain words, without claiming the chance the result is wrong", () => {
   assert.equal(luck(0.008), "a gap this big would happen by luck less than 1% of the time");
   assert.equal(luck(0.03), "a gap this big would happen by luck about 3% of the time");
