@@ -70,6 +70,12 @@ interleaved runs: 5 each of `none`, the original and the rewrite. Raw data:
 - **Forge doesn't make RESP2's playbook worth reading.** Agents with no playbook are still
   cheapest. The rewrite keeps the original goal's `KEYS` command, and the rules allowed no
   hand edits.
+- **Why forged RESP2 runs cost more than unbriefed ones despite fewer turns** (token check, no
+  new runs). Every run used the same model. Per run, the forged arm used 1.56x the output tokens
+  (68k vs 44k, of which thinking was 51k vs 26k) and 1.38x the cache writes (92k vs 66k), with
+  about the same cache reads (705k vs 669k). No token count reaches 2x, yet cost is 2.8x, and a
+  linear fit of cost on token counts gives a negative cache-write price. So token totals alone
+  don't explain the gap, and we report the rest as unexplained.
 - **The original playbooks' cost penalty reproduced on fresh runs:** RESP2 +579% (main run
   +554%) and SQL +56% (main run +31%).
 - **What Forge changed:**
