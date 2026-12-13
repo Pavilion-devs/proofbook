@@ -1,3 +1,4 @@
+import { publicRecord } from "../report/scrub.ts";
 import { cp, mkdir, mkdtemp, readFile, rename, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
@@ -73,7 +74,11 @@ const failedGrade = (outputTail: string): RunRecord["grade"] => ({
   passed: false, total: 0, passedTests: 0, failedTests: 0, exitCode: null, timedOut: false, elapsedMs: 0, outputTail,
 });
 
-async function runOne(o: ExperimentOptions, arm: KnowledgeArm, rep: number): Promise<RunRecord> {
+// Records are committed to a public repo: repo-relative transcript paths, scrubbed output.
+const runOne = async (o: ExperimentOptions, arm: KnowledgeArm, rep: number): Promise<RunRecord> =>
+  publicRecord(await runOneRaw(o, arm, rep), process.cwd());
+
+async function runOneRaw(o: ExperimentOptions, arm: KnowledgeArm, rep: number): Promise<RunRecord> {
   const runId = `${o.pack.id}-${arm.label}-${rep}-${randomUUID().slice(0, 8)}`;
   const transcript = resolve(o.runsDir, `${runId}.jsonl`);
   const startedAt = new Date().toISOString();

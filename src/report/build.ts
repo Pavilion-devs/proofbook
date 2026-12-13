@@ -2,7 +2,7 @@
 // transcripts, build the data, check privacy, and write one HTML file.
 import { readFile, writeFile, mkdir, readdir } from "node:fs/promises";
 import { existsSync, readFileSync } from "node:fs";
-import { basename, dirname, join } from "node:path";
+import { basename, dirname, isAbsolute, join } from "node:path";
 import { homedir, userInfo } from "node:os";
 import { buildReportData, assertPrivacySafe, type ReportInputs } from "./data.ts";
 import { renderReport } from "./html.ts";
@@ -62,7 +62,7 @@ export async function loadReportInputs(root: string): Promise<ReportInputs> {
 
   // Transcripts are gitignored; look where the record says, then in this checkout's runs/.
   const readTranscript = (p: string) => {
-    for (const c of [p, join(root, "runs", basename(p)), join(root, "runs", basename(dirname(p)), basename(p))]) {
+    for (const c of [isAbsolute(p) ? p : join(root, p), join(root, "runs", basename(p)), join(root, "runs", basename(dirname(p)), basename(p))]) {
       if (c && existsSync(c)) return readFileSync(c, "utf8");
     }
     return null;
