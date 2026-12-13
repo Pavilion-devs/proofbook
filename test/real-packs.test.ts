@@ -8,6 +8,7 @@ import { gradeWith, packDir, fixtureDir } from "./pack-harness.ts";
 
 const packs: Array<{ id: string; minHidden: number }> = [
   { id: "resp2", minHidden: 10 },
+  { id: "sql-csv", minHidden: 12 },
 ];
 
 for (const { id, minHidden } of packs) {
